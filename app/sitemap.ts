@@ -9,6 +9,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date()
   const pages: { path: string; priority: number }[] = [
     { path: '', priority: 1 },
+    { path: '/offres', priority: 0.8 },
+    { path: '/entreprise', priority: 0.8 },
     { path: '/faq', priority: 0.7 },
     { path: '/cgu', priority: 0.4 },
     { path: '/confidentialite', priority: 0.4 },

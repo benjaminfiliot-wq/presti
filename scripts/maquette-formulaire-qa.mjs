@@ -22,7 +22,8 @@ import { fileURLToPath } from 'node:url'
 const R = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const lire = (rel) => fs.readFileSync(path.join(R, rel), 'utf8').replace(/\r\n?/g, '\n')
 const SRC = {
-  page: lire('app/page.tsx'),
+  // 07/12/2026 (refonte M1) : la section #maquette a quitté l'accueil (neuf blocs au plus) pour /offres, même drapeau, même formulaire.
+  page: lire('app/offres/page.tsx'),
   form: lire('app/MaquetteForm.tsx'),
   flags: lire('lib/flags.ts'),
   css: lire('app/globals.css'),
@@ -102,7 +103,7 @@ for (const r of juger(SRC)) { console.log(`${r.ok ? 'PASS' : 'FAIL'} ${r.id} —
 
 const remplacer = (s, a, b) => { if (!s.includes(a)) throw new Error(`sabotage sans prise : ${a.slice(0, 60)}`); return s.replace(a, b) }
 const SABOTAGES = [
-  ['section hors drapeau', () => ({ page: remplacer(SRC.page, "{actif('prospectsEntrant') ? (\n          <section className=\"lp-blk\" id=\"maquette\">", "{true ? (\n          <section className=\"lp-blk\" id=\"maquette\">") })],
+  ['section hors drapeau', () => ({ page: remplacer(SRC.page, "{actif('prospectsEntrant') ? (\n          <section className=\"vt-blk vt-blk--doux\" id=\"maquette\">", "{true ? (\n          <section className=\"vt-blk vt-blk--doux\" id=\"maquette\">") })],
   ['drapeau rebaissé', () => ({ flags: remplacer(SRC.flags, 'prospectsEntrant: true', 'prospectsEntrant: false') })],
   ['mauvaise adresse de route', () => ({ form: remplacer(SRC.form, "fetch('/api/prospects/entrant'", "fetch('/api/contact'") })],
   ['site ou Instagram non envoyé', () => ({ form: remplacer(SRC.form, "          site_ou_instagram: champ('site_ou_instagram'),\n", '') })],

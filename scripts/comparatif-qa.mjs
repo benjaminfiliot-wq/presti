@@ -40,7 +40,14 @@ ok(!MOTS_DENIGRANT.test(Object.values(C.PRESTI).join(' ')), 'terme dénigrant da
 // Les composants affichent la mention, la précaution, les sources.
 const comp = fs.readFileSync(path.join(RACINE, 'app/ComparatifConcurrents.tsx'), 'utf8')
 for (const k of ['COMPARATIF_MENTION', 'COMPARATIF_PRECAUTION', 'Sources du comparatif', 'c.sources']) ok(comp.includes(k), `app/ComparatifConcurrents.tsx n'affiche pas ${k}`)
-ok(/<ComparatifConcurrents\b/.test(fs.readFileSync(path.join(RACINE, 'app/page.tsx'), 'utf8')), 'la landing ne rend pas le comparatif')
+// 07/12/2026 (site-presti, mission M1) : la vitrine n'affiche plus aucun prix (décision de Benjamin). Le comparatif des logiciels porte
+// le prix de Presti et ceux des éditeurs (lib/comparatifConcurrents.ts) : il quitte les pages publiques tant que Benjamin n'a pas dit
+// sous quelle forme le garder. Le juge vérifie désormais qu'aucune page publique ne le rend ; ses autres contrôles (sources, termes,
+// colonne Presti honnête) restent, pour le jour où il revient.
+for (const pub of ['app/page.tsx', 'app/offres/page.tsx', 'app/entreprise/page.tsx', 'app/faq/page.tsx']) {
+  const src = fs.existsSync(path.join(RACINE, pub)) ? fs.readFileSync(path.join(RACINE, pub), 'utf8') : ''
+  ok(!/<ComparatifConcurrents\b/.test(src), `${pub} rend le comparatif des logiciels, qui affiche des prix (aucun prix public depuis le 07/12)`)
+}
 // Presti honnête : la colonne dit ce qu'elle ne fait pas.
 ok(/pas de plateforme agréée/.test(C.PRESTI.facture_electronique), 'Presti doit dire qu\'il n\'a pas de plateforme agréée intégrée')
 // Les relances d'impayés : la ligne dit ce qui est livré, ni plus ni moins (drapeau lib/flags.ts relancesImpayes).

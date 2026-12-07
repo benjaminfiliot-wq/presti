@@ -6,6 +6,11 @@
 //    applications, le bouton vers le contact ; le contact lit motif=entreprise ; aucun prix, aucun « démo », aucun chiffre de gain,
 //    aucun témoignage ni logo, aucune fonction derrière un drapeau baissé, aucun mot creux, rien qui dise que rien ne sort d'Europe ;
 //    le juge est inscrit au lanceur.
+//  - 07/12/2026 (site-presti, mission M1, refonte de la vitrine sans prix) : la carte de l'accueil devient le palier 2 « le système
+//    sur mesure » avec la gamme par métier (GAMMES : artisans et BTP, petits grossistes et fabricants, cinq niveaux chacun, une offre
+//    phare) au lieu des six points ; ses boutons et ceux de /entreprise mènent au rendez-vous « Parlons de votre activité »
+//    (lib/rdvEntreprise.ts : Cal.com cloud par NEXT_PUBLIC_CAL_URL, repli /contact?motif=entreprise, aucune adresse Cal.com en dur).
+//    La variante abo (page abonnement, hors périmètre) ne change pas : « Parler à l'équipe » vers /contact?motif=entreprise.
 // Il s'attaque lui-même : chaque contrôle a son mutant, qui DOIT être vu. Un mutant qui passe, ou qui ne change rien, fait sortir 1.
 // Usage : node scripts/offre-entreprise-site-qa.mjs
 import fs from 'node:fs'
@@ -20,6 +25,7 @@ const COMPOSANT = 'app/OffreEntreprise.tsx'
 const PAGE_ENT = 'app/entreprise/page.tsx'
 const CONTACT = 'app/contact/page.tsx'
 const FORMULAIRE = 'app/contact/Formulaire.tsx'
+const RDV = 'lib/rdvEntreprise.ts'
 const LANCEUR = 'scripts/tout-verifier.mjs'
 const MOI = 'scripts/offre-entreprise-site-qa.mjs'
 
@@ -43,7 +49,7 @@ const CREUX = /révolutionn|booster|clé en main|solution innovante/i
 const EUROPE_FAUX = /(rien|aucune donnée|tout)\s+(ne\s+)?(sort|quitte|reste)[^.]{0,40}Europe|100\s?%\s+(en\s+)?Europe/i
 
 /** Retourne la liste des échecs pour un état donné des sources. */
-function juger({ pages, composant, plans, ent, contact, formulaire, lanceur }) {
+function juger({ pages, composant, plans, ent, contact, formulaire, lanceur, rdv }) {
   const e = []
   // — 036-023 : la carte, sur les deux pages —
   for (const [f, s] of Object.entries(pages)) {
@@ -68,9 +74,16 @@ function juger({ pages, composant, plans, ent, contact, formulaire, lanceur }) {
   if (/\b\d+\s?%|témoignage|logo/i.test(c)) e.push('chiffre de gain, témoignage ou logo inventé')
   if (/Presti/.test(c.replace(/PLANS\.entreprise/g, ''))) e.push('le mot « Presti » est écrit dans la carte (il vient de PLANS)')
 
-  // — 036-026 : la carte enrichie —
-  const points = (c.match(/POINTS = \[([\s\S]*?)\n\]/)?.[1].match(/'[^']+'/g) ?? []).length
-  if (points < 5 || points > 6) e.push(`la carte porte ${points} points (5 ou 6 attendus) : carte non enrichie`)
+  // — 036-026, refait le 07/12 : la carte enrichie porte la gamme par métier (PLAN § 3), cinq niveaux par niche, une offre phare chacune —
+  const gammes = c.match(/export const GAMMES[\s\S]*?\n\]/)?.[0] ?? ''
+  for (const niche of ['artisans', 'grossistes']) {
+    const bloc = gammes.split(`id: '${niche}'`)[1]?.split(/\n  \},?\s*\n/)[0] ?? ''
+    const niveaux = (bloc.match(/\{ niveau: '/g) ?? []).length
+    if (niveaux !== 5) e.push(`la gamme « ${niche} » porte ${niveaux} niveaux (5 attendus) : carte non enrichie`)
+    if ((bloc.match(/phare: true/g) ?? []).length !== 1) e.push(`la gamme « ${niche} » n'a pas exactement une offre phare : carte non enrichie`)
+  }
+  if (!/<GammeEntreprise\b/.test(c)) e.push('la carte ne rend pas la gamme (<GammeEntreprise />) : carte non enrichie')
+  if (!/href=\{LIEN_RDV\}/.test(c) || !/Parlons de votre activité/.test(c)) e.push('le bouton de la carte ne mène pas au rendez-vous « Parlons de votre activité » (LIEN_RDV)')
   const tempsCarte = c.match(/TEMPS = \[([^\]]*)\]/)?.[1] ?? ''
   for (const t of TEMPS) if (!tempsCarte.includes(`'${t}'`)) e.push(`la carte n'a pas le temps « ${t} »`)
   if (!liens.includes('/entreprise') || !/href=\{PAGE\}/.test(c)) e.push('la carte ne mène pas à /entreprise (lien « Tout savoir »)')
@@ -91,11 +104,18 @@ function juger({ pages, composant, plans, ent, contact, formulaire, lanceur }) {
     const horsListe = noms.filter((n) => !OUTILLES.includes(n))
     if (horsListe.length) e.push(`outil hors de la liste outillée : ${horsListe.join(', ')}`)
     if (noms.filter((n) => OUTILLES.includes(n)).length < 6) e.push(`moins de six outils nommés (${noms.length})`)
-    if (!/const LIEN = '\/contact\?motif=entreprise'/.test(p) || (p.match(/href=\{LIEN\}/g) ?? []).length < 2) e.push('le bouton de la page ne mène pas à /contact?motif=entreprise (en-tête et bandeau)')
-    if (!/Parler à l[’']équipe/.test(p)) e.push('bouton « Parler à l’équipe » absent de la page')
+    if (!/const LIEN = LIEN_RDV\b/.test(p) || !/from '@\/lib\/rdvEntreprise'/.test(p) || (p.match(/href=\{LIEN\}/g) ?? []).length < 2) e.push('le bouton de la page ne mène pas au rendez-vous (LIEN_RDV de lib/rdvEntreprise.ts, en-tête et bandeau)')
+    if (!/Parlons de votre activité/.test(p)) e.push('bouton « Parlons de votre activité » absent de la page')
     if (!/Francfort/.test(p) || !/ne sont pas tous en Europe/.test(p)) e.push('les données en Europe ne sont pas dites (Francfort, et les modèles d’IA pas tous en Europe)')
     if (EUROPE_FAUX.test(p)) e.push('la page dit que rien ne sort d’Europe')
   }
+
+  // — 07/12 : le rendez-vous, un seul emplacement — Cal.com par la variable publique, repli sur le contact qualifiant, rien en dur —
+  const rv = sansCommentaires(rdv)
+  if (!/export const CONTACT_ENTREPRISE = '\/contact\?motif=entreprise'/.test(rv)) e.push('lib/rdvEntreprise.ts : le repli n\'est pas /contact?motif=entreprise')
+  if (!/lienCal\(process\.env\.NEXT_PUBLIC_CAL_URL\) \?\? CONTACT_ENTREPRISE/.test(rv)) e.push('lib/rdvEntreprise.ts : le lien ne vient pas de NEXT_PUBLIC_CAL_URL avec repli')
+  if (/cal\.com\//i.test(rv + c + p)) e.push('une adresse Cal.com est écrite en dur (elle vit dans NEXT_PUBLIC_CAL_URL)')
+  if (!/protocol === 'https:'/.test(rv)) e.push('lib/rdvEntreprise.ts : une adresse non https serait acceptée')
 
   // — 036-026 : le contact —
   const ct = sansCommentaires(contact), fo = sansCommentaires(formulaire)
@@ -127,7 +147,7 @@ function juger({ pages, composant, plans, ent, contact, formulaire, lanceur }) {
 
 const reel = {
   pages: Object.fromEntries(PAGES.map((f) => [f, lire(f)])), composant: lire(COMPOSANT), plans: lire('lib/plans.ts'),
-  ent: lire(PAGE_ENT), contact: lire(CONTACT).replace(/\r\n/g, '\n'), formulaire: lire(FORMULAIRE).replace(/\r\n/g, '\n'), lanceur: lire(LANCEUR),
+  ent: lire(PAGE_ENT), contact: lire(CONTACT).replace(/\r\n/g, '\n'), formulaire: lire(FORMULAIRE).replace(/\r\n/g, '\n'), lanceur: lire(LANCEUR), rdv: lire(RDV),
 }
 let n = 0, vus = 0; const echecs = []
 const ok = (cond, msg) => { n++; if (!cond) echecs.push(msg) }
@@ -150,11 +170,14 @@ function mutant(nom, champ, muter, motif) {
 
 // Mutants de 036-023
 mutant('carte retirée', 'pages.app/abonnement/page.tsx', (s) => s.replace(/<OffreEntreprise[^>]*\/>/, ''), /carte absente/)
-mutant('prix écrit', 'composant', (s) => s.replace('Sur devis, après', 'À partir de 199 €, après'), /prix/)
+mutant('prix écrit', 'composant', (s) => s.replace('Sur devis, selon', 'À partir de 199 €, selon'), /prix/)
 mutant('lien cassé', 'composant', (s) => s.replace("'/contact?motif=entreprise'", "'/contakt'"), /lien/)
 mutant('accroche en dur', 'composant', (s) => s.replaceAll('{p.accroche}', 'Sur mesure pour vous'), /accroche/)
 // Mutants de 036-026 : un par contrôle ajouté
-mutant('carte non enrichie', 'composant', (s) => s.replace(/const POINTS = \[[\s\S]*?\n\]/, "const POINTS = ['Un', 'Deux', 'Trois']"), /carte non enrichie/)
+mutant('carte non enrichie (un niveau de moins)', 'composant', (s) => s.replace(/\n      \{ niveau: 'En complément'[^\n]*/, ''), /carte non enrichie/)
+mutant('carte sans offre phare', 'composant', (s) => s.replace(', phare: true },', ' },'), /carte non enrichie/)
+mutant('carte sans gamme rendue', 'composant', (s) => s.replace('<GammeEntreprise prefixe="lp" />', ''), /carte non enrichie/)
+mutant('bouton de la carte vers le contact seul', 'composant', (s) => s.replace('href={LIEN_RDV}', 'href={LIEN}'), /rendez-vous/)
 mutant('un temps manque à la carte', 'composant', (s) => s.replace("'Suivi mensuel']", "'Suivi']"), /la carte n'a pas le temps/)
 mutant('carte sans lien vers /entreprise', 'composant', (s) => s.replace("const PAGE = '/entreprise'", "const PAGE = '/entreprize'"), /ne mène pas à \/entreprise/)
 mutant('abo sans lien vers /entreprise', 'composant', (s) => s.replace(/<a href=\{PAGE\} data-entreprise-page style[^\n]*\n/, '\n'), /variante abo/)
@@ -164,7 +187,10 @@ mutant('un temps manque à la page', 'ent', (s) => s.replace("titre: 'Mise en se
 mutant('une application manque', 'ent', (s) => s.replace("nom: 'App de terrain'", "nom: 'Appli'"), /application « App de terrain »/)
 mutant('outil inventé', 'ent', (s) => s.replace("noms: ['Slack',", "noms: ['WaveSpeed', 'Slack',"), /hors de la liste outillée/)
 mutant('moins de six outils', 'ent', (s) => s.replace(/const OUTILS[\s\S]*?\n\]/, "const OUTILS: { groupe: string; noms: string[] }[] = [\n  { groupe: 'Messagerie', noms: ['Gmail', 'Slack'] },\n]"), /moins de six outils/)
-mutant('bouton cassé sur la page', 'ent', (s) => s.replace("const LIEN = '/contact?motif=entreprise'", "const LIEN = '/contact'"), /bouton de la page/)
+mutant('bouton cassé sur la page', 'ent', (s) => s.replace('const LIEN = LIEN_RDV', "const LIEN = '/contact'"), /bouton de la page/)
+mutant('repli du rendez-vous cassé', 'rdv', (s) => s.replace("CONTACT_ENTREPRISE = '/contact?motif=entreprise'", "CONTACT_ENTREPRISE = '/contact'"), /repli/)
+mutant('adresse Cal.com en dur', 'rdv', (s) => s.replace('lienCal(process.env.NEXT_PUBLIC_CAL_URL)', "lienCal('https://cal.com/quelquun/rdv')"), /NEXT_PUBLIC_CAL_URL/)
+mutant('adresse http acceptée', 'rdv', (s) => s.replace("u.protocol === 'https:'", "u.protocol.startsWith('http')"), /non https/)
 mutant('prix sur la page', 'ent', (s) => s.replace('Sur devis, aucun prix public', 'À partir de 490 € par mois'), /un prix est écrit/)
 mutant('« démo » sur la page', 'ent', (s) => s.replace('>Comment ça se passe</a>', '>Demander une démo</a>'), /démo/)
 mutant('chiffre de gain', 'ent', (s) => s.replace('Base de données à Francfort</li>', 'Base de données à Francfort</li><li>Gagnez 10 heures par semaine</li>'), /chiffre de gain/)
@@ -177,7 +203,7 @@ mutant('« rien ne sort d’Europe »', 'ent', (s) => s.replace('Les modèles d�
 mutant('contact sourd au motif', 'contact', (s) => s.replace("const entreprise = motif === 'entreprise'", 'const entreprise = false'), /ne lit pas motif=entreprise/)
 mutant('question manquante', 'formulaire', (s) => s.replace("  'Combien vous êtes :',\n", ''), /question « Combien vous êtes »/)
 mutant('corps de l’API changé', 'formulaire', (s) => s.replace('JSON.stringify({ nom, email, message, societe })', 'JSON.stringify({ nom, email, message, societe, motif })'), /corps envoyé/)
-mutant('« démo » au contact', 'contact', (s) => s.replace('Parlons de votre <span>entreprise</span>', 'Demandez votre <span>démo</span>'), /démo|Parlons de votre/)
+mutant('« démo » au contact', 'contact', (s) => s.replace('Parlons de votre <span>activité</span>', 'Demandez votre <span>démo</span>'), /démo|Parlons de votre/)
 mutant('juge retiré du lanceur', 'lanceur', (s) => s.replace(`args: ['${MOI}']`, "args: ['scripts/autre.mjs']"), /inscrit 0 fois/)
 
 // Avertissement, hors de ce périmètre : l'accroche de lib/plans.ts dit encore « Sur démonstration » (correction prévue par

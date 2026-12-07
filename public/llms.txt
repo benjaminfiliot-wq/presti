@@ -1,35 +1,29 @@
 # Presti
 
-> Presti est un logiciel en ligne pour les artisans du bâtiment en France : chaque demande d’un client faite par le lien de l’artisan a sa réponse prête en moins d’une minute, le devis est chiffré par l’IA à partir des prix de l’artisan, les relances sont prévues (J+2, J+5, J+10) et le devis accepté devient une facture. Le client de l’artisan ne voit jamais le nom « Presti » : tout part au nom de l’artisan. Presti propose aussi un site d’artisan à 300 €, payé une fois, TVA non applicable.
+> Presti est un logiciel en ligne pour les artisans du bâtiment et les petites entreprises en France : chaque demande d’un client faite par le lien de l’artisan arrive dans Presti, la réponse est préparée dans son ton, le devis est chiffré par l’IA à partir des prix de l’artisan, les relances sont préparées (J+2, J+5, J+10) et le devis accepté devient une facture. Le client de l’artisan ne voit jamais le nom « Presti » : tout part au nom de l’artisan. Pour les entreprises de 5 à 50 personnes, Presti construit aussi un système sur mesure, par métier, sur devis.
 
-Faits vérifiables (grille de prestiapp.fr, relue le 27/10/2026) :
+Faits vérifiables (prestiapp.fr, relus le 07/12/2026). Presti n’affiche aucun prix public : la formule dépend de l’activité, et le tarif est présenté avant tout engagement.
 
-- Deux abonnements, sans engagement, TVA non applicable (art. 293 B du CGI) : Studio : 30 € par mois (250 crédits), Signature : 60 € par mois (600 crédits).
-- Studio : tout est préparé automatiquement (réponses, devis, relances), l’artisan valide d’un clic, rien ne part sans lui.
+- Deux paliers. PrestiApp, l’outil : Essai, Studio, Signature. Presti pour l’entreprise : le système sur mesure, sur devis.
+- Studio : tout est préparé automatiquement (réponses, devis, relances), l’artisan valide d’un clic.
 - Signature : les réponses aux demandes et les relances partent seules, jour et nuit ; jamais un prix estimé ni un paiement sans l’artisan.
-- Essai gratuit sans carte : 7 jours en Studio, 21 jours en Signature, une fois par compte.
+- Essai gratuit sans carte : 7 jours en Studio, 21 jours en Signature, une fois par compte. Abonnements sans engagement.
 - Le devis n’est jamais envoyé seul : il est chiffré par l’IA sur les tarifs de l’artisan, qui le relit avant envoi. Presti refuse d’émettre un devis ou une facture à qui il manque une mention obligatoire (SIRET, assurance, adresse…).
 - 1 crédit = 1 réponse préparée, 1 devis généré par l’IA ou 1 dépôt de fichiers de comptabilité.
-
-## Outils gratuits et guides (sans compte)
-
-- [Générateur de devis gratuit](https://prestiapp.fr/generateur-devis) : faire un devis en ligne sans inscription, mentions obligatoires vérifiées en direct, calcul des totaux et de la TVA, PDF ; rien n’est envoyé à un serveur.
-- [Comment faire un devis](https://prestiapp.fr/comment-faire-un-devis) : les mentions obligatoires d’un devis de travaux dans le bâtiment, avec les textes officiels (service-public.fr, arrêté du 24 janvier 2017, Code des assurances), la TVA, devis gratuit ou payant.
-- [Modèles de devis par métier](https://prestiapp.fr/modele-devis) : plombier, électricien, chauffagiste, maçon, peintre, menuisier, couvreur, carreleur ; questions à poser au client, lignes types sans prix, points de vigilance.
-- [Modèle de devis plombier](https://prestiapp.fr/modele-devis/plombier)
-- [Modèle de devis électricien](https://prestiapp.fr/modele-devis/electricien)
-- [Modèle de devis maçon](https://prestiapp.fr/modele-devis/macon)
+- Presti pour l’entreprise : deux gammes, artisans et BTP, petits grossistes et fabricants ; on commence par un échange et un audit gratuit, puis le système monte du plus simple au plus complet. Au début, rien ne part sans l’accord de l’entreprise.
 
 ## Découvrir Presti
 
-- [Logiciel de devis artisan](https://prestiapp.fr/logiciel-devis-artisan) : comment Presti va du message du client au devis signé, les deux offres et leur niveau d’automatisation.
-- [Accueil](https://prestiapp.fr/) : présentation, démonstrations, grille des offres.
-- [Questions fréquentes](https://prestiapp.fr/faq) : fonctionnement, sécurité des données, essai, tarifs, validité des devis.
+- [Accueil](https://prestiapp.fr/) : présentation, comment ça marche, les deux paliers d’offres.
+- [Nos offres](https://prestiapp.fr/offres) : ce qu’inclut chaque offre, ligne par ligne, sans prix.
+- [Presti pour l’entreprise](https://prestiapp.fr/entreprise) : le système sur mesure, la gamme par métier, le parcours, les garanties.
+- [Questions fréquentes](https://prestiapp.fr/faq) : fonctionnement, sécurité des données, essai, offres, validité des devis.
 
 ## Contacter et utiliser le service
 
+- [Parlons de votre activité](https://prestiapp.fr/contact?motif=entreprise) : écrire à l’équipe Presti à propos d’une entreprise ou d’un projet.
 - [Contact](https://prestiapp.fr/contact) : écrire à l’équipe Presti.
-- [Commander un site](https://prestiapp.fr/site/commander) : un site d’artisan à 300 €, payé une fois, sans abonnement, TVA non applicable.
+- [Essai gratuit](https://prestiapp.fr/signup) : créer un compte, sans carte.
 
 ## Conditions et confidentialité
 

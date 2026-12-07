@@ -1,9 +1,11 @@
 import '@/app/globals.css'
+import '@/app/vitrine.css'
 import Breadcrumb from '@/app/Breadcrumb'
 import PublicNav from '@/app/PublicNav'
 import PublicPied from '@/app/PublicPied'
 import Formulaire from '@/app/contact/Formulaire'
 import { PLANS } from '@/lib/plans'
+import { LIEN_RDV, RDV_EXTERNE } from '@/lib/rdvEntreprise'
 
 export const metadata = {
   title: 'Nous écrire',
@@ -17,13 +19,16 @@ export const metadata = {
 // 036-026 : `?motif=entreprise` (bouton « Parler à l'équipe » de la carte Entreprise et de /entreprise) adapte la page : titre,
 // trois points vrais (prompt 6 § 2.4), message prérempli de quatre questions. Sans motif, la page est exactement celle d'avant.
 // L'API ne change pas : le formulaire envoie les mêmes champs (voir Formulaire.tsx).
+// 07/12/2026 (refonte M1) : la page passe en clair (classe .vt, app/vitrine.css), le titre devient « Parlons de votre activité », le
+// formulaire gagne trois champs qualifiants, et, quand NEXT_PUBLIC_CAL_URL est posée (lib/rdvEntreprise.ts), un lien pour réserver
+// directement un rendez-vous (Cal.com cloud, décision de Benjamin du 07/12).
 type Params = { motif?: string | string[] }
 
 export default async function Contact({ searchParams }: { searchParams: Promise<Params> }) {
   const { motif } = await searchParams
   const entreprise = motif === 'entreprise'
   return (
-    <div className="pub">
+    <div className="pub vt">
     <PublicNav />
     <main className="pub-main">
       <div className="container pub-grille">
@@ -31,9 +36,9 @@ export default async function Contact({ searchParams }: { searchParams: Promise<
           <aside className="pub-cote" data-motif="entreprise">
             <Breadcrumb label="Nous écrire" path="/contact" />
             <span className="legal-kick">{PLANS.entreprise.label}</span>
-            <h1 className="pub-titre">Parlons de votre <span>entreprise</span></h1>
+            <h1 className="pub-titre">Parlons de votre <span>activité</span></h1>
             <p className="pub-intro">
-              Dites-nous en quelques lignes qui vous êtes et ce qui vous fait perdre du temps. Nous vous proposons ensuite un rendez-vous.
+              Dites-nous votre métier, la taille de votre équipe et ce qui vous fait perdre du temps : nous vous proposons ensuite la formule adaptée, et un rendez-vous.
             </p>
             <ul className="pub-points">
               <li><i /><span>Un rendez-vous de découverte : votre métier, vos outils, ce qui vous fait perdre le plus de temps.</span></li>
@@ -70,6 +75,12 @@ export default async function Contact({ searchParams }: { searchParams: Promise<
         )}
 
         <div className="pub-carte pub-forme">
+          {entreprise && RDV_EXTERNE ? (
+            <div className="ct-rdv" data-rdv-externe>
+              <p>Vous préférez en parler directement ? Réservez un rendez-vous de 30 minutes.</p>
+              <a className="vt-btn" href={LIEN_RDV} rel="noopener">Choisir un créneau</a>
+            </div>
+          ) : null}
           <Formulaire motif={entreprise ? 'entreprise' : undefined} />
         </div>
       </div>

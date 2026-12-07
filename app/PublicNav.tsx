@@ -13,7 +13,9 @@ import Marque from './Marque'
 
 const LIENS = [
   { href: '/#fonctionnalites', label: 'Fonctionnalités' },
-  { href: '/#tarifs', label: 'Tarifs' },
+  // 07/12/2026 (refonte M1) : plus de grille de prix ; l'ancre #tarifs porte « Nos offres », sans montant.
+  { href: '/#tarifs', label: 'Offres' },
+  { href: '/entreprise', label: 'Entreprise' },
   { href: '/faq', label: 'FAQ' },
   { href: '/contact', label: 'Nous écrire' },
 ]

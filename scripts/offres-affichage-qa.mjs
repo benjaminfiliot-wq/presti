@@ -126,7 +126,15 @@ for (const cap of ['crm', 'assistant.pilote']) {
 }
 
 // 5. Les pages de vente rendent TOUTE la liste et ne recopient aucun prix.
-const PAGES = ['app/page.tsx', 'app/abonnement/page.tsx']
+// 07/12/2026 (site-presti, mission M1) : la grille complète quitte l'accueil (aucun prix public) pour /offres, sans montant ; /abonnement
+// (tunnel après inscription) la garde avec ses prix. L'accueil, lui, ne doit plus lire ni écrire un prix.
+const PAGES = ['app/offres/page.tsx', 'app/abonnement/page.tsx']
+{
+  const acc = fs.readFileSync(path.join(RACINE, 'app/page.tsx'), 'utf8').replace(/\/\/.*$/gm, '')
+  ok(!/prixMois|\bo\.prix\b|PRIX_MIN|\d\s?€|€\s?\d/.test(acc), 'app/page.tsx affiche ou lit un prix (aucun prix public depuis le 07/12)')
+  const off = fs.readFileSync(path.join(RACINE, 'app/offres/page.tsx'), 'utf8').replace(/\/\/.*$/gm, '')
+  ok(!/prixMois|\bo\.prix\b|\d\s?€|€\s?\d/.test(off), 'app/offres/page.tsx affiche ou lit un prix (aucun prix public depuis le 07/12)')
+}
 for (const f of PAGES) {
   const s = fs.readFileSync(path.join(RACINE, f), 'utf8')
   ok(/<OffreDetail\b/.test(s), `${f} ne rend pas <OffreDetail /> (le détail complet de chaque offre)`)

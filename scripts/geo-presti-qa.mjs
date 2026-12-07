@@ -15,7 +15,8 @@ else {
   if (!/^>\s*\S/m.test(llms)) manques.push('GE-1 : llms.txt sans résumé en citation (« > … »)')
   const liens = (llms.match(/\]\(https:\/\/prestiapp\.fr\/[^)]*\)/g) || []).length
   if (liens < 5) manques.push(`GE-1 : ${liens} lien(s) vers prestiapp.fr dans llms.txt (≥ 5 : accueil, faq, contact, cgu, commande de site…)`)
-  if (!/300\s?€/.test(llms)) manques.push('GE-1 : llms.txt ne dit pas l\'offre (site à 300 €)')
+// 07/12/2026 (site-presti, mission M1) : AUCUN prix public, llms.txt compris (décision de Benjamin). Avant, GE-1 exigeait « 300 € ».
+if (llms && /\d\s?€|€\s?\d|\d\s?euros?\b|\bEUR\b|par mois|\/mois/i.test(llms)) manques.push('GE-1 : llms.txt affiche un montant (aucun prix public depuis le 07/12/2026)')
   if (/TTC|HT\b/.test(llms)) manques.push('GE-1 : « HT »/« TTC » interdits (franchise en base, TVA non applicable)')
 }
 // GE-2 FAQPage sur l'accueil, depuis la MÊME source que /faq (pas de questions inventées ni recopiées à la main).

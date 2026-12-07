@@ -1,422 +1,315 @@
 import '@/app/globals.css'
-import '@/app/accueil.css'
+import '@/app/vitrine.css'
 import PublicPied from '@/app/PublicPied'
 import PublicNav from '@/app/PublicNav'
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
-import HeroApp from '@/app/HeroApp'
-import Motion from '@/app/Motion'
-import ObjetVivant from '@/app/ObjetVivant'
-import BandeMots from '@/app/BandeMots'
-import DemoSequence from '@/app/DemoSequence'
-import DemoVideo from '@/app/DemoVideo'
-import DemoSite from '@/app/DemoSite'
-import DemoGestion from '@/app/DemoGestion'
-import DemoChiffres from '@/app/DemoChiffres'
-import DemoCompta from '@/app/DemoCompta'
-import MaquetteForm from '@/app/MaquetteForm'
-import { METIERS } from '@/lib/agents/acquisition/contrat'
-import { FLAGS, actif } from '@/lib/flags'
-import Comparatif from '@/app/Comparatif'
-import ComparatifConcurrents from '@/app/ComparatifConcurrents'
-import OffreDetail from '@/app/OffreDetail'
+import VitrineMotion from '@/app/VitrineMotion'
 import OffreEntreprise from '@/app/OffreEntreprise'
-import { OFFRES, ESSAI_JOURS, PLANS, offreMinimale } from '@/lib/plans'
-import { SITE_A_LA_DEMANDE } from '@/lib/siteCommande'
+import { PLANS, ESSAI_JOURS, offreMinimale } from '@/lib/plans'
 import { FAQ } from '@/lib/faq'
+import { beneficesVisibles, canauxOuverts, offreDe, pointsDe, pointsEnPlus } from '@/lib/vitrine'
+import { LIEN_RDV, attributsRdv } from '@/lib/rdvEntreprise'
+
+// La vitrine de Presti, refaite le 07/12/2026 (mission M1 de site-presti) d'après la structure et le rythme de vocalchat.ai
+// (relevé : D:/BENJA/Agence-IA/crm-site/agents/site-presti/livrables/reference-vocalchat.md), avec la charte Presti en clair :
+// fond blanc, un seul accent (le corail), boutons sombres (additif de Benjamin du 07/12). Neuf blocs au plus (M1, étape 2).
+// AUCUN prix : ni montant, ni grille, ni JSON-LD `offers.price` (décision de Benjamin du 07/12). On propose, on s'adapte :
+// l'outil s'essaie gratuitement, le sur-mesure commence par « Parlons de votre activité » (lib/rdvEntreprise.ts).
+// Chaque texte qui annonce une capacité la lit dans lib/plans.ts et lib/flags.ts (lib/vitrine.ts) ; la grille complète des offres,
+// le comparatif des logiciels et le formulaire de maquette vivent sur /offres.
+
+const TITRE = 'Presti : vos demandes, devis, relances et factures, préparés pour vous'
+const DESCRIPTION = 'Presti prépare la réponse à chaque demande, le devis sur vos tarifs, les relances et la facture. Essai gratuit, ou parlons de votre activité.'
 
 // Google Search Console : la balise de vérification n'est posée QUE sur la landing — jamais sur
 // /site ni /p, qui vivent sur le domaine de l'artisan (marque blanche).
-export const metadata: Metadata = process.env.GOOGLE_SITE_VERIFICATION ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } } : {}
-
-/* Icônes SVG (Lucide-style) — jamais d'emoji comme icône. */
-const I = {
-  house: <svg viewBox="0 0 24 24" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 21h18" /><path d="M6 21V10l6-4 6 4v11" /><path d="M10 21v-6h4v6" /></svg>,
-  zap: <svg viewBox="0 0 24 24" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" /></svg>,
-  badge: <svg viewBox="0 0 24 24" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2l2.4 1.8 3 .2.2 3L19.4 9l-1.8 2.4 1.8 2.4-1.8 2.6-.2 3-3 .2L12 22l-2.4-1.8-3-.2-.2-3L4.6 14 6.4 12 4.6 9.6l1.8-2.6.2-3 3-.2z" /><path d="M9 12l2 2 4-4" /></svg>,
-  shield: <svg viewBox="0 0 24 24" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg>,
-  wallet: <svg viewBox="0 0 24 24" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-2" /><path d="M21 12h-6a2 2 0 0 0 0 4h6v-4z" /></svg>,
-  serrure: <svg viewBox="0 0 24 24" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="4" y="10" width="16" height="11" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /><path d="M12 15v2" /></svg>,
-  oeilBarre: <svg viewBox="0 0 24 24" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M10.6 5.1A9.9 9.9 0 0 1 12 5c6 0 10 7 10 7a17 17 0 0 1-3 3.8" /><path d="M6.6 6.6A17 17 0 0 0 2 12s4 7 10 7a9.7 9.7 0 0 0 4.7-1.2" /><path d="m2 2 20 20" /><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2" /></svg>,
-  registre: <svg viewBox="0 0 24 24" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 0 4 22z" /><path d="M8 7h8M8 11h8M8 15h5" /></svg>,
-  stop: <svg viewBox="0 0 24 24" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9" /><path d="m5.6 5.6 12.8 12.8" /></svg>,
-  repeat: <svg viewBox="0 0 24 24" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m17 2 4 4-4 4" /><path d="M3 11v-1a4 4 0 0 1 4-4h14" /><path d="m7 22-4-4 4-4" /><path d="M21 13v1a4 4 0 0 1-4 4H3" /></svg>,
+export const metadata: Metadata = {
+  title: { absolute: TITRE },
+  description: DESCRIPTION,
+  ...(process.env.GOOGLE_SITE_VERIFICATION ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } } : {}),
 }
 
-// 15/10 (Benj) : « Mes chiffres » (et sa compta) commencent avec une offre — la landing la nomme, lue dans lib/plans.ts, jamais recopiée.
-const OFFRE_CHIFFRES = (() => { const o = offreMinimale('chiffres'); return o ? PLANS[o].label : '' })()
-// 15/10 (Benj) : « La plateforme n'est disponible qu'à partir de Studio » — la landing nomme l'offre, lue dans lib/plans.ts, jamais recopiée.
-const OFFRE_PLATEFORME = (() => { const o = offreMinimale('plateforme.conversation'); return o ? PLANS[o].label : '' })()
-// 25/10 (Benj) : deux offres. Studio prépare tout et l'artisan valide ; l'offre qui envoie seule (réponse, relances) se lit dans
-// lib/plans.ts (capacité `plateforme.ia.auto`), jamais recopiée.
-const OFFRE_AUTO = (() => { const o = offreMinimale('plateforme.ia.auto'); return o ? PLANS[o].label : '' })()
-// Le prix d'appel se lit dans la grille (lib/plans.ts), jamais recopié à la main.
-const PRIX_MIN = Math.min(...OFFRES.map((o) => o.prix))
+const STUDIO = PLANS.studio.label
+const SIGNATURE = PLANS.signature.label
+// L'offre qui fait partir seule la réponse se lit dans lib/plans.ts (capacité `plateforme.ia.auto`), jamais recopiée.
+const OFFRE_AUTO = (() => { const o = offreMinimale('plateforme.ia.auto'); return o ? PLANS[o].label : SIGNATURE })()
 
-// « Pour qui » : les quatre métiers de la première cible (docs/presti/STRATEGIE-GLOBALE-0610.md §1). Chaque demande est une
-// demande TYPE, écrite pour l'exemple — pas un client, et l'écran le dit. Aucun chiffre ; aucun mot d'escalade (« fuite »,
-// « urgence »… : lib/plateformeConfig.ts, escalade_mots), sur lesquels Presti alerte l'artisan au lieu de préparer seul.
-const POUR_QUI: { metier: string; demande: string; regle: string }[] = [
-  {
-    metier: 'Plombier-chauffagiste',
-    demande: 'Mon chauffe-eau ne chauffe plus depuis hier soir.',
-    regle: "Elle arrive quand vous êtes sous un évier. La réponse est prête dans votre ton : vous l'envoyez entre deux interventions, avant qu'il appelle un autre plombier.",
-  },
-  {
-    metier: 'Électricien',
-    demande: 'Je vends ma maison, il faut remettre le tableau aux normes.',
-    regle: "La réponse préparée pose les questions qui manquent, puis le devis se prépare sur vos prix. Vous relisez avant d'envoyer.",
-  },
-  {
-    metier: 'Menuisier',
-    demande: "Un escalier en chêne pour remplacer l'ancien, c'est possible ?",
-    regle: "Le devis sur mesure, c'est souvent le soir, après le chantier. Presti le prépare sur vos prix : vous l'ajustez, vous l'envoyez.",
-  },
-  {
-    metier: 'Couvreur',
-    demande: 'Il manque des tuiles depuis le coup de vent, vous pouvez venir voir ?',
-    regle: "Votre réponse envoyée, trois relances sont prévues (J+2, J+5, J+10) : le client n'est pas oublié pendant que vous êtes sur un toit.",
-  },
+// La FAQ courte de l'accueil : un sous-ensemble de lib/faq.ts, la même source que /faq. Le balisage FAQPage reprend EXACTEMENT
+// les questions affichées (règle « FAQ visible = FAQ JSON-LD »).
+const QUESTIONS_ACCUEIL = ['Qu’est-ce que Presti ?', 'Combien ça coûte ?', 'Puis-je essayer gratuitement ?', 'Et pour une entreprise de plusieurs personnes ?', 'Est-ce que mes données sont en sécurité ?', 'Les devis générés sont-ils valables ?']
+const FAQ_ACCUEIL = QUESTIONS_ACCUEIL.map((q) => FAQ.find((f) => f.question === q)).filter((f): f is (typeof FAQ)[number] => !!f)
+
+const json = (o: unknown) => JSON.stringify(o).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026')
+
+/* Icônes SVG (trait) — jamais d'emoji comme icône. */
+const ico = (d: ReactNode) => <svg viewBox="0 0 24 24" fill="none" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{d}</svg>
+const I = {
+  message: ico(<><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-5A8 8 0 1 1 21 12z" /></>),
+  devis: ico(<><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" /><path d="M14 3v6h6" /><path d="M8 13h8M8 17h5" /></>),
+  relance: ico(<><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8" /><path d="M21 3v5h-5" /><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16" /><path d="M3 21v-5h5" /></>),
+  check: ico(<path d="m5 12.5 4.5 4.5L19 7.5" />),
+  croix: ico(<path d="M6 6l12 12M18 6 6 18" />),
+  fleche: ico(<><path d="M7 17 17 7" /><path d="M8 7h9v9" /></>),
+}
+
+// Les trois douleurs (M1, étape 2.3) : sans chiffre, dites comme l'artisan les vit.
+const DOULEURS = [
+  { titre: 'Les demandes et les appels perdus', texte: 'Le client écrit pendant que vous êtes sur un toit. Sans réponse, il contacte le suivant.' },
+  { titre: 'Les devis qui traînent', texte: 'Le devis se tape le soir, après le chantier. Pendant ce temps, le client compare.', fort: true },
+  { titre: 'Les factures et les relances', texte: 'Relancer un devis ou un impayé, c’est la tâche qu’on repousse toujours.' },
 ]
 
-// « La chaîne complète » : quatre étapes, quatre cartes empilées. Les heures reprennent la démonstration plus bas
-// (« de 22 h 14 à 7 h 52 »). Les visuels sont des fragments d'interface en code, pas des captures : aucun montant
-// sauf celui de l'exemple fictif (M. Leroy, lib/compta-exemple.ts), et l'écran dit que c'est un exemple.
-const CHAINE: { heure: string; titre: string; texte: string; visuel: ReactNode }[] = [
-  {
-    heure: '22 h 14',
-    titre: 'La demande arrive.',
-    texte: 'Par votre lien, sur votre fiche Google, votre page Facebook ou votre signature mail. Le client écrit le soir, vous êtes encore sur le chantier : elle vous attend dans Presti.',
-    visuel: <div className="lp-cpv lp-cpv-msg"><span className="lp-cpv-chip">Nouvelle demande · exemple</span><p>Bonjour, mon chauffe-eau ne chauffe plus depuis hier soir. Vous pouvez passer cette semaine&nbsp;?</p><em>Mme Garnier</em></div>,
-  },
-  {
-    heure: '22 h 15',
-    titre: 'La réponse est prête.',
-    texte: "Prête en moins d'une minute, dans votre ton. Elle pose les questions qui manquent, sans inventer de prix ni de créneau. Vous la relisez, vous l'envoyez.",
-    visuel: <div className="lp-cpv lp-cpv-rep"><span className="lp-cpv-chip ia">Préparée par l&apos;IA · à relire</span><p>Bonjour Madame Garnier, merci pour votre message. Pour bien préparer mon passage&nbsp;: de quelle marque est votre chauffe-eau, et quelle est sa capacité&nbsp;?<span className="lp-curseur" /></p><b>Envoyer</b></div>,
-  },
-  {
-    heure: '7 h 31',
-    titre: 'Le devis, sur vos prix.',
-    texte: "Presti le chiffre à partir de vos tarifs. Vous ajustez une ligne si besoin, le PDF conforme part au client, qui l'accepte en ligne.",
-    visuel: <div className="lp-cpv lp-cpv-devis"><span className="lp-cpv-chip">Devis · exemple fictif</span><ul><li><span>Chauffe-eau 200 L</span><i /></li><li><span>Groupe de sécurité</span><i /></li><li><span>Dépose de l&apos;ancien appareil</span><i /></li><li><span>Main-d&apos;œuvre</span><i /></li></ul><p><span>Total TTC</span><b>1 240,00 €</b></p></div>,
-  },
-  {
-    heure: 'Ensuite',
-    // (13/10) Les relances sont celles de la CONVERSATION (lib/relances.ts) : armées par la réponse envoyée ou le devis envoyé
-    // depuis la conversation (app/api/messages, app/api/devis/[id]/envoyer). Le fil montrait « Facture émise » puis « Relance J+2 » : il
-    // laissait croire à des relances de facture impayée, qui n'existent pas (audit des promesses, produit, ligne 90).
-    titre: 'Relances, facture, compta.',
-    texte: "Trois relances prévues (J+2, J+5, J+10) après la réponse au client, la facture en un clic quand il accepte, et vos fichiers de compta rangés par l'IA.",
-    visuel: <div className="lp-cpv lp-cpv-fil"><span className="lp-cpv-chip">Ce qui suit</span><ol><li className="ok">Relances J+2, J+5, J+10 planifiées</li><li className="ok">Devis accepté</li><li className="ok">Facture émise</li><li className="ok">Compta rangée</li></ol></div>,
-  },
+// Le comparatif honnête (M1, étape 2.6) : des critères vérifiables dans le code, aucun chiffre, aucun coût.
+const COMPARATIF: { presti: string; autre: string }[] = [
+  { presti: 'Une réponse préparée à chaque demande, même le soir et le week-end', autre: 'Les demandes du soir attendent le lendemain' },
+  { presti: 'Le devis chiffré sur vos tarifs, que vous relisez', autre: 'Le devis tapé ligne par ligne, après le chantier' },
+  { presti: `Les relances J+2, J+5 et J+10 préparées, envoyées seules avec ${SIGNATURE}`, autre: 'Les relances dépendent de la mémoire de chacun' },
+  { presti: 'La facture créée depuis le devis accepté, en un clic', autre: 'Le devis recopié dans la facture' },
+  { presti: 'Vous choisissez ce qui part seul ; jamais un prix estimé ni un paiement sans vous', autre: 'Chaque message reste à écrire, chaque relance à penser' },
 ]
 
 export default function Home() {
+  const canaux = canauxOuverts()
+  const benefices = beneficesVisibles()
   return (
-    <div className="lp">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'FAQPage',
-            mainEntity: FAQ.slice(0, 8).map((f) => ({
-              '@type': 'Question',
-              name: f.question,
-              acceptedAnswer: { '@type': 'Answer', text: f.reponse },
-            })),
-          }).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026'),
-        }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'SoftwareApplication',
-            name: 'Presti',
-            applicationCategory: 'BusinessApplication',
-            operatingSystem: 'Web',
-            url: 'https://prestiapp.fr',
-            description:
-              "Chaque demande faite par votre lien a sa réponse prête en moins d'une minute : avec Studio, vous la validez d'un clic ; avec Signature, elle part seule.",
-            offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR', description: 'Essai gratuit' },
-            provider: { '@type': 'Organization', name: 'Presti', url: 'https://prestiapp.fr' },
-          }),
-        }}
-      />
+    <div className="vt">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: json({
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: FAQ_ACCUEIL.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.reponse } })),
+      }) }} />
+      {/* Aucun `offers` : pas de prix public, même à zéro (décision du 07/12). */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: json({
+        '@context': 'https://schema.org',
+        '@type': 'SoftwareApplication',
+        name: 'Presti',
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Web',
+        url: 'https://prestiapp.fr',
+        description: DESCRIPTION,
+        provider: { '@type': 'Organization', name: 'Presti', url: 'https://prestiapp.fr' },
+      }) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: json({
+        '@context': 'https://schema.org',
+        '@graph': [
+          { '@type': 'Organization', '@id': 'https://prestiapp.fr/#org', name: 'Presti', url: 'https://prestiapp.fr', logo: { '@type': 'ImageObject', url: 'https://prestiapp.fr/marque/presti-icone-512.png', width: 512, height: 512 } },
+          { '@type': 'WebSite', '@id': 'https://prestiapp.fr/#site', url: 'https://prestiapp.fr', name: 'Presti', inLanguage: 'fr-FR', publisher: { '@id': 'https://prestiapp.fr/#org' } },
+        ],
+      }) }} />
 
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            '@context': 'https://schema.org',
-            '@graph': [
-              { '@type': 'Organization', '@id': 'https://prestiapp.fr/#org', name: 'Presti', url: 'https://prestiapp.fr', logo: { '@type': 'ImageObject', url: 'https://prestiapp.fr/marque/presti-icone-512.png', width: 512, height: 512 } },
-              { '@type': 'WebSite', '@id': 'https://prestiapp.fr/#site', url: 'https://prestiapp.fr', name: 'Presti', inLanguage: 'fr-FR', publisher: { '@id': 'https://prestiapp.fr/#org' } },
-            ],
-          }),
-        }}
-      />
-
-      <Motion />
-
+      <VitrineMotion />
       <PublicNav accueil />
 
       <main>
-        {/* HERO */}
-        <section className="lp-hero">
-          {/* L'objet vivant (refonte du 11/10, d'après les sites de référence) : un anneau de plasma en WebGL qui
-              respire, suit la souris et s'ouvre au défilement. Il démarre après le texte et se met en pause hors écran. */}
-          <ObjetVivant className="lp-objet" />
-          <span className="lp-objet-fondu" aria-hidden="true" />
-          <div className="container">
-            <span className="lp-eyebrow"><b />Assistant IA pour les artisans du bâtiment</span>
-            <h1>Le premier qui répond <span className="g">décroche le chantier.</span></h1>
-            {/* Deux versions de la même promesse : en 390 px, la longue faisait 6 lignes et repoussait l'appel à l'action
-                (mesure du 06/10). La courte tient en deux lignes ; la longue reste sur les écrans larges. */}
-            <p className="lp-lede">
-              <span className="lp-lede-court">Chaque demande faite par votre lien a sa réponse prête en moins d&apos;une minute : vous la validez d&apos;un clic, ou elle part seule avec {OFFRE_AUTO}.</span>
-              <span className="lp-lede-long">Votre lien sur Google, Facebook ou dans votre signature mail : chaque demande faite par ce lien arrive dans Presti, la réponse est prête en moins d&apos;une minute dans votre ton, puis le devis sur vos prix, trois relances (J+2, J+5, J+10) après la réponse au client, et la facture. Avec {OFFRE_PLATEFORME}, tout est préparé et vous validez d&apos;un clic ; avec {OFFRE_AUTO}, tout part automatiquement, jamais un prix estimé ni un paiement sans vous.</span>
-            </p>
-            <div className="lp-cta">
-              <a className="lp-btn lp-btn--p lp-btn--lg" href="/signup">Essayer gratuitement</a>
-              <a className="lp-btn lp-btn--g lp-btn--lg" href="#fonctionnalites">Voir ce que ça fait</a>
-            </div>
-            <p className="lp-trust">3 crédits offerts · sans carte bancaire · ensuite dès {PRIX_MIN} € par mois, sans engagement</p>
-          </div>
-          <div className="container">
-            <div className="lp-stage">
-              <div className="lp-tilt"><HeroApp /></div>
-              {/* Ce qui suit la réponse, en étiquettes autour de la scène (bureau seulement). Aucun chiffre, aucune durée. */}
-              <span className="lp-puce p1" aria-hidden="true"><i />Devis PDF prêt</span>
-              <span className="lp-puce p2" aria-hidden="true"><i />Relance J+2 planifiée</span>
-              <span className="lp-puce p3" aria-hidden="true"><i />Facture en un clic</span>
-            </div>
-          </div>
-        </section>
-
-        <BandeMots />
-
-        {/* RÉASSURANCE */}
-        <section className="lp-blk" style={{ paddingTop: '1rem' }}>
-          <div className="container">
-            <div className="lp-reassure reveal-kids">
-              <div className="lp-rc"><span className="i">{I.zap}</span><div><b>Rapide</b><em>Réponse prête en moins d&apos;une minute : validée d&apos;un clic, ou envoyée seule avec {OFFRE_AUTO}</em></div></div>
-              <div className="lp-rc"><span className="i">{I.badge}</span><div><b>Fiable</b><em>Devis conformes, dans votre ton</em></div></div>
-              <div className="lp-rc"><span className="i">{I.shield}</span><div><b>Sécurisé</b><em>Vos données isolées, chiffrées</em></div></div>
-              <div className="lp-rc"><span className="i">{I.wallet}</span><div><b>Sans carte</b><em>Essai offert, résiliable</em></div></div>
-            </div>
-          </div>
-        </section>
-
-        {/* PROOF */}
-        <section className="lp-blk lp-proof reveal">
-          <div className="container lp-proof-in">
-            <div className="lp-bignum count" data-to="7" data-suffix="×">7×</div>
+        {/* 1. HÉROS — le résultat pour l'artisan, deux portes : essayer l'outil, ou parler de son activité. */}
+        <section className="vt-heros">
+          <div className="vt-c vt-heros-grille">
             <div>
-            <p>plus de chances d&apos;obtenir un vrai échange avec le client en répondant dans l&apos;heure plutôt qu&apos;en attendant. Presti prépare la réponse dans votre ton en moins d&apos;une minute : avec {OFFRE_PLATEFORME}, vous la validez d&apos;un clic ; avec {OFFRE_AUTO}, elle part seule, jour et nuit.</p>
-            <div className="src">Source : Harvard Business Review, « The Short Life of Online Sales Leads » (étude sur 2 241 entreprises)</div>
+              <span className="vt-pastille"><i aria-hidden="true" />Pour les artisans du bâtiment et les petites entreprises</span>
+              <h1>Le premier qui répond <span>décroche le chantier.</span></h1>
+            </div>
+            <div className="vt-heros-droite">
+              <p className="vt-lede">Presti prépare la réponse à chaque demande, le devis sur vos tarifs, les relances et la facture. Avec {STUDIO}, vous validez d’un clic ; avec {OFFRE_AUTO}, tout part seul, sans jamais un prix estimé ni un paiement sans vous.</p>
+              <div className="vt-cta">
+                <a className="vt-btn vt-btn--lg" href="/signup">Essayer gratuitement</a>
+                <a className="vt-btn vt-btn--clair vt-btn--lg" href={LIEN_RDV} {...attributsRdv} data-rdv>Parlons de votre activité<span className="vt-fl">{I.fleche}</span></a>
+              </div>
+              <p className="vt-confiance">Essai gratuit, sans carte bancaire, sans engagement.</p>
             </div>
           </div>
         </section>
 
-        {/* LA CHAÎNE — quatre cartes qui s'empilent au défilement (position: sticky, aucun script). Chaque étape dit
-            qui fait quoi : l'IA prépare, l'artisan relit et envoie (mode assisté par défaut, lib/plateformeConfig.ts) ; en Signature (25/10),
-            la réponse et les relances partent seules (capacité `plateforme.ia.auto`, modeEffectif). */}
-        <section className="lp-blk lp-chaine" id="comment">
-          <div className="container">
-            <div className="lp-head2 c reveal"><span className="lp-kick">La chaîne complète</span><h2>De la demande à la compta, tout est automatisé.</h2><p>Avec {OFFRE_PLATEFORME}, l&apos;IA prépare chaque étape (la réponse, le devis sur vos prix, les relances) et rien ne part sans votre clic. Avec {OFFRE_AUTO}, les réponses et les relances partent seules{FLAGS.piloteAutomatique ? <>, et le Pilote automatique envoie ce que vous lui confiez après 10 minutes pour annuler</> : null}. Jamais un prix estimé, jamais un paiement sans vous.</p></div>
-            <ol className="lp-pile">
-              {CHAINE.map((e, i) => (
-                <li key={e.titre} className="lp-carte-pile" style={{ ['--i' as string]: i }}>
-                  <div className="lp-cp-texte">
-                    <span className="lp-cp-num">{String(i + 1).padStart(2, '0')}</span>
-                    <span className="lp-cp-heure">{e.heure}</span>
-                    <h3>{e.titre}</h3>
-                    <p>{e.texte}</p>
-                  </div>
-                  <div className="lp-cp-visuel" aria-hidden="true">{e.visuel}</div>
-                </li>
-              ))}
+        {/* 2. LA SCÈNE — une demande arrive, Presti la traite (façon carte d'agent de vocalchat). Interface dessinée en code, marquée
+            « Exemple » : la personne et la demande sont inventées. Aucun montant. */}
+        <section className="vt-blk vt-scene-blk" id="exemple" aria-labelledby="scene-titre">
+          <div className="vt-c">
+            <h2 id="scene-titre" className="vt-titre c vt-rv">Une demande arrive. Presti s’en occupe.</h2>
+            <div className="vt-scene vt-rvk" aria-label="Exemple : une demande de client traitée par Presti">
+              <div className="vt-appel">
+                <span className="vt-appel-av" aria-hidden="true">MG</span>
+                <span><small>Nouvelle demande · 22 h 14</small><b>Mme Garnier</b></span>
+                <span className="vt-tag">Exemple</span>
+              </div>
+              <span className="vt-trait" aria-hidden="true" />
+              <div className="vt-bulle">
+                <p className="vt-bulle-client">« Bonjour, mon chauffe-eau ne chauffe plus depuis hier soir. Vous pouvez passer cette semaine ? »</p>
+                <div className="vt-bulle-rep">
+                  <span className="vt-bulle-k">Réponse préparée par Presti, dans votre ton</span>
+                  <p>Bonjour Madame Garnier, merci pour votre message. Pour préparer mon passage : de quelle marque est votre chauffe-eau, et quelle est sa capacité ?</p>
+                </div>
+              </div>
+              <span className="vt-trait" aria-hidden="true" />
+              <ul className="vt-suite">
+                <li><span className="vt-suite-i">{I.devis}</span>Devis préparé sur vos tarifs, à relire</li>
+                <li><span className="vt-suite-i">{I.relance}</span>Relances J+2, J+5, J+10 préparées</li>
+                <li className="vt-suite--ok"><span className="vt-suite-i">{I.check}</span>Validé d’un clic, ou envoyé seul avec {OFFRE_AUTO}</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        {/* 3. TROIS DOULEURS — la seule grande carte sombre de la page (rythme de vocalchat). */}
+        <section className="vt-blk" id="douleurs">
+          <div className="vt-c">
+            <div className="vt-nuit vt-rv">
+              <span className="vt-pastille vt-pastille--nuit">Ce qui fait perdre des chantiers</span>
+              <ul className="vt-douleurs">
+                {DOULEURS.map((d) => (
+                  <li key={d.titre} className={d.fort ? 'fort' : undefined}>
+                    <b>{d.titre}</b>
+                    <p>{d.texte}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        {/* 4. COMMENT ÇA MARCHE — quatre étapes en cartes 2 × 2. Les canaux nommés sont seulement ceux dont le drapeau est levé. */}
+        <section className="vt-blk" id="comment">
+          <div className="vt-c">
+            <div className="vt-tete c vt-rv">
+              <h2 className="vt-titre">Comment ça marche</h2>
+              <p>Quatre temps, de la demande à la facture. Vous gardez la main sur ce qui compte.</p>
+            </div>
+            <ol className="vt-etapes vt-rvk">
+              <li className="vt-etape">
+                <span className="vt-etape-n">01</span>
+                <h3>La demande arrive</h3>
+                <ul className="vt-puces">{canaux.map((c) => <li key={c}>{c}</li>)}</ul>
+                <p className="vt-note">La page de contact et la boîte branchée commencent avec {PLANS.studio.label}.</p>
+              </li>
+              <li className="vt-etape">
+                <span className="vt-etape-n">02</span>
+                <h3>Presti prépare</h3>
+                <p>La réponse dans votre ton, qui pose les questions qui manquent, sans inventer de prix ni de créneau. Puis le devis chiffré sur vos tarifs.</p>
+              </li>
+              <li className="vt-etape">
+                <span className="vt-etape-n">03</span>
+                <h3>Vous validez, ou ça part seul</h3>
+                <p>Avec {STUDIO}, rien ne part sans votre clic. Avec {SIGNATURE}, la réponse et les relances partent seules, jour et nuit. Jamais un prix estimé, jamais un paiement sans vous.</p>
+              </li>
+              <li className="vt-etape">
+                <span className="vt-etape-n">04</span>
+                <h3>Suivi, relances, facture</h3>
+                <p>Les relances à J+2, J+5 et J+10 après la réponse, la facture en un clic quand le devis est accepté, et vos chiffres à jour.</p>
+              </li>
             </ol>
           </div>
         </section>
 
-        {/* FONCTIONNALITÉS : vitrine interactive (clique → la démo se joue) */}
-        <section className="lp-blk" id="fonctionnalites">
-          <div className="container">
-            <div className="lp-head2 c reveal"><span className="lp-kick"><i>01</i>Une demande arrive</span><h2>Ce qui se passe, de 22 h 14 à 7 h 52.</h2><p>Un client écrit le soir. Le lendemain matin, vous lancez le devis d&apos;un clic (avec Signature, une règle l&apos;a déjà préparé), il l&apos;accepte. Des scènes prises sur le vrai produit. La plateforme de conversation commence avec l&apos;offre {OFFRE_PLATEFORME}.</p></div>
-            {FLAGS.landingVideo ? <DemoVideo /> : <DemoSequence />}
-            {FLAGS.assistant && FLAGS.crm ? <DemoGestion /> : null}
-            {FLAGS.landingDemoSite ? <DemoSite /> : null}
-          </div>
-        </section>
-
-        {/* VOS CHIFFRES — le tableau de bord de gestion (/chiffres), livré le 06/10 : le vrai écran,
-            nourri par le vrai calcul, sur un artisan fictif (app/DemoChiffres.tsx). */}
-        <section className="lp-blk" id="chiffres">
-          <div className="container">
-            <div className="lp-head2 c reveal"><span className="lp-kick"><i>02</i>Fin de mois</span><h2>Vos chiffres, sans tableur.</h2><p>Ce que vous avez facturé, ce qui est encaissé, ce qui traîne, les devis à relancer. Calculé à partir de vos devis et de vos factures : rien à saisir. Dès l&apos;offre {OFFRE_CHIFFRES}.</p></div>
-            <DemoChiffres />
-          </div>
-        </section>
-
-        {/* COMPTABILITÉ — le tableur façon Excel de /chiffres (PR #10, 11/10) : le vrai composant, en lecture seule,
-            sur un plombier fictif (app/DemoCompta.tsx, lib/compta-exemple.ts). */}
-        <section className="lp-blk lp-clair" id="compta">
-          <div className="container">
-            <div className="lp-head2 c reveal"><span className="lp-kick"><i>03</i>Comptabilité</span><h2>Votre compta, rangée par l&apos;IA.</h2><p>Déposez vos relevés et vos Excel tels quels, même en désordre. L&apos;IA comprend les colonnes, écarte les lignes de total, classe les dépenses. Les montants, eux, sont calculés, jamais devinés. Dès l&apos;offre {OFFRE_CHIFFRES}.</p></div>
-            <DemoCompta />
-          </div>
-        </section>
-
-        {/* POUR QUI — les quatre métiers de la cible, une demande type chacun et ce que Presti en fait (vague 2, 06/10).
-            Placée APRÈS le produit (démo, site, chiffres) le 07/10 : entre la preuve et la démo, elle retardait la démo d'un écran
-            entier en 390 px ; l'ordre de la stratégie (§5) met le produit montré tel quel juste après la promesse. */}
-        <section className="lp-blk" id="pour-qui">
-          <div className="container">
-            <div className="lp-head2 c reveal"><span className="lp-kick"><i>04</i>Pour qui</span><h2>Pour l&apos;artisan qui est sur le chantier quand le client écrit.</h2><p>Quatre métiers, quatre demandes types, écrites pour l&apos;exemple : ce ne sont pas des clients.</p></div>
-            <ul className="lp-pq-rang reveal-kids">
-              {POUR_QUI.map((c) => (
-                <li key={c.metier} className="lp-pq lp-spot">
-                  <b>{c.metier}</b>
-                  <q>{c.demande}</q>
-                  <span>{c.regle}</span>
+        {/* 5. BÉNÉFICES — façon « Perfect workflow » : seulement des capacités vraies, chacune avec l'offre qui l'ouvre (lue dans lib/plans.ts). */}
+        <section className="vt-blk vt-blk--doux" id="fonctionnalites">
+          <div className="vt-c vt-benef">
+            <div className="vt-tete vt-rv">
+              <h2 className="vt-titre">Tout ce qui suit la demande, au même endroit.</h2>
+              <p>Ce que Presti fait aujourd’hui, rien de plus. Chaque ligne dit à partir de quelle offre.</p>
+            </div>
+            <ul className="vt-benef-liste vt-rvk">
+              {benefices.map((b) => (
+                <li key={b.titre}>
+                  <span className="vt-benef-o">{offreDe(b.capacites)}</span>
+                  <b>{b.titre}</b>
+                  <p>{b.texte}</p>
                 </li>
               ))}
             </ul>
           </div>
         </section>
 
-        {/* CONFIANCE — ce qu'on s'interdit, et par quel mécanisme. Sous le même drapeau que la
-            fonctionnalité : une promesse commerciale ne doit pas survivre à ce qui la tient. */}
-        {FLAGS.supportArtisan ? (
-          <section className="lp-blk lp-conf lp-clair" id="confiance">
-            <div className="container">
-              <div className="lp-head2 c reveal">
-                <span className="lp-kick"><i>05</i>Et nous, on voit quoi&nbsp;?</span>
-                <h2>Rien. Sauf si vous ouvrez vous-même.</h2>
-                <p>Vos clients vous écrivent des choses qu&apos;ils ne diraient pas à un inconnu. Voilà ce que Presti s&apos;interdit, et comment.</p>
-              </div>
-              <div className="lp-conf-grid reveal-kids">
-                <div className="lp-cc lp-spot"><span className="i">{I.serrure}</span><b>La porte naît fermée</b><em>Pour qu&apos;on regarde un devis, il faut <b>votre</b> clic. Une heure, puis elle se referme seule. Personne chez Presti ne peut l&apos;ouvrir à votre place.</em></div>
-                <div className="lp-cc lp-spot"><span className="i">{I.oeilBarre}</span><b>La forme, jamais le fond</b><em>On voit qu&apos;un devis a sept lignes et un total. Jamais le nom de votre client, jamais vos échanges, jamais vos photos.</em></div>
-                <div className="lp-cc lp-spot"><span className="i">{I.registre}</span><b>Chaque coup d&apos;œil est écrit</b><em>Qui a regardé, quoi, à quelle minute. Dans <b>votre</b> espace, pas seulement dans le nôtre. Et ça part avec vos données quand vous les exportez.</em></div>
-                <div className="lp-cc lp-spot"><span className="i">{I.stop}</span><b>Un verrou, si vous préférez</b><em>«&nbsp;Ne plus jamais me demander.&nbsp;» Un bouton, et la demande n&apos;arrive même plus jusqu&apos;à vous.</em></div>
-              </div>
-              <p className="lp-conf-fin reveal">Ce n&apos;est pas un paragraphe dans des conditions générales.<b> C&apos;est du code, et il refuse.</b></p>
+        {/* 6. COMPARATIF HONNÊTE — deux colonnes, cochées / barrées, sur des critères vérifiables, sans chiffre ni coût. */}
+        <section className="vt-blk" id="comparatif">
+          <div className="vt-c">
+            <div className="vt-tete vt-tete--ligne vt-rv">
+              <h2 className="vt-titre">Presti, <span className="vt-vs">ou</span> tout faire soi-même.</h2>
+              <p>Seul ou avec un secrétariat, tout repose sur le temps qu’il reste après le chantier.</p>
             </div>
-          </section>
-        ) : null}
+            <div className="vt-cmp vt-rv">
+              <div className="vt-cmp-col vt-cmp-col--presti">
+                <span className="vt-cmp-t">Avec Presti</span>
+                <ul>{COMPARATIF.map((l) => <li key={l.presti}><span className="vt-cmp-i">{I.check}</span>{l.presti}</li>)}</ul>
+              </div>
+              <div className="vt-cmp-col">
+                <span className="vt-cmp-t">Seul ou avec un secrétariat</span>
+                <ul>{COMPARATIF.map((l) => <li key={l.autre}><span className="vt-cmp-i">{I.croix}</span>{l.autre}</li>)}</ul>
+              </div>
+            </div>
+          </div>
+        </section>
 
-        {/* TARIFS */}
-        <section className="lp-blk" id="tarifs">
-          <div className="container">
-            <div className="lp-head2 c reveal"><span className="lp-kick"><i>06</i>Abonnements</span><h2>Deux formules : tout préparé, ou tout automatique. Et le sur-mesure pour l&apos;entreprise.</h2><p>Avec {OFFRE_PLATEFORME}, tout est automatisé et préparé pour vous, et rien ne part sans votre clic. Avec {OFFRE_AUTO}, tout part automatiquement. Chaque formule vous donne des crédits chaque mois ; il n&apos;y a pas de recharge à l&apos;unité.</p></div>
+        {/* 7. NOS OFFRES, SANS PRIX — deux paliers. L'identifiant reste « tarifs » : la barre et le pied y renvoient (/#tarifs). */}
+        <section className="vt-blk" id="tarifs">
+          <div className="vt-c">
+            <div className="vt-tete c vt-rv">
+              <h2 className="vt-titre">Nos offres</h2>
+              <p>L’outil pour l’artisan qui veut gagner du temps tout de suite ; le système sur mesure pour l’entreprise qui veut aller plus loin. Le tarif dépend de votre activité : il vous est présenté avant tout engagement.</p>
+            </div>
 
-            {/* Les prix d'abord : mesuré le 06/10 en 390 px, l'explication des crédits (529 px) passait
-                avant la première formule. Elle suit maintenant la grille. */}
-            <div className="lp-plans reveal-kids">
-              {OFFRES.map((o) => (
-                <div key={o.id} className={`lp-plan lp-spot${o.id === 'studio' ? ' lp-plan--feat' : ''}`}>
-                  <div className="lp-pn">{o.label}</div>
-                  <div className="lp-pp">{o.prix}€<small>par mois</small></div>
-                  <div className="lp-credits"><b>{o.credits}</b>&nbsp;crédits / mois</div>
-                  <div className="lp-essai" data-essai-gratuit={o.id}><b>{ESSAI_JOURS[o.id]} jours gratuits, sans carte</b></div>
-                  <div className="lp-tva">TVA non applicable, art. 293 B du CGI</div>
-                  <div className="lp-for">{o.accroche}</div>
-                  <OffreDetail id={o.id} classe="lp-plist" />
-                  <a className={`lp-btn ${o.id === 'studio' ? 'lp-btn--p' : 'lp-btn--g'}`} href="/signup">Essayer {ESSAI_JOURS[o.id]} jours gratuits</a>
-                  <a className="lp-pay" href={`/signup?abonnement=${o.id}`} data-payer-direct={o.id}>Ou vous abonner directement, sans essai</a>
+            <div className="vt-palier vt-rv">
+              <div className="vt-palier-tete">
+                <span className="vt-pastille">Palier 1 · L’outil</span>
+                <h3 className="vt-palier-titre">PrestiApp, <span>l’outil</span></h3>
+              </div>
+              <div className="vt-offres vt-rvk">
+                <div className="vt-offre">
+                  <b className="vt-offre-nom">{PLANS.gratuit.label}</b>
+                  <p className="vt-offre-acc">{PLANS.gratuit.accroche}</p>
+                  <ul className="vt-coches">{pointsDe('gratuit').map((t) => <li key={t}>{t}</li>)}</ul>
+                  <a className="vt-btn vt-btn--clair" href="/signup">Essayer gratuitement</a>
                 </div>
-              ))}
+                <div className="vt-offre vt-offre--fort">
+                  <span className="vt-offre-essai">{ESSAI_JOURS.studio} jours d’essai, sans carte</span>
+                  <b className="vt-offre-nom">{STUDIO}</b>
+                  <p className="vt-offre-acc">{PLANS.studio.accroche}</p>
+                  <ul className="vt-coches">{pointsEnPlus('studio', 'gratuit').map((t) => <li key={t}>{t}</li>)}</ul>
+                  <a className="vt-btn" href="/signup">Essayer gratuitement</a>
+                </div>
+                <div className="vt-offre">
+                  <span className="vt-offre-essai">{ESSAI_JOURS.signature} jours d’essai, sans carte</span>
+                  <b className="vt-offre-nom">{SIGNATURE}</b>
+                  <p className="vt-offre-acc">{PLANS.signature.accroche}</p>
+                  <p className="vt-offre-plus">Tout {STUDIO}, et :</p>
+                  <ul className="vt-coches">{pointsEnPlus('signature', 'studio').map((t) => <li key={t}>{t}</li>)}</ul>
+                  <a className="vt-btn vt-btn--clair" href="/signup">Essayer gratuitement</a>
+                </div>
+              </div>
+              <p className="vt-offres-bas"><a className="vt-lien" href="/offres">Tout ce qui est inclus, ligne par ligne</a></p>
+            </div>
+
+            <div className="vt-palier vt-rv">
               <OffreEntreprise variante="lp" />
             </div>
-            <div className="lp-trial reveal"><b>Essai gratuit</b><em>3 crédits offerts (3 devis chiffrés par l&apos;IA sur vos prix) pour juger la qualité avant de payer. Sans carte. L&apos;essai n&apos;inclut pas la plateforme de conversation, qui commence avec l&apos;offre {OFFRE_PLATEFORME}.</em><a className="lp-btn lp-btn--g" href="/signup">Essayer</a></div>
-
-            <div className="lp-howcredits reveal-kids">
-              <div className="lp-hc lp-spot"><span className="ic">{I.zap}</span><b>1 crédit = 1 génération</b><span>Chaque réponse préparée pour un client (une par message qu&apos;il vous écrit), un devis chiffré par l&apos;IA ou un dépôt de fichiers de compta. Une recherche chez vos fournisseurs : 2 crédits (3 avec Expert).</span></div>
-              <div className="lp-hc lp-spot"><span className="ic">{I.badge}</span><b>Modèle Expert = 3 crédits</b><span>L&apos;IA la plus puissante consomme plus : réservez-la aux gros chantiers.</span></div>
-              <div className="lp-hc lp-spot"><span className="ic">{I.repeat}</span><b>Rechargés chaque mois</b><span>Vos crédits se réinitialisent à chaque renouvellement. Non reportés au mois suivant.</span></div>
-            </div>
-
-            {/* Le tableau « qui a quoi » — la même matrice que les verrous serveur (lib/plans.ts).
-                Replié par défaut : ouvert, il faisait 1 503 px en 390 px de large (mesure du 06/10). */}
-            <div className="reveal lp-cmp">
-              <details className="lp-cmp-pli">
-                <summary>Qui a quoi, ligne par ligne</summary>
-                <Comparatif />
-              </details>
-            </div>
-            <p className="lp-pnote">1 crédit = 1 génération (réponse, devis, compta) · recherche fournisseurs = 2 crédits · Expert = 3 crédits · crédits rechargés chaque mois (non reportés) · sans engagement · essai gratuit : une fois par compte, crédits de l’essai proportionnels à sa durée</p>
-            {actif('siteCommandeVente') && (
-              <div className="lp-site reveal lp-spot">
-                <h3>{SITE_A_LA_DEMANDE.titre}</h3>
-                {SITE_A_LA_DEMANDE.phrases.map((p, i) => (
-                  <p key={i}>{p}</p>
-                ))}
-                <div className="lp-site-cta">
-                  <a className="lp-btn lp-btn--p" href={SITE_A_LA_DEMANDE.lien}>{SITE_A_LA_DEMANDE.bouton}</a>
-                </div>
-              </div>
-            )}
           </div>
         </section>
 
-        {/* COMPARATIF — Presti face aux autres logiciels de devis et factures : faits lus sur leurs sites, datés, mêmes critères
-            pour tous (lib/comparatifConcurrents.ts ; art. L122-1 du Code de la consommation ; scripts/comparatif-qa.mjs). */}
-        <section className="lp-blk" id="comparatif">
-          <div className="container">
-            <div className="lp-head2 c reveal"><span className="lp-kick"><i>07</i>Comparatif</span><h2>Presti et les autres logiciels de devis et factures.</h2><p>Les mêmes critères pour tous, lus sur le site de chaque éditeur. Les autres font très bien les devis et les factures ; Presti s&apos;occupe en plus de la demande qui arrive et de la gestion par la conversation.</p></div>
-            <div className="reveal"><ComparatifConcurrents /></div>
-          </div>
-        </section>
-
-        {/* MAQUETTE — le formulaire d'entrée sans compte (décision 1 de Benj, 06/10 ; route 026-145, drapeau prospectsEntrant).
-            Après les prix : pour l'artisan qui n'est pas prêt à créer un compte, une porte plus petite que l'essai. */}
-        {actif('prospectsEntrant') ? (
-          <section className="lp-blk" id="maquette">
-            <div className="container">
-              <div className="lp-mq reveal">
-                <div className="lp-mq-texte">
-                  <span className="lp-kick">Pas encore prêt à essayer&nbsp;?</span>
-                  <h2>Recevez la maquette de votre site.</h2>
-                  <p>Donnez votre activité et votre site actuel ou votre compte Instagram : l&apos;assistant IA de Presti prépare une maquette de site pour votre entreprise et vous l&apos;envoie à l&apos;adresse que vous indiquez, sans délai garanti. Gratuit, sans compte, sans carte.</p>
-                  <p className="lp-mq-note">Une seule demande par entreprise. Vous pouvez refuser toute suite en répondant STOP.</p>
-                </div>
-                <MaquetteForm metiers={METIERS.map((m) => ({ id: m.id, libelle: m.libelle }))} />
-              </div>
-            </div>
-          </section>
-        ) : null}
-
-        {/* QUESTIONS — les mêmes que le balisage FAQPage ci-dessus (FAQ.slice(0, 8)) : Google veut voir à
-            l'écran ce que le balisage décrit, et ce sont les objections qu'un artisan se pose avant d'essayer. */}
-        <section className="lp-blk" id="questions">
-          <div className="container">
-            <div className="lp-head2 c reveal"><span className="lp-kick"><i>08</i>Avant d&apos;essayer</span><h2>Les questions qu&apos;on nous pose.</h2></div>
-            <div className="lp-faq">
-              {FAQ.slice(0, 8).map((f) => (
-                <details className="faq-item" key={f.question}>
-                  <summary>{f.question}</summary>
-                  <div className="faq-a">{f.reponse}</div>
+        {/* 8. FAQ COURTE — mêmes questions que le balisage FAQPage ci-dessus, lues dans lib/faq.ts (la source de /faq). */}
+        <section className="vt-blk vt-blk--doux" id="questions">
+          <div className="vt-c vt-c--etroit">
+            <h2 className="vt-titre c vt-rv">Les questions qu’on nous pose</h2>
+            <div className="vt-faq">
+              {FAQ_ACCUEIL.map((f) => (
+                <details className="vt-q" key={f.question}>
+                  <summary>{f.question}<i aria-hidden="true" /></summary>
+                  <div className="vt-q-r">{f.reponse}</div>
                 </details>
               ))}
-              <p className="lp-faq-plus"><a href="/faq">Toutes les questions</a></p>
             </div>
+            <p className="vt-faq-plus"><a className="vt-lien" href="/faq">Toutes les questions</a></p>
           </div>
         </section>
 
-        {/* CTA */}
-        <section className="lp-blk lp-final reveal">
-          <ObjetVivant className="lp-objet lp-objet--final" />
-          <div className="container">
-            <h2>Le prochain client qui vous cherche,<br /><span className="g">ne le laissez pas filer.</span></h2>
-            <p>3 devis offerts, chiffrés par l&apos;IA sur vos prix, sans carte bancaire. Vous jugez la qualité avant de payer quoi que ce soit.</p>
-            <a className="lp-btn lp-btn--p lp-btn--lg" href="/signup">Essayer gratuitement</a>
-            {actif('prospectsEntrant') ? <p className="lp-final-alt"><a href="#maquette">Ou recevoir d&apos;abord la maquette de mon site</a></p> : null}
+        {/* 9. APPEL FINAL — deux portes, comme le héros. Carte claire au corail pâle : la carte des douleurs reste la seule sombre. */}
+        <section className="vt-blk">
+          <div className="vt-c">
+            <div className="vt-final vt-rv">
+              <h2>Parlons de votre activité.</h2>
+              <p>Essayez l’outil gratuitement, ou prenez rendez-vous : nous regardons ensemble ce qui vous fait perdre du temps, et nous vous proposons la formule adaptée.</p>
+              <div className="vt-cta">
+                <a className="vt-btn vt-btn--lg" href="/signup">Essayer gratuitement</a>
+                <a className="vt-btn vt-btn--clair vt-btn--lg" href={LIEN_RDV} {...attributsRdv} data-rdv>Parlons de votre activité<span className="vt-fl">{I.fleche}</span></a>
+              </div>
+            </div>
           </div>
         </section>
       </main>

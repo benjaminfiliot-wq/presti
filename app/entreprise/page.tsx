@@ -1,33 +1,34 @@
 import '@/app/globals.css'
-import '@/app/accueil.css'
-import '@/app/entreprise/entreprise.css'
+import '@/app/vitrine.css'
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 import PublicNav from '@/app/PublicNav'
 import PublicPied from '@/app/PublicPied'
-import Motion from '@/app/Motion'
+import VitrineMotion from '@/app/VitrineMotion'
+import { GammeEntreprise, TABLEAU_GRANDIT } from '@/app/OffreEntreprise'
 import { PLANS } from '@/lib/plans'
+import { LIEN_RDV, attributsRdv } from '@/lib/rdvEntreprise'
 
-// La page « Presti pour l'entreprise » (036-026 ; prompt 6 § 2.8). Elle présente le VRAI produit : ce qui est construit pour
-// l'entreprise, comment ça se passe, ce qui est garanti. Chaque phrase a sa source au fichier:ligne dans
-// .orchestre/preuves/036-026/resume.md ; une phrase sans source n'a rien à faire ici.
+// La page « Presti pour l'entreprise » (036-026 ; prompt 6 § 2.8), refaite le 07/12/2026 au style de la vitrine claire (mission M1 de
+// site-presti, additif de Benjamin : charte Presti avec le schéma de couleurs de vocalchat.ai). Elle présente le VRAI produit : ce
+// qui est construit pour l'entreprise, la gamme par métier (PLAN du 07/12 § 3 ; Base_agence_IA_V6_complete.md:5318-5356), comment ça
+// se passe, ce qui est garanti. Chaque phrase d'avant le 07/12 a sa source dans .orchestre/preuves/036-026/resume.md.
 // Interdits (juge : scripts/offre-entreprise-site-qa.mjs) : aucun prix, aucun chiffre de gain, aucun témoignage, aucun logo, aucune
-// capture ; aucune fonction derrière un drapeau baissé de lib/flags.ts (ni l'organisation multi-membres, ni le mode privé, ni les
-// canaux encore fermés) ; aucun mot creux.
-// Design : la palette .lp de la landing (globals.css), son moteur d'apparition (Motion : tout reste visible sans JavaScript et sous
-// prefers-reduced-motion), aucune 3D. Le seul geste signature est l'organigramme dessiné en code.
+// capture ; aucune fonction derrière un drapeau baissé de lib/flags.ts ; aucun mot creux.
+// Le rendez-vous : lib/rdvEntreprise.ts (Cal.com cloud, NEXT_PUBLIC_CAL_URL ; repli : /contact?motif=entreprise).
 
 export const metadata: Metadata = {
-  title: 'L’offre Entreprise : vos assistants IA sur mesure',
+  title: 'L’offre Entreprise : le système sur mesure, par métier',
   description:
-    'Une équipe d’assistants IA construite pour votre entreprise, branchée sur vos outils (Gmail, Outlook, Google Agenda, Slack, Teams, votre CRM), avec votre CRM et vos applications sur mesure. Sur devis, après un rendez-vous.',
+    'Un système construit pour votre entreprise, artisans et BTP ou petits grossistes et fabricants, branché sur vos outils (Gmail, Outlook, Google Agenda, Slack, Teams, votre CRM). Sur devis, après un échange.',
   alternates: { canonical: '/entreprise' },
 }
 
-const LIEN = '/contact?motif=entreprise'
+const LIEN = LIEN_RDV
 
 // Le sommaire de l'en-tête : les sections de cette page, rien d'autre.
 const SOMMAIRE = [
+  { href: '#gamme', label: 'Votre gamme, par métier' },
   { href: '#organigramme', label: 'Votre organigramme d’assistants' },
   { href: '#outils', label: 'Vos outils branchés' },
   { href: '#applications', label: 'Votre CRM et vos applications' },
@@ -109,7 +110,7 @@ const GARANTIES: { icone: ReactNode; titre: string; texte: string }[] = [
 ]
 
 const QUESTIONS: { q: string; r: string }[] = [
-  { q: 'Combien ça coûte ?', r: 'C’est sur devis : il n’y a pas de prix public. Le prix se fixe après le rendez-vous de découverte, dans la proposition, avec deux options réelles et un devis parcouru avec vous ligne à ligne.' },
+  { q: 'Combien ça coûte ?', r: 'Ça dépend de votre activité : c’est sur devis, il n’y a pas de prix public. Le prix se fixe après le rendez-vous de découverte, dans la proposition, avec deux options réelles et un devis parcouru avec vous ligne à ligne.' },
   { q: 'En combien de temps est-ce en place ?', r: 'Le calendrier est écrit dans la proposition, pour ce qui sera construit chez vous. Chaque outil est d’abord essayé en lecture : on ne promet rien avant d’avoir vu qu’il se lit bien.' },
   { q: 'Faut-il changer d’outils ?', r: 'Non. On branche ceux que vous utilisez déjà : les assistants travaillent dans vos outils, pas à côté.' },
   { q: 'Où vont nos données ?', r: 'Votre base de données est hébergée chez Supabase, à Francfort. D’un client à l’autre, seuls les gabarits se réutilisent, jamais les données. Les modèles d’IA ne sont pas tous en Europe : chaque fournisseur est nommé dans le contrat de sous-traitance, et aucune de vos données ne part vers un modèle gratuit en ligne.' },
@@ -120,117 +121,120 @@ const QUESTIONS: { q: string; r: string }[] = [
 export default function Entreprise() {
   const p = PLANS.entreprise
   return (
-    <div className="lp ent">
-      <Motion />
+    <div className="vt">
+      <VitrineMotion />
       <PublicNav />
 
       <main>
         {/* 1. L'en-tête : la promesse, deux phrases, le bouton. */}
-        <section className="ent-hero">
-          <div className="container ent-hero-grille">
-            <div className="ent-hero-texte">
-            <span className="lp-kick ent-hero-kick">{p.label}</span>
-            <h1>Votre propre équipe d’assistants IA, <span className="g">construite pour votre entreprise.</span></h1>
-            <p className="ent-lede">Des assistants écrits d’après ce qui vous fait perdre du temps, chacun avec son rôle, qui travaillent dans les outils que vous utilisez déjà. Au début, rien ne part sans votre accord ; ensuite, seuls les types d’action que vous acceptez par écrit partent seuls.</p>
-            <div className="ent-cta">
-              <a className="lp-btn lp-btn--p lp-btn--lg" href={LIEN} data-entreprise-contact>Parler à l’équipe</a>
-              <a className="lp-btn lp-btn--g lp-btn--lg" href="#parcours">Comment ça se passe</a>
+        <section className="vt-page-tete">
+          <div className="vt-c">
+            <span className="vt-pastille"><i aria-hidden="true" />{p.label}</span>
+            <h1>Votre propre équipe d’assistants IA, <span>construite pour votre entreprise.</span></h1>
+            <p className="vt-lede">Pour les entreprises de 5 à 50 personnes où tout repasse par le patron. Des assistants écrits d’après ce qui vous fait perdre du temps, qui travaillent dans les outils que vous utilisez déjà. Au début, rien ne part sans votre accord ; ensuite, seuls les types d’action que vous acceptez par écrit partent seuls.</p>
+            <div className="vt-cta">
+              <a className="vt-btn vt-btn--lg" href={LIEN} {...attributsRdv} data-entreprise-rdv>Parlons de votre activité</a>
+              <a className="vt-btn vt-btn--clair vt-btn--lg" href="#parcours">Comment ça se passe</a>
             </div>
-            <ul className="ent-faits" aria-label="En bref">
+            <ul className="vt-faits" aria-label="En bref">
               <li>Sur devis, aucun prix public</li>
               <li>Même autonomie que Signature</li>
               <li>Base de données à Francfort</li>
             </ul>
-            </div>
-            <nav className="ent-sommaire" aria-label="Sur cette page">
-              <span className="ent-sommaire-t">Sur cette page</span>
-              <ul>
-                {SOMMAIRE.map((s) => <li key={s.href}><a href={s.href}>{s.label}<i aria-hidden="true">↓</i></a></li>)}
+            <nav aria-label="Sur cette page">
+              <ul className="vt-sommaire">
+                {SOMMAIRE.map((s) => <li key={s.href}><a href={s.href}>{s.label}</a></li>)}
               </ul>
             </nav>
           </div>
         </section>
 
-        {/* 2. Ce que vous obtenez. */}
-        <section className="lp-blk ent-obtenez" id="contenu">
-          <div className="container">
-            <div className="lp-head2 reveal">
-              <span className="lp-kick">Ce que vous obtenez</span>
-              <h2>Une équipe, vos outils, vos applications.</h2>
+        {/* 2. La gamme par métier : le sélecteur, du plus simple au plus complet (PLAN § 3), et le tableau de bord qui grandit. */}
+        <section className="vt-blk" id="gamme">
+          <div className="vt-c">
+            <div className="vt-tete vt-rv">
+              <h2 className="vt-titre">Votre gamme, selon votre métier.</h2>
+              <p>On commence petit, là où vous perdez le plus, et on monte quand ça sert. Choisissez votre activité.</p>
+            </div>
+            <div className="vt-palier vt-rv"><GammeEntreprise prefixe="ent" /></div>
+            <div className="vt-sous vt-rv">
+              <h3>Le tableau de bord grandit avec vous</h3>
+              <p>Le téléphone, l’e-mail et vos réseaux restent des entrées et des alertes : tout se pilote depuis un seul tableau de bord, qui s’enrichit avec votre offre.</p>
+              <ol className="vt-temps vt-temps--3">
+                {TABLEAU_GRANDIT.map((t, i) => <li key={t.titre}><i>{i + 1}</i><b>{t.titre}</b><p>{t.texte}</p></li>)}
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        {/* 3. Ce que vous obtenez. */}
+        <section className="vt-blk vt-blk--doux" id="contenu">
+          <div className="vt-c">
+            <div className="vt-tete vt-rv">
+              <h2 className="vt-titre">Une équipe, vos outils, vos applications.</h2>
               <p>Tout est construit pour vous, à partir de ce qui vous fait perdre du temps : on ne garde que ce qui vous sert.</p>
             </div>
 
-            {/* 2a. L'organigramme d'assistants, dessiné en code (§ 2.6). */}
-            <div className="ent-bloc" id="organigramme">
-              <div className="ent-bloc-t reveal">
-                <h3>Votre organigramme d’assistants</h3>
-                <p>Qui décide, qui exécute, qui rapporte. Vous pouvez parler à chaque niveau, par exemple « Où en est la relance des impayés ? » : l’assistant lit l’état réel, il ne devine pas.</p>
-              </div>
-              <figure className="ent-org reveal" aria-label="L’organigramme de vos assistants, du haut vers le bas">
-                <span className="ent-pouls" aria-hidden="true" />
-                <div className="ent-rang">
-                  <div className="ent-rang-l"><small>Rang 0</small><b>Vous</b></div>
-                  <div className="ent-noeuds">
-                    <div className="ent-noeud ent-noeud--vous"><b>Vous et votre équipe</b><em>Vous décidez, vous validez, vous pouvez tout couper.</em></div>
+            {/* 3a. L'organigramme d'assistants, dessiné en code (§ 2.6). */}
+            <div className="vt-sous" id="organigramme">
+              <h3 className="vt-rv">Votre organigramme d’assistants</h3>
+              <p className="vt-rv">Qui décide, qui exécute, qui rapporte. Vous pouvez parler à chaque niveau, par exemple « Où en est la relance des impayés ? » : l’assistant lit l’état réel, il ne devine pas.</p>
+              <figure className="vt-org vt-rv" aria-label="L’organigramme de vos assistants, du haut vers le bas">
+                <div className="vt-rang">
+                  <div className="vt-rang-l"><small>Rang 0</small><b>Vous</b></div>
+                  <div className="vt-noeuds"><div className="vt-noeud vt-noeud--vous"><b>Vous et votre équipe</b><em>Vous décidez, vous validez, vous pouvez tout couper.</em></div></div>
+                </div>
+                <div className="vt-rang">
+                  <div className="vt-rang-l"><small>Rang 1</small><b>Pilotage</b></div>
+                  <div className="vt-noeuds">
+                    <div className="vt-noeud"><b>Le Cerveau</b><em>Trie, lit et écrit, parle, vérifie. Il répartit le travail et ne décide jamais d’un montant.</em></div>
+                    <div className="vt-noeud"><b>La porte de conformité</b><em>Un veto sur tout ce qui sort. Elle ne peut rien envoyer elle-même.</em></div>
                   </div>
                 </div>
-                <div className="ent-rang">
-                  <div className="ent-rang-l"><small>Rang 1</small><b>Pilotage</b></div>
-                  <div className="ent-noeuds ent-noeuds--2">
-                    <div className="ent-noeud ent-noeud--cerveau"><b>Le Cerveau</b><em>Trie, lit et écrit, parle, vérifie. Il répartit le travail et ne décide jamais d’un montant.</em></div>
-                    <div className="ent-noeud"><b>La porte de conformité</b><em>Un veto sur tout ce qui sort. Elle ne peut rien envoyer elle-même.</em></div>
-                  </div>
-                </div>
-                <div className="ent-rang">
-                  <div className="ent-rang-l"><small>Rangs 2 et 3</small><b>Services</b></div>
+                <div className="vt-rang">
+                  <div className="vt-rang-l"><small>Rangs 2 et 3</small><b>Services</b></div>
                   <div>
-                    <ul className="ent-services">
+                    <div className="vt-noeuds">
                       {SERVICES.map((s) => (
-                        <li key={s.nom} className="ent-service">
-                          <span className="ent-service-chef">Chef de service</span>
+                        <div key={s.nom} className="vt-noeud">
+                          <span className="vt-noeud-chef">Chef de service</span>
                           <b>{s.nom}</b>
                           <ul>{s.specialistes.map((x) => <li key={x}>{x}</li>)}</ul>
-                        </li>
+                        </div>
                       ))}
-                    </ul>
-                    <p className="ent-autres">Et selon ce qui vous fait perdre du temps : {AUTRES_SERVICES.join(', ')}.</p>
+                    </div>
+                    <p className="vt-note">Et selon ce qui vous fait perdre du temps : {AUTRES_SERVICES.join(', ')}.</p>
                   </div>
                 </div>
-                <div className="ent-rang">
-                  <div className="ent-rang-l"><small>Rang 3</small><b>Connecteurs</b></div>
-                  <div className="ent-noeuds">
-                    <div className="ent-noeud ent-noeud--outils"><b>Vos outils</b><em>Les connecteurs lisent, et n’écrivent que sur la liste d’accès que vous signez.</em></div>
-                  </div>
+                <div className="vt-rang">
+                  <div className="vt-rang-l"><small>Rang 3</small><b>Connecteurs</b></div>
+                  <div className="vt-noeuds"><div className="vt-noeud"><b>Vos outils</b><em>Les connecteurs lisent, et n’écrivent que sur la liste d’accès que vous signez.</em></div></div>
                 </div>
               </figure>
             </div>
 
-            {/* 2b. Les outils, sous leur vrai nom, en étiquettes de texte (aucun logo). */}
-            <div className="ent-bloc ent-bloc--2" id="outils">
-              <div className="ent-bloc-t reveal">
-                <h3>Vos outils branchés, sous leur vrai nom</h3>
-                <p>Les assistants travaillent dans vos outils, pas à côté. Vous donnez vous-même chaque accès ; chaque outil commence en lecture, et on vérifie qu’il se lit bien avant de vous promettre quoi que ce soit.</p>
-              </div>
-              <dl className="ent-outils reveal-kids">
+            {/* 3b. Les outils, sous leur vrai nom, en étiquettes de texte. */}
+            <div className="vt-sous" id="outils">
+              <h3 className="vt-rv">Vos outils branchés, sous leur vrai nom</h3>
+              <p className="vt-rv">Les assistants travaillent dans vos outils, pas à côté. Vous donnez vous-même chaque accès ; chaque outil commence en lecture, et on vérifie qu’il se lit bien avant de vous promettre quoi que ce soit.</p>
+              <dl className="vt-outils vt-rvk">
                 {OUTILS.map((g) => (
-                  <div key={g.groupe} className="ent-outils-g">
+                  <div key={g.groupe}>
                     <dt>{g.groupe}</dt>
-                    <dd><ul>{g.noms.map((n) => <li key={n} className="ent-tag">{n}</li>)}</ul></dd>
+                    <dd><ul>{g.noms.map((n) => <li key={n}>{n}</li>)}</ul></dd>
                   </div>
                 ))}
               </dl>
             </div>
 
-            {/* 2c. Le CRM et les applications sur mesure (§ 2.5). */}
-            <div className="ent-bloc ent-bloc--plein" id="applications">
-              <div className="ent-bloc-t reveal">
-                <h3>Votre CRM et vos applications sur mesure</h3>
-                <p>À votre nom et à vos couleurs. On part de ce catalogue, on choisit et on adapte ce qu’exige votre entreprise. Un écran par rôle, et tout ce qu’un assistant fait, un bouton le fait aussi.</p>
-              </div>
-              <ul className="ent-apps reveal-kids">
+            {/* 3c. Le CRM et les applications sur mesure (§ 2.5). */}
+            <div className="vt-sous" id="applications">
+              <h3 className="vt-rv">Votre CRM et vos applications sur mesure</h3>
+              <p className="vt-rv">À votre nom et à vos couleurs. On part de ce catalogue, on choisit et on adapte ce qu’exige votre entreprise. Un écran par rôle, et tout ce qu’un assistant fait, un bouton le fait aussi.</p>
+              <ul className="vt-apps vt-rvk">
                 {APPLICATIONS.map((a) => (
-                  <li key={a.nom} className={`ent-app lp-spot${a.large ? ' ent-app--large' : ''}`}>
-                    <span className="ent-app-pour">Pour : {a.pour}</span>
+                  <li key={a.nom} className={a.large ? 'large' : undefined}>
+                    <span>Pour : {a.pour}</span>
                     <b>{a.nom}</b>
                     <p>{a.fait}</p>
                   </li>
@@ -238,9 +242,9 @@ export default function Entreprise() {
               </ul>
             </div>
 
-            {/* 2d. Les données en Europe — sans dire que rien n'en sort : les modèles d'IA ne sont pas tous en Europe. */}
-            <div className="ent-europe reveal" id="donnees">
-              <span className="ent-europe-i">{I.europe}</span>
+            {/* 3d. Les données en Europe — sans dire que rien n'en sort : les modèles d'IA ne sont pas tous en Europe. */}
+            <div className="vt-europe vt-sous vt-rv" id="donnees">
+              {I.europe}
               <div>
                 <h3>Vos données hébergées en Europe</h3>
                 <p>Votre base de données est chez Supabase, à Francfort (région eu-central-1). D’un client à l’autre, seuls les gabarits se réutilisent, jamais les données. Les modèles d’IA, eux, ne sont pas tous en Europe : chaque fournisseur est nommé dans le contrat de sous-traitance, et aucune de vos données ne part vers un modèle gratuit en ligne.</p>
@@ -249,22 +253,22 @@ export default function Entreprise() {
           </div>
         </section>
 
-        {/* 3. Studio, Signature et Entreprise côte à côte (§ 2.2). */}
-        <section className="lp-blk lp-clair ent-cmp" id="comparer">
-          <div className="container">
-            <div className="lp-head2 c reveal">
-              <span className="lp-kick">{PLANS.studio.label}, {PLANS.signature.label}, Entreprise</span>
-              <h2>Ce que le sur-mesure ajoute.</h2>
+        {/* 4. Studio, Signature et Entreprise côte à côte (§ 2.2). */}
+        <section className="vt-blk" id="comparer">
+          <div className="vt-c">
+            <div className="vt-tete c vt-rv">
+              <span className="vt-pastille">{PLANS.studio.label}, {PLANS.signature.label}, Entreprise</span>
+              <h2 className="vt-titre vt-titre--espace">Ce que le sur-mesure ajoute.</h2>
               <p>Le même moteur que Signature, avec la même autonomie. Ce qui change, c’est que tout est écrit pour vous.</p>
             </div>
-            <div className="ent-table-cadre reveal">
-              <table className="ent-table">
+            <div className="vt-table-cadre vt-rv" role="region" aria-label="Comparaison, défilement horizontal" tabIndex={0}>
+              <table className="vt-table">
                 <thead>
                   <tr>
                     <th scope="col"><span className="sr-only">Ligne</span></th>
                     <th scope="col">{PLANS.studio.label}</th>
                     <th scope="col">{PLANS.signature.label}</th>
-                    <th scope="col" className="ent-col">Entreprise</th>
+                    <th scope="col" className="vt-col">Entreprise</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -273,7 +277,7 @@ export default function Entreprise() {
                       <th scope="row">{l.ligne}</th>
                       <td data-col={PLANS.studio.label}>{l.studio}</td>
                       <td data-col={PLANS.signature.label}>{l.signature}</td>
-                      <td data-col="Entreprise" className="ent-col">{l.entreprise}</td>
+                      <td data-col="Entreprise" className="vt-col">{l.entreprise}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -282,40 +286,36 @@ export default function Entreprise() {
           </div>
         </section>
 
-        {/* 4. Comment ça se passe : les cinq temps (§ 2.8, § 2.4). */}
-        <section className="lp-blk ent-parcours" id="parcours">
-          <div className="container">
-            <div className="lp-head2 c reveal">
-              <span className="lp-kick">Comment ça se passe</span>
-              <h2>Cinq temps, et rien ne se construit sans votre accord écrit.</h2>
+        {/* 5. Comment ça se passe : les cinq temps (§ 2.8, § 2.4). */}
+        <section className="vt-blk vt-blk--doux" id="parcours">
+          <div className="vt-c">
+            <div className="vt-tete c vt-rv">
+              <h2 className="vt-titre">Cinq temps, et rien ne se construit sans votre accord écrit.</h2>
             </div>
-            <ol className="ent-temps reveal-kids">
+            <ol className="vt-temps vt-rvk">
               {TEMPS.map((t, i) => (
-                <li key={t.titre} className="ent-temps-e">
-                  <span className="ent-temps-n" aria-hidden="true">{i + 1}</span>
+                <li key={t.titre}>
+                  <i aria-hidden="true">{i + 1}</i>
                   <b>{t.titre}</b>
                   <p>{t.texte}</p>
                 </li>
               ))}
             </ol>
-            <div className="ent-relance reveal">
-              <p>Le premier temps, c’est un rendez-vous.</p>
-              <a className="lp-btn lp-btn--p" href={LIEN} data-entreprise-contact>Parler à l’équipe</a>
+            <div className="vt-faq-plus vt-rv">
+              <p className="vt-note">Le premier temps, c’est un rendez-vous.</p>
+              <p><a className="vt-btn" href={LIEN} {...attributsRdv} data-entreprise-rdv>Parlons de votre activité</a></p>
             </div>
           </div>
         </section>
 
-        {/* 5. Les garanties. */}
-        <section className="lp-blk ent-garanties" id="garanties">
-          <div className="container">
-            <div className="lp-head2 c reveal">
-              <span className="lp-kick">Vos garanties</span>
-              <h2>Ce qui est écrit au contrat.</h2>
-            </div>
-            <ul className="ent-gar reveal-kids">
+        {/* 6. Les garanties. */}
+        <section className="vt-blk" id="garanties">
+          <div className="vt-c">
+            <div className="vt-tete c vt-rv"><h2 className="vt-titre">Ce qui est écrit au contrat.</h2></div>
+            <ul className="vt-gars vt-rvk">
               {GARANTIES.map((g) => (
-                <li key={g.titre} className="ent-gar-e lp-spot">
-                  <span className="ent-gar-i">{g.icone}</span>
+                <li key={g.titre} className="vt-gar">
+                  {g.icone}
                   <b>{g.titre}</b>
                   <p>{g.texte}</p>
                 </li>
@@ -324,27 +324,31 @@ export default function Entreprise() {
           </div>
         </section>
 
-        {/* 6. Questions fréquentes. */}
-        <section className="lp-blk" id="questions">
-          <div className="container">
-            <div className="lp-head2 c reveal"><span className="lp-kick">Questions</span><h2>Ce qu’on nous demande avant le rendez-vous.</h2></div>
-            <div className="lp-faq">
+        {/* 7. Questions fréquentes. */}
+        <section className="vt-blk vt-blk--doux" id="questions">
+          <div className="vt-c vt-c--etroit">
+            <h2 className="vt-titre c vt-rv">Ce qu’on nous demande avant le rendez-vous.</h2>
+            <div className="vt-faq">
               {QUESTIONS.map((f) => (
-                <details className="faq-item" key={f.q}>
-                  <summary>{f.q}</summary>
-                  <div className="faq-a">{f.r}</div>
+                <details className="vt-q" key={f.q}>
+                  <summary>{f.q}<i aria-hidden="true" /></summary>
+                  <div className="vt-q-r">{f.r}</div>
                 </details>
               ))}
             </div>
           </div>
         </section>
 
-        {/* 7. Le bandeau final. */}
-        <section className="lp-blk lp-final reveal">
-          <div className="container">
-            <h2>Parlons de ce qui vous fait<br /><span className="g">perdre du temps.</span></h2>
-            <p>Un premier rendez-vous pour comprendre votre entreprise et vos outils. Ensuite, une proposition avec deux options réelles.</p>
-            <a className="lp-btn lp-btn--p lp-btn--lg" href={LIEN} data-entreprise-contact>Parler à l’équipe</a>
+        {/* 8. Le bandeau final. */}
+        <section className="vt-blk">
+          <div className="vt-c">
+            <div className="vt-final vt-rv">
+              <h2>Parlons de ce qui vous fait perdre du temps.</h2>
+              <p>Un premier rendez-vous pour comprendre votre entreprise et vos outils. Ensuite, une proposition avec deux options réelles.</p>
+              <div className="vt-cta">
+                <a className="vt-btn vt-btn--lg" href={LIEN} {...attributsRdv} data-entreprise-rdv>Parlons de votre activité</a>
+              </div>
+            </div>
           </div>
         </section>
       </main>

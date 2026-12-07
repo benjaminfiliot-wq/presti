@@ -539,20 +539,21 @@ console.log('\n— EG-4 : migration, lanceur, textes —')
   const route = lire('app/api/subscribe/route.ts'), param = lire('app/parametres/SectionAbonnement.tsx')
   T('/abonnement : le choix « essai » ET le choix « payer » sont côte à côte (le paiement existe aussi sans essai)', /data-abo-essai=\{o\.id\}/.test(abo) && /data-abo-payer=\{o\.id\}/.test(abo) && /souscrire\(o\.id, 'payer'\)/.test(abo) && /souscrire\(o\.id, 'essai'\)/.test(abo))
   T('Paramètres : le choix « payer » existe à côté de l’essai', /souscrire\(id, 'payer'\)/.test(param) && /data-abo-payer=\{id\}/.test(param) && /mode\s*\}\)/.test(param))
-  T('accueil : chaque offre propose « s’abonner directement » en plus de l’essai', /data-payer-direct=\{o\.id\}/.test(lire('app/page.tsx')) && /abonnement=\$\{o\.id\}/.test(lire('app/page.tsx')))
+  // 07/12/2026 (refonte M1) : les cartes d'offres détaillées, avec « s'abonner directement », sont sur /offres (l'accueil n'a plus de grille).
+  T('/offres : chaque offre propose « s’abonner directement » en plus de l’essai', /data-payer-direct=\{o\.id\}/.test(lire('app/offres/page.tsx')) && /abonnement=\$\{o\.id\}/.test(lire('app/offres/page.tsx')))
   const inscription = lire('app/signup/page.tsx'), suite = lire('lib/suiteSure.ts')
   T('« s’abonner directement » (accueil) : l’inscription poursuit vers le paiement de CETTE offre, et seulement vers elle', /get\('abonnement'\)/.test(inscription) && /voulue === 'studio' \|\| voulue === 'signature'/.test(inscription) && !/voulue === 'essentiel'/.test(inscription) && /\/onboarding\?suite=/.test(inscription)
     && /\^\\\/abonnement\\\?offre=\(studio\|signature\)\$/.test(suite))
   T('/api/subscribe : mode « payer » = Checkout sans essai (carte tout de suite), le droit à l’essai n’est pas consommé', /b\?\.mode === 'payer'/.test(route) && /champsCheckoutEssai\(offre\.id, decision\.essai && !payerTout\)/.test(route))
   const carte = toutes.filter(({ l }) => /sans carte/i.test(l))
-  const PERMIS = new Set(['app/page.tsx', 'app/abonnement/page.tsx', 'app/cgu/page.tsx', 'app/parametres/SectionAbonnement.tsx', 'lib/aide.ts', 'lib/faq.ts', 'lib/plans.ts', 'lib/comparatifConcurrents.ts', 'lib/crieur/faits.ts', 'lib/essaiGratuitServeur.ts', 'app/api/stripe/webhook/route.ts',
+  const PERMIS = new Set(['app/page.tsx', 'app/offres/page.tsx', 'app/abonnement/page.tsx', 'app/cgu/page.tsx', 'app/parametres/SectionAbonnement.tsx', 'lib/aide.ts', 'lib/faq.ts', 'lib/plans.ts', 'lib/comparatifConcurrents.ts', 'lib/crieur/faits.ts', 'lib/essaiGratuitServeur.ts', 'app/api/stripe/webhook/route.ts',
     // 21/10 : le centre d'aide dit l'essai des abonnements (durées et crédits LUS dans le code, contrôlés par scripts/aide-automatique-qa.mjs, section 7)
     'app/aide/TableauOffres.tsx',
     // 02/11 : les pages SEO du 27/10 (encore hors git) disent l'essai des abonnements, durées LUES dans ESSAI_JOURS ; relues ligne à ligne.
     'app/SeoBlocs.tsx', 'app/logiciel-devis-artisan/page.tsx'])
   const intrus = carte.filter((x) => !PERMIS.has(x.f))
   T('« sans carte » : uniquement dans les fichiers relus (offre d’Essai gratuite ou essai des abonnements)', intrus.length === 0, intrus.map((x) => `${x.f}:${x.n}`).join(', '))
-  const gratuitSeul = carte.filter(({ f, l }) => ['app/page.tsx', 'lib/plans.ts', 'lib/crieur/faits.ts'].includes(f) && !/ESSAI_JOURS/.test(l))
+  const gratuitSeul = carte.filter(({ f, l }) => ['app/page.tsx', 'app/offres/page.tsx', 'lib/plans.ts', 'lib/crieur/faits.ts'].includes(f) && !/ESSAI_JOURS/.test(l))
   const sansPreuve = gratuitSeul.filter(({ l }) => !(/3 crédits|Essai offert|Essai gratuit|vraies demandes|crédits offerts|3 réponses ou devis|3 devis offerts|juger les devis chiffrés|maquette/i.test(l) || /Sans carte<\/b>/.test(l)))
   T('« sans carte » hors ESSAI_JOURS : seulement l’offre d’Essai (3 crédits) ou la maquette — jamais une offre payante', sansPreuve.length === 0, sansPreuve.map((x) => `${x.f}:${x.n} ${x.l.trim().slice(0, 90)}`).join(' | '))
   T('les CGU disent l’essai, une fois par compte, sans prélèvement sans carte', /Essai gratuit sans carte/.test(lire('app/cgu/page.tsx')) && /une seule fois par compte/.test(lire('app/cgu/page.tsx')))
