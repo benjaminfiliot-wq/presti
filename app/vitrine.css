@@ -169,15 +169,15 @@
 /* ---------- 6. comparatif : colonne sombre cochée / colonne claire barrée, dans un halo corail ---------- */
 .vt-cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;padding:.8rem;border-radius:40px;background:linear-gradient(135deg,var(--co-pale),#fff 60%);border:1px solid var(--line2)}
 .vt-cmp-col{border-radius:32px;padding:clamp(1.4rem,3vw,2.2rem);background:#fff;border:1px solid var(--line)}
-.vt-cmp-col--presti{background:var(--ink);border-color:var(--ink);color:#fff}
+.vt-cmp-col--presti{background:var(--co-pale);border-color:var(--co-pale2);color:var(--ink)}
 .vt-cmp-t{display:inline-block;font-weight:650;font-size:.92rem;padding:.4rem .8rem;border-radius:999px;border:1px solid var(--line);margin-bottom:1.2rem}
-.vt-cmp-col--presti .vt-cmp-t{border-color:rgba(255,255,255,.16);color:#F1E6DF}
+.vt-cmp-col--presti .vt-cmp-t{border-color:var(--co-pale2);background:#fff;color:var(--co-ink)}
 .vt-cmp ul{list-style:none;margin:0;padding:0;display:grid;gap:.95rem}
 .vt-cmp li{display:flex;gap:.75rem;align-items:flex-start;line-height:1.45}
 .vt-cmp-col:not(.vt-cmp-col--presti) li{color:var(--muted)}
 .vt-cmp-i{flex:none;display:grid;place-items:center;width:1.5rem;height:1.5rem;border-radius:8px;border:1px dashed var(--line)}
 .vt-cmp-i svg{width:1rem;height:1rem;stroke:currentColor}
-.vt-cmp-col--presti .vt-cmp-i{border-color:rgba(217,119,87,.55);color:var(--co2)}
+.vt-cmp-col--presti .vt-cmp-i{border:0;background:var(--co-ink);color:#fff}
 @media (max-width:760px){.vt-cmp{grid-template-columns:1fr;border-radius:32px}}
 /* L'avant de Presti écrase le comparatif ligne à ligne : sur grand écran les deux colonnes ont la même hauteur de lignes. */
 @media (min-width:761px){.vt-cmp li{min-height:3.1rem}}
