@@ -83,7 +83,15 @@
 .vt .lp-foot nav{flex-direction:row;flex-wrap:wrap;gap:.4rem 1.6rem;font-size:.95rem}
 .vt .lp-foot nav a{color:var(--muted)}
 .vt .lp-foot-bas{margin:0;padding:1rem 0 1.6rem;border-top:0;color:var(--faint)}
-@media (max-width:760px){.vt .lp-foot-marque .lp-btn{margin-left:0}.vt .lp-foot nav a{min-height:44px;display:inline-flex;align-items:center}}
+@media (max-width:760px){
+  .vt .lp-foot{padding-top:2rem}
+  .vt .lp-foot-mot{margin-bottom:1rem}
+  .vt .lp-foot-haut{column-gap:.8rem;row-gap:0;padding:.65rem 0 0}
+  .vt .lp-foot-marque .lp-btn{order:0;margin-left:auto;min-height:44px}
+  .vt .lp-foot nav{flex-basis:100%;gap:0 .9rem}
+  .vt .lp-foot nav a{min-height:44px;display:inline-flex;align-items:center}
+  .vt .lp-foot-bas{padding:.75rem 0 1.15rem}
+}
 
 /* ======================================================================
    1. HÉROS : titre à gauche, sous-titre et boutons à droite, puis le carrousel d'agents dans une lueur corail
@@ -97,12 +105,12 @@
 @media (max-width:420px){.vt-cta .vt-btn{flex:1 1 auto}}
 
 /* le carrousel : boutons radio + CSS (marche sans JavaScript ; VitrineMotion le fait défiler seul, sauf mouvement réduit) */
-.vt-car{position:relative;height:clamp(480px,44vw,620px);margin-top:clamp(2rem,4vw,3.5rem)}
+.vt-car{position:relative;display:grid;grid-template-rows:1fr auto;min-height:clamp(530px,44vw,620px);margin-top:clamp(2rem,4vw,3.5rem)}
 .vt-car::before{content:"";position:absolute;inset:-10% -30% 0;pointer-events:none;
   background:radial-gradient(42% 55% at 50% 78%,rgba(217,119,87,.26),rgba(184,92,60,.08) 55%,transparent 75%)}
 .vt-car::after{content:"";position:absolute;left:-30%;right:-30%;bottom:-2px;height:38%;pointer-events:none;background:linear-gradient(180deg,transparent,var(--bg) 92%)}
 .vt-car-r{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
-.vt-car-piste{position:absolute;inset:0;display:grid;place-items:start center;padding-top:8px}
+.vt-car-piste{position:relative;display:grid;grid-template-columns:minmax(0,1fr);place-items:start center;padding-top:8px}
 .vt-agent{grid-area:1/1;width:min(470px,84vw);--o:2;--v:0;--s:.8;
   transform:translateX(calc(var(--o) * min(540px,78vw))) scale(var(--s));opacity:var(--v);transition:transform .8s var(--ease),opacity .8s var(--ease);
   filter:saturate(calc(var(--v) + .2))}
@@ -112,8 +120,8 @@
 .vt-car-r[data-k="2"]:checked~.vt-car-piste .vt-agent[data-k="3"],.vt-car-r[data-k="3"]:checked~.vt-car-piste .vt-agent[data-k="0"]{--o:1;--v:.32;--s:.86}
 .vt-car-r[data-k="0"]:checked~.vt-car-piste .vt-agent[data-k="3"],.vt-car-r[data-k="1"]:checked~.vt-car-piste .vt-agent[data-k="0"],
 .vt-car-r[data-k="2"]:checked~.vt-car-piste .vt-agent[data-k="1"],.vt-car-r[data-k="3"]:checked~.vt-car-piste .vt-agent[data-k="2"]{--o:-1;--v:.32;--s:.86}
-.vt-car-nav{position:absolute;left:50%;bottom:36px;transform:translateX(-50%);display:flex;gap:.9rem;z-index:3;border-radius:16px}
-.vt-car-nav label{display:none;place-items:center;width:56px;height:40px;border-radius:13px;cursor:pointer;color:var(--ink);
+.vt-car-nav{position:relative;justify-self:center;display:flex;gap:.9rem;z-index:3;border-radius:16px;margin:1.4rem 0 2rem}
+.vt-car-nav label{display:none;place-items:center;width:56px;height:44px;border-radius:13px;cursor:pointer;color:var(--ink);
   background:rgba(255,255,255,.06);border:1px solid var(--line3);backdrop-filter:blur(8px);transition:background .2s}
 .vt-car-nav label svg{width:18px;height:18px;stroke:currentColor}
 .vt-car-r[data-k="0"]:checked~.vt-car-nav [data-pour="0"],.vt-car-r[data-k="1"]:checked~.vt-car-nav [data-pour="1"],
@@ -159,6 +167,8 @@
 .vt-ag-etapes .ok i{border:0;background:rgba(70,200,154,.16);color:var(--ok)}
 .vt-ag-etapes .co{border-color:rgba(217,119,87,.4);color:var(--ink)}
 .vt-ag-etapes .co i{border:0;background:rgba(217,119,87,.18);color:var(--co2)}
+@media (max-width:860px){.vt-car-nav{margin-bottom:1.125rem}}
+@media (max-width:420px){.vt-ag{padding-inline:20px}.vt-ag-liste li{gap:8px}.vt-ag-liste i{width:32px;height:32px}.vt-ag-liste em{white-space:normal;text-align:right}}
 
 /* ======================================================================
    2. LA SCÈNE : pilule « Nouvelle demande », trait, carte de réponse avec les points de saisie, trait, pilule « Devis prêt »
@@ -223,18 +233,20 @@
 .vt-q4{flex:none;display:grid;grid-template-columns:repeat(2,9px);gap:6px}
 .vt-q4 i{width:9px;height:9px;border-radius:50%;background:#4A4640}
 .vt-q4 i:nth-child(2),.vt-q4 i:nth-child(3){background:#6E6961}
-.vt-benef .vt-iso{position:absolute;right:-150px;top:-70px;width:1100px;height:860px;opacity:.92}
-.vt-iso-plan{position:absolute;left:50%;top:50%;width:700px;height:700px;transform:translate(-50%,-50%) rotateX(55deg) rotateZ(-45deg) scale(1.38)}
+.vt-benef .vt-iso{position:absolute;right:0;top:-72px;width:65%;height:730px}
+.vt-iso-plan{position:absolute;left:50%;top:50%;width:700px;height:700px;transform:translate(-50%,-50%) rotateX(55deg) rotateZ(-45deg) scale(1.07)}
 .vt-iso-liens{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:rgba(255,255,255,.12);stroke-width:2.5}
 .vt-iso-liens path:first-child{stroke:rgba(217,119,87,.35)}
-.vt-iso-tuile{position:absolute;height:150px;border-radius:24px;background:linear-gradient(135deg,#17161C,#0F0E13);border:1px solid rgba(255,255,255,.09);padding:16px;
+.vt-iso-tuile{position:absolute;height:150px;border-radius:24px;background:linear-gradient(135deg,var(--elev),var(--surf));border:1px solid var(--line3);padding:16px;
   box-shadow:-18px 18px 0 -6px rgba(255,255,255,.015)}
 .vt-iso-tuile::before,.vt-iso-tuile::after{content:"";position:absolute;width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.18);top:8px;left:8px}
 .vt-iso-tuile::after{left:auto;right:8px;top:auto;bottom:8px}
 .vt-iso-in{height:100%;border-radius:16px;border:1px solid rgba(255,255,255,.06);display:grid;place-items:center;background:rgba(255,255,255,.015)}
 .vt-iso-tuile.fort{border-color:rgba(217,119,87,.3)}
 .vt-iso-tuile.fort .vt-iso-in{background:rgba(217,119,87,.06)}
-.vt-iso-l{position:absolute;left:10px;top:calc(100% + 14px);padding:.35rem .8rem;border-radius:10px;border:1px solid rgba(255,255,255,.1);color:#77726B;font-size:15px;white-space:nowrap;background:#0B0A0E}
+.vt-iso-l{position:absolute;left:10px;top:calc(100% + 14px);padding:.35rem .8rem;border-radius:10px;border:1px solid var(--line);color:var(--ink2);font-size:15px;white-space:nowrap;background:var(--bg2)}
+@media (max-width:1320px){.vt-iso-plan{transform:translate(-50%,-50%) rotateX(55deg) rotateZ(-45deg) scale(.86)}}
+@media (max-width:1160px){.vt-iso-plan{transform:translate(-50%,-50%) rotateX(55deg) rotateZ(-45deg) scale(.76)}}
 @media (max-width:1000px){
   .vt-benef{grid-template-columns:1fr;min-height:0}
   .vt-benef .vt-iso{position:relative;right:auto;top:auto;width:100%;height:420px;order:2;margin:-1rem 0}
@@ -242,7 +254,8 @@
   .vt-benef-g{display:contents}
   .vt-benef-g>.vt-titre{order:1}.vt-benef-liste{order:3}
 }
-@media (max-width:560px){.vt-benef-liste{grid-template-columns:1fr;gap:1.4rem}.vt-benef .vt-iso{height:330px}.vt-benef .vt-iso-plan{transform:translate(-50%,-50%) rotateX(55deg) rotateZ(-45deg) scale(.44)}}
+@media (max-width:560px){.vt-benef-liste{grid-template-columns:1fr;gap:1.4rem}.vt-benef .vt-iso{height:260px}.vt-benef .vt-iso-plan{transform:translate(-50%,-50%) rotateX(55deg) rotateZ(-45deg) scale(.44)}}
+@media (max-width:374px){.vt-benef .vt-iso-plan{transform:translate(-50%,-50%) rotateX(55deg) rotateZ(-45deg) scale(.34)}}
 
 /* ======================================================================
    5. LE FLUX : grille 2 × 2 de cartes (32 px) à fond pointillé, visuel en haut, titre 28 px et phrase 16 px en bas
@@ -294,7 +307,7 @@
 .vt-pile small{display:block;color:var(--soft);font-size:.82rem}
 .vt-pile b{font-size:1.02rem}
 .vt-pile-frise{list-style:none;display:flex;gap:6px;margin:14px 0 0;padding:0}
-.vt-pile-frise li{flex:1;text-align:center;padding:.35rem 0;border-radius:8px;background:rgba(255,255,255,.05);font-size:.78rem;color:var(--muted);font-weight:600}
+.vt-pile-frise li{flex:1;text-align:center;padding:.35rem 0;border-radius:8px;background:rgba(255,255,255,.05);font-size:.78rem;color:var(--ink2);font-weight:600}
 .vt-pile-frise li.on{background:rgba(217,119,87,.16);color:var(--co2)}
 .vt-pile-d1,.vt-pile-d2{position:absolute;left:50%;transform:translateX(-50%);border-radius:22px;border:1px solid var(--line);background:var(--surf)}
 .vt-pile-d1{width:min(290px,80%);height:60px;bottom:calc(50% - 98px);z-index:1}
@@ -356,7 +369,7 @@
 @media (hover:hover) and (pointer:fine){.vt-sm-d .vt-btn--mono:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.3)}}
 .vt-surmesure>*{min-width:0}
 @media (max-width:900px){.vt-surmesure{grid-template-columns:1fr;padding:32px 22px}}
-@media (max-width:560px){.vt-btn--mono{white-space:normal;text-align:center;font-size:.92rem;letter-spacing:.08em;min-height:64px;padding:.8rem 1rem}.vt-offre{padding:32px 22px 28px}}
+@media (max-width:560px){.vt-btn--mono{white-space:normal;text-align:center;font-size:.92rem;letter-spacing:.08em;min-height:64px;padding:.8rem 1rem}.vt-offre{padding:32px 22px 28px}.vt-offre-nom{font-size:1.5rem}}
 
 /* le sélecteur de métier (boutons radio + CSS, sans script) et la gamme */
 .vt-radio{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
@@ -543,6 +556,7 @@
 .vt .lp-mq-accord{color:var(--ink2)}
 .vt .lp-mq-accord input{width:20px;height:20px;min-width:20px;margin:.1rem 0 0;padding:0;accent-color:var(--co)}
 .vt .lp-mq-accord a,.vt .lp-mq-statut{color:var(--co2)}
+.vt .lp-mq-accord a{text-decoration:underline;text-underline-offset:.2em}
 .vt .lp-mq-bas .lp-btn{min-height:48px;padding:.8rem 1.3rem;font-size:1rem}
 @media(max-width:860px){.vt .lp-mq{grid-template-columns:1fr;gap:1.4rem}}
 .vt .od{margin:.6rem 0 0}
