@@ -1,6 +1,6 @@
 // Les emails du produit — chaque point d'envoi est connu, nommé, et dit quelque chose de vrai.
 //
-// Sans IA, sans envoi : on lit le code. Vingt-neuf endroits envoient un email ; ce test refuse
+// Sans IA, sans envoi : on lit le code. Ce test refuse
 // (1) un envoi sans sujet, (2) un envoi vers la boîte morte contact@prestiapp.fr, (3) un type de
 // notification artisan inconnu des préférences (l'artisan ne pourrait pas le couper), et
 // (4) un point d'envoi qui apparaîtrait sans être ajouté ici — la liste ci-dessous est la
@@ -22,8 +22,13 @@ const CARTE = {
   'app/api/conversation/route.ts': 'artisan : nouveau message / réponse envoyée / demande sensible',
   'app/api/conversation/stream/route.ts': 'artisan : nouveau message sur le fil',
   'app/api/conversation/devis/route.ts': 'artisan : devis accepté ou modification demandée',
+  'app/api/crm/apres-chantier/message/route.ts': 'client : message de l’artisan après le chantier',
+  'app/api/crm/commandes/[id]/relancer/route.ts': 'fournisseur : relance d’une commande par l’artisan',
+  'app/api/crm/relances/envoyer/route.ts': 'client : relance de l’artisan depuis le CRM',
+  'app/api/cron/crieur/route.ts': 'entreprise : bilan ou erreur de programmation des publications',
   'app/api/cron/relances/route.ts': 'prospect : relance J+2/5/10 au nom de l’artisan',
   'app/api/devis/[id]/envoyer/route.ts': 'prospect : le devis PDF, au nom de l’artisan',
+  'app/api/factures/relances-auto/a-valider/route.ts': 'client : relance d’impayé validée par l’artisan',
   'app/api/leads/contact/route.ts': 'artisan + prospect : coordonnées laissées après coup',
   'app/api/leads/route.ts': 'artisan : nouvelle demande ; prospect : première réponse',
   'app/api/messages/route.ts': 'prospect : réponse de l’artisan depuis sa boîte',
@@ -35,11 +40,22 @@ const CARTE = {
   'app/api/controle/apports/[id]/statut/route.ts': 'apporteur : son apport a ete refuse ou conteste',
   'app/api/controle/clients/[id]/action/route.ts': 'artisan : message ecrit depuis le Poste de controle',
   'app/api/controle/courriers/[fil]/action/route.ts': 'correspondant : la reponse de Presti dans son fil',
+  'app/api/controle/packs/[id]/route.ts': 'acheteur : livraison du pack publicitaire et liens de téléchargement',
+  'app/api/controle/sites/[id]/route.ts': 'acheteur : dossier de livraison du site',
   'app/api/support/demande/route.ts': 'entreprise : un artisan demande de l’aide depuis sa console',
   'app/api/controle/support/demander/route.ts': 'artisan : Presti demande à regarder un élément de son compte',
-  'lib/alertes.ts': 'entreprise et artisan : les huit motifs d’alerte',
+  'lib/alertes.ts': 'entreprise et artisan : alertes de la ronde et simulations',
+  'lib/canaux/serveur.ts': 'artisan : nouvelle demande reçue via un canal connecté',
+  'lib/comptaAutomatisationsTour.ts': 'artisan : alerte d’impayés ; comptable : export mensuel des factures',
+  'lib/envoisPdfServeur.ts': 'client : devis ou facture en PDF, au nom de l’artisan',
+  'lib/envoisServeur.ts': 'prospect : réponse au nom de l’artisan',
+  'lib/packPubServeur.ts': 'entreprise : paiement d’un pack publicitaire ou anomalie de paiement',
+  'lib/pilote/executeur.ts': 'client ou prospect : réponse de l’artisan via le pilote',
   'lib/purgeComptes.ts': 'entreprise : compte purgé ou anonymisé',
   'lib/reglesServeur.ts': 'artisan : devis préparé ou envoyé par une règle',
+  'lib/relancesImpayesMagasin.ts': 'artisan : notification d’une relance d’impayé à valider',
+  'lib/siteCommandeServeur.ts': 'entreprise : paiement d’une commande de site ou anomalie de paiement',
+  'lib/studio/commandeServeur.ts': 'entreprise : paiement d’un pack Studio ou anomalie de paiement',
 }
 const TYPES = (fs.readFileSync('lib/notificationsTypes.ts', 'utf8').match(/export type TypeNotification = ([^\n]+)/) || ['', ''])[1].match(/'([a-z_]+)'/g)?.map((t) => t.replace(/'/g, '')) ?? []
 T('les types de notification artisan sont lus', TYPES.length >= 3, TYPES.join(','))
