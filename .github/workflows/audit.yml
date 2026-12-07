@@ -24,10 +24,12 @@ concurrency:
 jobs:
   audit:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    # Les E2E partagent la production : ne pas les paralléliser. Le dernier
+    # passage complet a pris près de 44 min, installation comprise.
+    timeout-minutes: 75
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: 22
           cache: npm
@@ -45,7 +47,7 @@ jobs:
         run: node scripts/inventaire-produit.mjs
       - name: Réglages Supabase (lecture seule)
         run: node scripts/verif-supabase-reglages.mjs || true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         if: always()
         with:
           name: inventaire-${{ github.run_id }}
