@@ -3,24 +3,27 @@ import '@/app/vitrine.css'
 import PublicPied from '@/app/PublicPied'
 import PublicNav from '@/app/PublicNav'
 import type { Metadata } from 'next'
-import type { ReactNode } from 'react'
+import Marque from '@/app/Marque'
 import VitrineMotion from '@/app/VitrineMotion'
 import OffreEntreprise from '@/app/OffreEntreprise'
+import { AGENTS, FlecheP, ICONES, IconePoints, Isometrique, PointsDessin, RangeePoints, VisuelCanaux, VisuelPrepare, VisuelSuivi, VisuelValide } from '@/app/VitrineVisuels'
 import { PLANS, ESSAI_JOURS, offreMinimale } from '@/lib/plans'
 import { FAQ } from '@/lib/faq'
-import { beneficesVisibles, canauxOuverts, offreDe, pointsDe, pointsEnPlus } from '@/lib/vitrine'
+import { beneficesVisibles, canauxCourts, pointsCourts } from '@/lib/vitrine'
 import { LIEN_RDV, attributsRdv } from '@/lib/rdvEntreprise'
 
-// La vitrine de Presti, refaite le 07/12/2026 (mission M1 de site-presti) d'après la structure et le rythme de vocalchat.ai
-// (relevé : D:/BENJA/Agence-IA/crm-site/agents/site-presti/livrables/reference-vocalchat.md), avec la charte Presti en clair :
-// fond blanc, un seul accent (le corail), boutons sombres (additif de Benjamin du 07/12). Neuf blocs au plus (M1, étape 2).
+// La vitrine de Presti, refaite le 07/12/2026 (mission M2 de site-presti) : les PATTERNS de vocalchat.ai (structure, composants,
+// proportions, illustrations, mouvement) dans les COULEURS NOIRES de Presti (correction de Benjamin du 07/12 : le fond clair de M1
+// est refusé). Correspondance section par section : D:/BENJA/Agence-IA/crm-site/agents/site-presti/livrables/correspondance-vocalchat.md.
+// Ordre de vocalchat : héros + carrousel d'agents → scène « une demande arrive » → douleurs en UNE carte → bénéfices + schéma
+// isométrique → flux 2 × 2 → comparatif → offres en cartes → FAQ en cartes → appel final → pied au mot géant.
 // AUCUN prix : ni montant, ni grille, ni JSON-LD `offers.price` (décision de Benjamin du 07/12). On propose, on s'adapte :
 // l'outil s'essaie gratuitement, le sur-mesure commence par « Parlons de votre activité » (lib/rdvEntreprise.ts).
-// Chaque texte qui annonce une capacité la lit dans lib/plans.ts et lib/flags.ts (lib/vitrine.ts) ; la grille complète des offres,
-// le comparatif des logiciels et le formulaire de maquette vivent sur /offres.
+// Une phrase par carte. Chaque capacité nommée se lit dans lib/plans.ts et lib/flags.ts (lib/vitrine.ts) ; le détail des offres
+// vit sur /offres, celui du sur-mesure sur /entreprise.
 
 const TITRE = 'Presti : vos demandes, devis, relances et factures, préparés pour vous'
-const DESCRIPTION = 'Presti prépare la réponse à chaque demande, le devis sur vos tarifs, les relances et la facture. Essai gratuit, ou parlons de votre activité.'
+const DESCRIPTION = 'Presti prépare la réponse à vos demandes, le devis sur vos tarifs, les relances et la facture. Essai gratuit, ou parlons de votre activité.'
 
 // Google Search Console : la balise de vérification n'est posée QUE sur la landing — jamais sur
 // /site ni /p, qui vivent sur le domaine de l'artisan (marque blanche).
@@ -42,35 +45,33 @@ const FAQ_ACCUEIL = QUESTIONS_ACCUEIL.map((q) => FAQ.find((f) => f.question === 
 
 const json = (o: unknown) => JSON.stringify(o).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026')
 
-/* Icônes SVG (trait) — jamais d'emoji comme icône. */
-const ico = (d: ReactNode) => <svg viewBox="0 0 24 24" fill="none" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{d}</svg>
-const I = {
-  message: ico(<><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-5A8 8 0 1 1 21 12z" /></>),
-  devis: ico(<><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" /><path d="M14 3v6h6" /><path d="M8 13h8M8 17h5" /></>),
-  relance: ico(<><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8" /><path d="M21 3v5h-5" /><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16" /><path d="M3 21v-5h5" /></>),
-  check: ico(<path d="m5 12.5 4.5 4.5L19 7.5" />),
-  croix: ico(<path d="M6 6l12 12M18 6 6 18" />),
-  fleche: ico(<><path d="M7 17 17 7" /><path d="M8 7h9v9" /></>),
-}
-
-// Les trois douleurs (M1, étape 2.3) : sans chiffre, dites comme l'artisan les vit.
+// Les trois douleurs (PLAN § 4 : demandes et appels perdus, devis qui traînent, factures et relances) : un titre, une phrase,
+// un dessin en points. Aucun chiffre.
 const DOULEURS = [
-  { titre: 'Les demandes et les appels perdus', texte: 'Le client écrit pendant que vous êtes sur un toit. Sans réponse, il contacte le suivant.' },
-  { titre: 'Les devis qui traînent', texte: 'Le devis se tape le soir, après le chantier. Pendant ce temps, le client compare.', fort: true },
-  { titre: 'Les factures et les relances', texte: 'Relancer un devis ou un impayé, c’est la tâche qu’on repousse toujours.' },
+  { titre: 'Les demandes perdues', texte: 'Le client écrit pendant que vous êtes sur un toit. Sans réponse, il appelle le suivant.', motif: 'question' as const },
+  { titre: 'Les devis qui traînent', texte: 'Le devis se tape le soir, après le chantier. Pendant ce temps, le client compare.', motif: 'sablier' as const, fort: true },
+  { titre: 'Les relances oubliées', texte: 'Relancer un devis ou une facture, c’est la tâche qu’on repousse toujours.', motif: 'horloge' as const },
 ]
 
-// Le comparatif honnête (M1, étape 2.6) : des critères vérifiables dans le code, aucun chiffre, aucun coût.
+// Le comparatif honnête : des critères vérifiables dans le code, aucun chiffre, aucun coût.
 const COMPARATIF: { presti: string; autre: string }[] = [
-  { presti: 'Une réponse préparée à chaque demande, même le soir et le week-end', autre: 'Les demandes du soir attendent le lendemain' },
-  { presti: 'Le devis chiffré sur vos tarifs, que vous relisez', autre: 'Le devis tapé ligne par ligne, après le chantier' },
-  { presti: `Les relances J+2, J+5 et J+10 préparées, envoyées seules avec ${SIGNATURE}`, autre: 'Les relances dépendent de la mémoire de chacun' },
-  { presti: 'La facture créée depuis le devis accepté, en un clic', autre: 'Le devis recopié dans la facture' },
-  { presti: 'Vous choisissez ce qui part seul ; jamais un prix estimé ni un paiement sans vous', autre: 'Chaque message reste à écrire, chaque relance à penser' },
+  { presti: 'Une réponse prête, même le soir', autre: 'Les messages du soir attendent' },
+  { presti: 'Le devis chiffré sur vos tarifs', autre: 'Le devis tapé ligne par ligne' },
+  { presti: 'Les relances J+2, J+5 et J+10', autre: 'Les relances au bon souvenir' },
+  { presti: 'La facture depuis le devis, en un clic', autre: 'Le devis recopié dans la facture' },
+  { presti: 'Jamais un prix estimé sans vous', autre: 'Tout repose sur votre soirée' },
+]
+
+// Les cartes de l'outil (format « Custom AI Solutions » de vocalchat) : icône en points, titre bicolore, une phrase (l'accroche de
+// lib/plans.ts), un gros bouton, cinq puces courtes lues dans lib/vitrine.ts (capacités vraies de l'offre). Aucun montant.
+const PUCES_ESSAI = [...pointsCourts('gratuit'), `${PLANS.gratuit.creditsMois} crédits offerts`, 'Sans carte bancaire, sans engagement'] // Essai gratuit : crédits offerts
+const CARTES: { id: string; nom: string; suite: string; accroche: string; essai?: number; puces: string[]; fort?: boolean; graine: number }[] = [
+  { id: 'gratuit', nom: PLANS.gratuit.label, suite: 'gratuit', accroche: PLANS.gratuit.accroche, puces: PUCES_ESSAI, graine: 11 },
+  { id: 'studio', nom: STUDIO, suite: ', vous validez', accroche: PLANS.studio.accroche, essai: ESSAI_JOURS.studio, puces: pointsCourts('studio', 'gratuit'), fort: true, graine: 23 },
+  { id: 'signature', nom: SIGNATURE, suite: ', tout part seul', accroche: PLANS.signature.accroche, essai: ESSAI_JOURS.signature, puces: pointsCourts('signature', 'studio'), graine: 37 },
 ]
 
 export default function Home() {
-  const canaux = canauxOuverts()
   const benefices = beneficesVisibles()
   return (
     <div className="vt">
@@ -102,63 +103,84 @@ export default function Home() {
       <PublicNav accueil />
 
       <main>
-        {/* 1. HÉROS — le résultat pour l'artisan, deux portes : essayer l'outil, ou parler de son activité. */}
+        {/* 1. HÉROS — titre à gauche, une phrase et deux boutons à droite ; dessous, le carrousel des agents Presti (à la place des
+            visages de vocalchat), en boutons radio + CSS : il marche sans JavaScript, VitrineMotion le fait défiler. */}
         <section className="vt-heros">
-          <div className="vt-c vt-heros-grille">
-            <div>
-              <span className="vt-pastille"><i aria-hidden="true" />Pour les artisans du bâtiment et les petites entreprises</span>
+          <div className="vt-c">
+            <div className="vt-heros-grille">
               <h1>Le premier qui répond <span>décroche le chantier.</span></h1>
-            </div>
-            <div className="vt-heros-droite">
-              <p className="vt-lede">Presti prépare la réponse à chaque demande, le devis sur vos tarifs, les relances et la facture. Avec {STUDIO}, vous validez d’un clic ; avec {OFFRE_AUTO}, tout part seul, sans jamais un prix estimé ni un paiement sans vous.</p>
-              <div className="vt-cta">
-                <a className="vt-btn vt-btn--lg" href="/signup">Essayer gratuitement</a>
-                <a className="vt-btn vt-btn--clair vt-btn--lg" href={LIEN_RDV} {...attributsRdv} data-rdv>Parlons de votre activité<span className="vt-fl">{I.fleche}</span></a>
+              <div className="vt-heros-droite">
+                <p className="vt-lede">Presti prépare la réponse à vos demandes, le devis sur vos tarifs, les relances et la facture. Vous validez, ou tout part seul.</p>
+                <div className="vt-cta">
+                  <a className="vt-btn vt-btn--co" href="/signup">Essayer gratuitement</a>
+                  <a className="vt-btn vt-btn--ligne" href={LIEN_RDV} {...attributsRdv} data-rdv>Parlons de votre activité<FlecheP /></a>
+                </div>
+                <p className="vt-confiance">Essai gratuit, sans carte bancaire, sans engagement.</p>
               </div>
-              <p className="vt-confiance">Essai gratuit, sans carte bancaire, sans engagement.</p>
+            </div>
+            <div className="vt-car" data-carrousel role="group" aria-roledescription="carrousel" aria-label="Les agents de Presti, en exemple">
+              {AGENTS.map((a, k) => (
+                <input key={a.id} className="vt-car-r" type="radio" name="vt-car" id={`vt-car-${k}`} data-k={k} defaultChecked={k === 0} aria-label={`${k + 1} sur ${AGENTS.length} : ${a.nom}`} />
+              ))}
+              <div className="vt-car-piste">
+                {AGENTS.map((a, k) => (
+                  <figure key={a.id} className="vt-agent" data-k={k} style={{ margin: 0 }}>
+                    <div className="vt-ag">{a.corps}</div>
+                    <figcaption className="vt-agent-nom">Presti<em>{' · '}</em>{a.nom}</figcaption>
+                  </figure>
+                ))}
+              </div>
+              <div className="vt-car-nav" aria-hidden="true">
+                {AGENTS.map((a, k) => (
+                  <span key={a.id} style={{ display: 'contents' }}>
+                    <label htmlFor={`vt-car-${(k + AGENTS.length - 1) % AGENTS.length}`} data-pour={k} title="Agent précédent">{ICONES.gauche}</label>
+                    <label htmlFor={`vt-car-${(k + 1) % AGENTS.length}`} data-pour={k} title="Agent suivant">{ICONES.droite}</label>
+                  </span>
+                ))}
+              </div>
             </div>
           </div>
         </section>
 
-        {/* 2. LA SCÈNE — une demande arrive, Presti la traite (façon carte d'agent de vocalchat). Interface dessinée en code, marquée
-            « Exemple » : la personne et la demande sont inventées. Aucun montant. */}
-        <section className="vt-blk vt-scene-blk" id="exemple" aria-labelledby="scene-titre">
+        {/* 2. LA SCÈNE — façon « What are Voice AI Agents? » : pilule de la demande, trait, carte de la réponse (points de saisie),
+            trait, pilule du devis. Interface dessinée en code, marquée « Exemple » : la personne et la demande sont inventées. */}
+        <section className="vt-blk" id="exemple" aria-labelledby="scene-titre">
           <div className="vt-c">
-            <h2 id="scene-titre" className="vt-titre c vt-rv">Une demande arrive. Presti s’en occupe.</h2>
+            <h2 id="scene-titre" className="vt-titre c vt-rv">Une demande arrive. <span>Presti s’en occupe.</span></h2>
             <div className="vt-scene vt-rvk" aria-label="Exemple : une demande de client traitée par Presti">
               <div className="vt-appel">
                 <span className="vt-appel-av" aria-hidden="true">MG</span>
-                <span><small>Nouvelle demande · 22 h 14</small><b>Mme Garnier</b></span>
-                <span className="vt-tag">Exemple</span>
+                <span className="vt-appel-t"><small>Nouvelle demande · Exemple</small><b>Mme Garnier</b></span>
+                <span className="vt-appel-b vt-appel-b--non" aria-hidden="true">{ICONES.croix}</span>
+                <span className="vt-appel-b vt-appel-b--oui" aria-hidden="true">{ICONES.envoi}</span>
               </div>
               <span className="vt-trait" aria-hidden="true" />
-              <div className="vt-bulle">
-                <p className="vt-bulle-client">« Bonjour, mon chauffe-eau ne chauffe plus depuis hier soir. Vous pouvez passer cette semaine ? »</p>
-                <div className="vt-bulle-rep">
-                  <span className="vt-bulle-k">Réponse préparée par Presti, dans votre ton</span>
-                  <p>Bonjour Madame Garnier, merci pour votre message. Pour préparer mon passage : de quelle marque est votre chauffe-eau, et quelle est sa capacité ?</p>
+              <div className="vt-rep">
+                <span className="vt-rep-av" aria-hidden="true"><Marque size={30} /></span>
+                <div>
+                  <span className="vt-rep-k">Réponse préparée par <em>Presti</em></span>
+                  <span className="vt-saisie" aria-hidden="true"><i /><i /><i /></span>
+                  <p>« Bonjour Madame Garnier, de quelle marque est votre chauffe-eau, et quelle est sa capacité ? »</p>
                 </div>
               </div>
               <span className="vt-trait" aria-hidden="true" />
-              <ul className="vt-suite">
-                <li><span className="vt-suite-i">{I.devis}</span>Devis préparé sur vos tarifs, à relire</li>
-                <li><span className="vt-suite-i">{I.relance}</span>Relances J+2, J+5, J+10 préparées</li>
-                <li className="vt-suite--ok"><span className="vt-suite-i">{I.check}</span>Validé d’un clic, ou envoyé seul avec {OFFRE_AUTO}</li>
-              </ul>
+              <span className="vt-suite">{ICONES.check}Devis prêt sur vos tarifs, à relire</span>
             </div>
           </div>
         </section>
 
-        {/* 3. TROIS DOULEURS — la seule grande carte sombre de la page (rythme de vocalchat). */}
+        {/* 3. TROIS DOULEURS — UNE grande carte (48 px), la colonne centrale mise en avant, des dessins en points. */}
         <section className="vt-blk" id="douleurs">
           <div className="vt-c">
             <div className="vt-nuit vt-rv">
-              <span className="vt-pastille vt-pastille--nuit">Ce qui fait perdre des chantiers</span>
+              <span className="vt-pastille">Ce qui fait perdre des chantiers<FlecheP /></span>
               <ul className="vt-douleurs">
-                {DOULEURS.map((d) => (
+                {DOULEURS.map((d, k) => (
                   <li key={d.titre} className={d.fort ? 'fort' : undefined}>
-                    <b>{d.titre}</b>
+                    <h3>{d.titre}</h3>
                     <p>{d.texte}</p>
+                    <PointsDessin motif={d.motif} ton={d.fort ? 'corail' : 'gris'} pas={30} graine={k + 2} />
+                    {d.fort ? <a className="vt-btn" href="#comment">Voir comment<FlecheP /></a> : null}
                   </li>
                 ))}
               </ul>
@@ -166,126 +188,97 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 4. COMMENT ÇA MARCHE — quatre étapes en cartes 2 × 2. Les canaux nommés sont seulement ceux dont le drapeau est levé. */}
+        {/* 4. TOUT CE QUI SUIT LA DEMANDE — façon « Perfect workflow » : titre à gauche, les bénéfices vrais en deux colonnes
+            (titres de lib/vitrine.ts, filtrés par drapeaux), le schéma isométrique à droite. */}
+        <section className="vt-blk" id="fonctionnalites">
+          <div className="vt-c vt-benef">
+            <div className="vt-benef-g">
+              <h2 className="vt-titre vt-rv">Tout ce qui suit la demande, au même endroit.</h2>
+              <ul className="vt-benef-liste vt-rvk">
+                {benefices.map((b) => (
+                  <li key={b.titre}><span className="vt-q4" aria-hidden="true"><i /><i /><i /><i /></span>{b.titre}</li>
+                ))}
+              </ul>
+            </div>
+            <Isometrique />
+          </div>
+        </section>
+
+        {/* 5. COMMENT ÇA MARCHE — façon « Fully automated workflow » : 2 × 2 cartes, un visuel en haut, un titre, une phrase. Les
+            entrées nommées sont celles dont le drapeau est levé (lib/vitrine.ts). */}
         <section className="vt-blk" id="comment">
           <div className="vt-c">
-            <div className="vt-tete c vt-rv">
-              <h2 className="vt-titre">Comment ça marche</h2>
-              <p>Quatre temps, de la demande à la facture. Vous gardez la main sur ce qui compte.</p>
-            </div>
+            <h2 className="vt-titre c vt-tete vt-rv">Comment ça marche</h2>
             <ol className="vt-etapes vt-rvk">
               <li className="vt-etape">
-                <span className="vt-etape-n">01</span>
-                <h3>La demande arrive</h3>
-                <ul className="vt-puces">{canaux.map((c) => <li key={c}>{c}</li>)}</ul>
-                <p className="vt-note">La page de contact et la boîte branchée commencent avec {PLANS.studio.label}.</p>
+                <VisuelCanaux canaux={canauxCourts()} />
+                <div><h3>La demande arrive</h3><p>Par votre page de contact, votre boîte e-mail ou vos notifications : tout arrive dans Presti.</p></div>
               </li>
               <li className="vt-etape">
-                <span className="vt-etape-n">02</span>
-                <h3>Presti prépare</h3>
-                <p>La réponse dans votre ton, qui pose les questions qui manquent, sans inventer de prix ni de créneau. Puis le devis chiffré sur vos tarifs.</p>
+                <VisuelPrepare />
+                <div><h3>Presti prépare</h3><p>La réponse dans votre ton, les questions qui manquent, puis le devis chiffré sur vos tarifs.</p></div>
               </li>
               <li className="vt-etape">
-                <span className="vt-etape-n">03</span>
-                <h3>Vous validez, ou ça part seul</h3>
-                <p>Avec {STUDIO}, rien ne part sans votre clic. Avec {SIGNATURE}, la réponse et les relances partent seules, jour et nuit. Jamais un prix estimé, jamais un paiement sans vous.</p>
+                <VisuelValide studio={STUDIO} signature={SIGNATURE} />
+                <div><h3>Vous validez, ou ça part seul</h3><p>Avec {STUDIO}, rien ne part sans votre clic ; avec {OFFRE_AUTO}, tout part seul.</p></div>
               </li>
               <li className="vt-etape">
-                <span className="vt-etape-n">04</span>
-                <h3>Suivi, relances, facture</h3>
-                <p>Les relances à J+2, J+5 et J+10 après la réponse, la facture en un clic quand le devis est accepté, et vos chiffres à jour.</p>
+                <VisuelSuivi />
+                <div><h3>Suivi, relances, facture</h3><p>Les relances à J+2, J+5 et J+10, puis la facture en un clic quand le devis est accepté.</p></div>
               </li>
             </ol>
           </div>
         </section>
 
-        {/* 5. BÉNÉFICES — façon « Perfect workflow » : seulement des capacités vraies, chacune avec l'offre qui l'ouvre (lue dans lib/plans.ts). */}
-        <section className="vt-blk vt-blk--doux" id="fonctionnalites">
-          <div className="vt-c vt-benef">
-            <div className="vt-tete vt-rv">
-              <h2 className="vt-titre">Tout ce qui suit la demande, au même endroit.</h2>
-              <p>Ce que Presti fait aujourd’hui, rien de plus. Chaque ligne dit à partir de quelle offre.</p>
-            </div>
-            <ul className="vt-benef-liste vt-rvk">
-              {benefices.map((b) => (
-                <li key={b.titre}>
-                  <span className="vt-benef-o">{offreDe(b.capacites)}</span>
-                  <b>{b.titre}</b>
-                  <p>{b.texte}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        {/* 6. COMPARATIF HONNÊTE — deux colonnes, cochées / barrées, sur des critères vérifiables, sans chiffre ni coût. */}
+        {/* 6. COMPARATIF HONNÊTE — façon « vs. Traditional Hiring » : critères vérifiables, aucun chiffre ni coût. */}
         <section className="vt-blk" id="comparatif">
           <div className="vt-c">
-            <div className="vt-tete vt-tete--ligne vt-rv">
-              <h2 className="vt-titre">Presti, <span className="vt-vs">ou</span> tout faire soi-même.</h2>
-              <p>Seul ou avec un secrétariat, tout repose sur le temps qu’il reste après le chantier.</p>
+            <div className="vt-cmp-tete vt-rv">
+              <h2 className="vt-titre">Presti <span className="vt-vs">vs.</span><br />tout faire soi-même</h2>
+              <a className="vt-btn vt-btn--ligne" href={LIEN_RDV} {...attributsRdv} data-rdv>Parlons de votre activité<FlecheP /></a>
             </div>
             <div className="vt-cmp vt-rv">
               <div className="vt-cmp-col vt-cmp-col--presti">
-                <span className="vt-cmp-t">Avec Presti</span>
-                <ul>{COMPARATIF.map((l) => <li key={l.presti}><span className="vt-cmp-i">{I.check}</span>{l.presti}</li>)}</ul>
+                <span className="vt-cmp-marque"><Marque size={26} />Presti</span>
+                <ul>{COMPARATIF.map((l) => <li key={l.presti}><span className="vt-cmp-i">{ICONES.check}</span>{l.presti}</li>)}</ul>
               </div>
               <div className="vt-cmp-col">
-                <span className="vt-cmp-t">Seul ou avec un secrétariat</span>
-                <ul>{COMPARATIF.map((l) => <li key={l.autre}><span className="vt-cmp-i">{I.croix}</span>{l.autre}</li>)}</ul>
+                <span className="vt-cmp-t">Tout faire soi-même</span>
+                <ul>{COMPARATIF.map((l) => <li key={l.autre}><span className="vt-cmp-i">{ICONES.croix}</span>{l.autre}</li>)}</ul>
               </div>
             </div>
           </div>
         </section>
 
-        {/* 7. NOS OFFRES, SANS PRIX — deux paliers. L'identifiant reste « tarifs » : la barre et le pied y renvoient (/#tarifs). */}
+        {/* 7. NOS OFFRES, SANS PRIX — façon « Custom AI Solutions » : les cartes de l'outil, puis la carte pleine largeur du
+            sur-mesure. L'identifiant reste « tarifs » : la barre et le pied y renvoient (/#tarifs). */}
         <section className="vt-blk" id="tarifs">
           <div className="vt-c">
-            <div className="vt-tete c vt-rv">
-              <h2 className="vt-titre">Nos offres</h2>
-              <p>L’outil pour l’artisan qui veut gagner du temps tout de suite ; le système sur mesure pour l’entreprise qui veut aller plus loin. Le tarif dépend de votre activité : il vous est présenté avant tout engagement.</p>
-            </div>
-
-            <div className="vt-palier vt-rv">
-              <div className="vt-palier-tete">
-                <span className="vt-pastille">Palier 1 · L’outil</span>
-                <h3 className="vt-palier-titre">PrestiApp, <span>l’outil</span></h3>
-              </div>
-              <div className="vt-offres vt-rvk">
-                <div className="vt-offre">
-                  <b className="vt-offre-nom">{PLANS.gratuit.label}</b>
-                  <p className="vt-offre-acc">{PLANS.gratuit.accroche}</p>
-                  <ul className="vt-coches">{pointsDe('gratuit').map((t) => <li key={t}>{t}</li>)}</ul>
-                  <a className="vt-btn vt-btn--clair" href="/signup">Essayer gratuitement</a>
+            <h2 className="vt-titre c vt-tete vt-rv">Nos offres, <span>adaptées à votre activité</span></h2>
+            <div className="vt-offres vt-rvk">
+              {CARTES.map((c) => (
+                <div key={c.id} className={`vt-offre${c.fort ? ' vt-offre--fort' : ''}`}>
+                  <div className="vt-offre-haut">
+                    <IconePoints graine={c.graine} />
+                    <div>
+                      <b className="vt-offre-nom"><span>{c.nom}</span>{c.suite.startsWith(',') ? c.suite : ` ${c.suite}`}</b>
+                      <p className="vt-offre-acc">{c.accroche}</p>
+                      {c.essai ? <span className="vt-offre-essai">{c.essai} jours d’essai gratuit</span> : null}
+                    </div>
+                  </div>
+                  <a className="vt-btn vt-btn--mono" href="/signup">Essayer gratuitement</a>
+                  <ul className="vt-coches">{c.puces.map((t) => <li key={t}><span className="vt-cmp-i">{ICONES.check}</span>{t}</li>)}</ul>
                 </div>
-                <div className="vt-offre vt-offre--fort">
-                  <span className="vt-offre-essai">{ESSAI_JOURS.studio} jours d’essai, sans carte</span>
-                  <b className="vt-offre-nom">{STUDIO}</b>
-                  <p className="vt-offre-acc">{PLANS.studio.accroche}</p>
-                  <ul className="vt-coches">{pointsEnPlus('studio', 'gratuit').map((t) => <li key={t}>{t}</li>)}</ul>
-                  <a className="vt-btn" href="/signup">Essayer gratuitement</a>
-                </div>
-                <div className="vt-offre">
-                  <span className="vt-offre-essai">{ESSAI_JOURS.signature} jours d’essai, sans carte</span>
-                  <b className="vt-offre-nom">{SIGNATURE}</b>
-                  <p className="vt-offre-acc">{PLANS.signature.accroche}</p>
-                  <p className="vt-offre-plus">Tout {STUDIO}, et :</p>
-                  <ul className="vt-coches">{pointsEnPlus('signature', 'studio').map((t) => <li key={t}>{t}</li>)}</ul>
-                  <a className="vt-btn vt-btn--clair" href="/signup">Essayer gratuitement</a>
-                </div>
-              </div>
-              <p className="vt-offres-bas"><a className="vt-lien" href="/offres">Tout ce qui est inclus, ligne par ligne</a></p>
+              ))}
             </div>
-
-            <div className="vt-palier vt-rv">
-              <OffreEntreprise variante="lp" />
-            </div>
+            <div className="vt-rv"><OffreEntreprise variante="lp" /></div>
+            <p className="vt-faq-plus"><a className="vt-lien" href="/offres">Tout ce qui est inclus, ligne par ligne</a></p>
           </div>
         </section>
 
         {/* 8. FAQ COURTE — mêmes questions que le balisage FAQPage ci-dessus, lues dans lib/faq.ts (la source de /faq). */}
-        <section className="vt-blk vt-blk--doux" id="questions">
-          <div className="vt-c vt-c--etroit">
+        <section className="vt-blk" id="questions">
+          <div className="vt-c">
             <h2 className="vt-titre c vt-rv">Les questions qu’on nous pose</h2>
             <div className="vt-faq">
               {FAQ_ACCUEIL.map((f) => (
@@ -299,15 +292,17 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 9. APPEL FINAL — deux portes, comme le héros. Carte claire au corail pâle : la carte des douleurs reste la seule sombre. */}
+        {/* 9. APPEL FINAL — façon « Let's talk. Book a free consultation » : carte sombre, lueur corail en bas. */}
         <section className="vt-blk">
           <div className="vt-c">
             <div className="vt-final vt-rv">
-              <h2>Parlons de votre activité.</h2>
-              <p>Essayez l’outil gratuitement, ou prenez rendez-vous : nous regardons ensemble ce qui vous fait perdre du temps, et nous vous proposons la formule adaptée.</p>
+              <PointsDessin motif="bulle" pas={7} graine={9} />
+              <h2><span>Parlons.</span><br />De votre activité, de votre formule.</h2>
+              <p>Essayez l’outil gratuitement, ou prenez rendez-vous : nous regardons ensemble ce qui vous fait perdre du temps.</p>
+              <RangeePoints n={12} />
               <div className="vt-cta">
-                <a className="vt-btn vt-btn--lg" href="/signup">Essayer gratuitement</a>
-                <a className="vt-btn vt-btn--clair vt-btn--lg" href={LIEN_RDV} {...attributsRdv} data-rdv>Parlons de votre activité<span className="vt-fl">{I.fleche}</span></a>
+                <a className="vt-btn" href={LIEN_RDV} {...attributsRdv} data-rdv>Parlons de votre activité<FlecheP /></a>
+                <a className="vt-btn vt-btn--ligne" href="/signup">Essayer gratuitement</a>
               </div>
             </div>
           </div>

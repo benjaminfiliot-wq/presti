@@ -1,5 +1,6 @@
 import { PLANS } from '@/lib/plans'
 import { LIEN_RDV, attributsRdv } from '@/lib/rdvEntreprise'
+import { IconePoints, RangeePoints } from '@/app/VitrineVisuels'
 
 // Le second palier de la vitrine : « Presti pour l'entreprise », le système sur mesure (036-023, enrichie par 036-026, refaite le
 // 07/12/2026 par site-presti, mission M1). Aucun prix, aucun chiffre de gain, aucun témoignage (décision de Benjamin du 07/12 : on
@@ -12,6 +13,9 @@ import { LIEN_RDV, attributsRdv } from '@/lib/rdvEntreprise'
 // (V6:4900), l'IA complète l'humain (V6:4904-4910, 4934), parcours de la gestion commerciale (V6:4996), le tableau de bord grandit avec
 // l'offre (V6:5356, 5398), les canaux sont des entrées et des alertes, pas l'interface (V6:4722). Ce sont des services construits pour
 // chaque client, après l'audit, sur devis : rien ici ne dit qu'ils sont déjà dans l'outil en libre-service.
+// 07/12/2026 (mission M2) : la variante `lp` devient la carte pleine largeur « Custom Workflow » de vocalchat.ai, en sombre : à gauche
+// l'icône en points, le titre bicolore, une phrase, les cinq temps ; à droite le gros bouton et la gamme, que app/vitrine.css rend
+// compacte dans cette carte (.vt-surmesure .vt-gamme : les cinq niveaux en puces, sans leur texte long, gardé pour /entreprise).
 
 // Variante `abo` (page abonnement) : les trois bénéfices de 036-023, inchangés (prompt 6 § 2.2).
 const BENEFICES = ['Votre équipe et vos rôles', 'Tous vos outils branchés', 'Des automatisations et des applications écrites pour vous']
@@ -96,29 +100,22 @@ export default function OffreEntreprise({ variante }: { variante: 'lp' | 'abo' }
   const p = PLANS.entreprise
   if (variante === 'lp') {
     return (
-      <div className="vt-ent" data-offre-entreprise>
-        <div className="vt-ent-tete">
-          <div>
-            <span className="vt-pastille">Palier 2 · Sur mesure</span>
-            <h3 className="vt-ent-titre">{p.label}, <span>le système sur mesure</span></h3>
-            <p className="vt-ent-promesse">Pour les entreprises de 5 à 50 personnes où tout repasse par le patron : nous construisons le système qui prend le relais, branché sur vos outils, et un humain valide ce qui compte.</p>
-            <p className="vt-ent-accroche">{p.accroche}</p>
-            {p.surDevis ? <p className="vt-ent-devis">Sur devis, selon votre activité : nous vous proposons la formule adaptée après un premier échange.</p> : null}
-          </div>
-          <div className="vt-ent-actions">
-            <a className="vt-btn" href={LIEN_RDV} {...attributsRdv} data-entreprise-rdv>Parlons de votre activité</a>
-            <a className="vt-lien" href={PAGE} data-entreprise-page>Tout savoir sur l’offre Entreprise</a>
-          </div>
-        </div>
-        <GammeEntreprise prefixe="lp" />
-        <div className="vt-ent-bas">
-          <div className="vt-grandit">
-            <b>Le tableau de bord grandit avec vous</b>
-            <ol>{TABLEAU_GRANDIT.map((t) => <li key={t.titre}><span>{t.titre}</span>{t.texte}</li>)}</ol>
-          </div>
-          <ol className="vt-ent-temps" aria-label="Comment ça se passe, en cinq temps">
-            {TEMPS.map((t, i) => <li key={t}><i>{i + 1}</i>{t}</li>)}
+      <div className="vt-surmesure" data-offre-entreprise>
+        <div className="vt-sm-g">
+          <IconePoints graine={53} plein={16} />
+          <h3 className="vt-sm-titre"><span>Sur mesure · </span>{p.label}</h3>
+          <p>Pour les entreprises de 5 à 50 personnes où tout repasse par le patron : nous construisons le système qui prend le relais, branché sur vos outils.</p>
+          <p>{p.accroche}</p>
+          <RangeePoints n={14} lignes={2} ton="gris" graine={7} />
+          {p.surDevis ? <p className="vt-ent-devis">Sur devis, selon votre activité : la formule vous est proposée après un premier échange.</p> : null}
+          <ol className="vt-sm-temps" aria-label="Comment ça se passe, en cinq temps">
+            {TEMPS.map((t) => <li key={t}>{t}</li>)}
           </ol>
+          <p><a className="vt-lien" href={PAGE} data-entreprise-page>Tout savoir sur l’offre Entreprise</a></p>
+        </div>
+        <div className="vt-sm-d">
+          <a className="vt-btn vt-btn--mono" href={LIEN_RDV} {...attributsRdv} data-entreprise-rdv>Parlons de votre activité</a>
+          <GammeEntreprise prefixe="lp" />
         </div>
       </div>
     )

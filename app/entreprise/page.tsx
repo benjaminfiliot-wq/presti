@@ -7,6 +7,7 @@ import PublicPied from '@/app/PublicPied'
 import VitrineMotion from '@/app/VitrineMotion'
 import { GammeEntreprise, TABLEAU_GRANDIT } from '@/app/OffreEntreprise'
 import { PLANS } from '@/lib/plans'
+import { FlecheP, PointsDessin, RangeePoints } from '@/app/VitrineVisuels'
 import { LIEN_RDV, attributsRdv } from '@/lib/rdvEntreprise'
 
 // La page « Presti pour l'entreprise » (036-026 ; prompt 6 § 2.8), refaite le 07/12/2026 au style de la vitrine claire (mission M1 de
@@ -16,6 +17,8 @@ import { LIEN_RDV, attributsRdv } from '@/lib/rdvEntreprise'
 // Interdits (juge : scripts/offre-entreprise-site-qa.mjs) : aucun prix, aucun chiffre de gain, aucun témoignage, aucun logo, aucune
 // capture ; aucune fonction derrière un drapeau baissé de lib/flags.ts ; aucun mot creux.
 // Le rendez-vous : lib/rdvEntreprise.ts (Cal.com cloud, NEXT_PUBLIC_CAL_URL ; repli : /contact?motif=entreprise).
+// 07/12/2026 (mission M2) : en sombre Presti, aux patterns de vocalchat.ai (en-tête en deux colonnes, cartes de 32 px, appel final à
+// lueur corail) ; mêmes contenus, une phrase en tête.
 
 export const metadata: Metadata = {
   title: 'L’offre Entreprise : le système sur mesure, par métier',
@@ -129,12 +132,18 @@ export default function Entreprise() {
         {/* 1. L'en-tête : la promesse, deux phrases, le bouton. */}
         <section className="vt-page-tete">
           <div className="vt-c">
-            <span className="vt-pastille"><i aria-hidden="true" />{p.label}</span>
-            <h1>Votre propre équipe d’assistants IA, <span>construite pour votre entreprise.</span></h1>
-            <p className="vt-lede">Pour les entreprises de 5 à 50 personnes où tout repasse par le patron. Des assistants écrits d’après ce qui vous fait perdre du temps, qui travaillent dans les outils que vous utilisez déjà. Au début, rien ne part sans votre accord ; ensuite, seuls les types d’action que vous acceptez par écrit partent seuls.</p>
-            <div className="vt-cta">
-              <a className="vt-btn vt-btn--lg" href={LIEN} {...attributsRdv} data-entreprise-rdv>Parlons de votre activité</a>
-              <a className="vt-btn vt-btn--clair vt-btn--lg" href="#parcours">Comment ça se passe</a>
+            <div className="vt-heros-grille">
+              <div>
+                <span className="vt-pastille"><i aria-hidden="true" />{p.label}</span>
+                <h1 style={{ maxWidth: '12em' }}>Votre équipe d’assistants IA, <span>construite pour votre entreprise.</span></h1>
+              </div>
+              <div className="vt-heros-droite">
+                <p className="vt-lede">Pour les entreprises de 5 à 50 personnes où tout repasse par le patron : des assistants écrits pour vous, dans vos outils, et rien ne part sans votre accord au début.</p>
+                <div className="vt-cta">
+                  <a className="vt-btn vt-btn--co" href={LIEN} {...attributsRdv} data-entreprise-rdv>Parlons de votre activité</a>
+                  <a className="vt-btn vt-btn--ligne" href="#parcours">Comment ça se passe</a>
+                </div>
+              </div>
             </div>
             <ul className="vt-faits" aria-label="En bref">
               <li>Sur devis, aucun prix public</li>
@@ -156,19 +165,19 @@ export default function Entreprise() {
               <h2 className="vt-titre">Votre gamme, selon votre métier.</h2>
               <p>On commence petit, là où vous perdez le plus, et on monte quand ça sert. Choisissez votre activité.</p>
             </div>
-            <div className="vt-palier vt-rv"><GammeEntreprise prefixe="ent" /></div>
+            <div className="vt-rv"><GammeEntreprise prefixe="ent" /></div>
             <div className="vt-sous vt-rv">
               <h3>Le tableau de bord grandit avec vous</h3>
-              <p>Le téléphone, l’e-mail et vos réseaux restent des entrées et des alertes : tout se pilote depuis un seul tableau de bord, qui s’enrichit avec votre offre.</p>
-              <ol className="vt-temps vt-temps--3">
-                {TABLEAU_GRANDIT.map((t, i) => <li key={t.titre}><i>{i + 1}</i><b>{t.titre}</b><p>{t.texte}</p></li>)}
+              <p>Le téléphone, l’e-mail et vos réseaux restent des entrées et des alertes : tout se pilote depuis un seul tableau de bord.</p>
+              <ol className="vt-grille3">
+                {TABLEAU_GRANDIT.map((t, i) => <li key={t.titre}><span className="vt-num">{String(i + 1).padStart(2, '0')}</span><b>{t.titre}</b><p>{t.texte}</p></li>)}
               </ol>
             </div>
           </div>
         </section>
 
         {/* 3. Ce que vous obtenez. */}
-        <section className="vt-blk vt-blk--doux" id="contenu">
+        <section className="vt-blk" id="contenu">
           <div className="vt-c">
             <div className="vt-tete vt-rv">
               <h2 className="vt-titre">Une équipe, vos outils, vos applications.</h2>
@@ -287,7 +296,7 @@ export default function Entreprise() {
         </section>
 
         {/* 5. Comment ça se passe : les cinq temps (§ 2.8, § 2.4). */}
-        <section className="vt-blk vt-blk--doux" id="parcours">
+        <section className="vt-blk" id="parcours">
           <div className="vt-c">
             <div className="vt-tete c vt-rv">
               <h2 className="vt-titre">Cinq temps, et rien ne se construit sans votre accord écrit.</h2>
@@ -303,7 +312,7 @@ export default function Entreprise() {
             </ol>
             <div className="vt-faq-plus vt-rv">
               <p className="vt-note">Le premier temps, c’est un rendez-vous.</p>
-              <p><a className="vt-btn" href={LIEN} {...attributsRdv} data-entreprise-rdv>Parlons de votre activité</a></p>
+              <p><a className="vt-btn vt-btn--ligne" href={LIEN} {...attributsRdv} data-entreprise-rdv>Parlons de votre activité<FlecheP /></a></p>
             </div>
           </div>
         </section>
@@ -325,7 +334,7 @@ export default function Entreprise() {
         </section>
 
         {/* 7. Questions fréquentes. */}
-        <section className="vt-blk vt-blk--doux" id="questions">
+        <section className="vt-blk" id="questions">
           <div className="vt-c vt-c--etroit">
             <h2 className="vt-titre c vt-rv">Ce qu’on nous demande avant le rendez-vous.</h2>
             <div className="vt-faq">
@@ -343,10 +352,12 @@ export default function Entreprise() {
         <section className="vt-blk">
           <div className="vt-c">
             <div className="vt-final vt-rv">
-              <h2>Parlons de ce qui vous fait perdre du temps.</h2>
+              <PointsDessin motif="bulle" pas={7} graine={9} />
+              <h2><span>Parlons.</span><br />De ce qui vous fait perdre du temps.</h2>
               <p>Un premier rendez-vous pour comprendre votre entreprise et vos outils. Ensuite, une proposition avec deux options réelles.</p>
+              <RangeePoints n={12} />
               <div className="vt-cta">
-                <a className="vt-btn vt-btn--lg" href={LIEN} {...attributsRdv} data-entreprise-rdv>Parlons de votre activité</a>
+                <a className="vt-btn" href={LIEN} {...attributsRdv} data-entreprise-rdv>Parlons de votre activité<FlecheP /></a>
               </div>
             </div>
           </div>

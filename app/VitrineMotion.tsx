@@ -25,7 +25,26 @@ export default function VitrineMotion() {
     }, { rootMargin: '0px 0px -8% 0px' })
     bas.forEach((el) => io.observe(el))
     const filet = setTimeout(() => bas.forEach((el) => el.classList.add('vt-vu')), 4000)
-    return () => { io.disconnect(); clearTimeout(filet) }
+    // Le carrousel du héros (M2, d'après vocalchat) : il avance seul toutes les 5 s ; il s'arrête au survol ou au focus, et pour de
+    // bon dès que la personne le manipule. Sans script, il reste manipulable (boutons radio + CSS).
+    const minuteries: number[] = []
+    racine.querySelectorAll<HTMLElement>('[data-carrousel]').forEach((car) => {
+      const radios = Array.from(car.querySelectorAll<HTMLInputElement>('input[type="radio"]'))
+      if (radios.length < 2) return
+      let pause = false, fini = false
+      car.addEventListener('pointerenter', () => { pause = true })
+      car.addEventListener('pointerleave', () => { pause = false })
+      car.addEventListener('focusin', () => { pause = true })
+      car.addEventListener('focusout', () => { pause = false })
+      car.addEventListener('click', () => { fini = true })
+      car.addEventListener('keydown', () => { fini = true })
+      minuteries.push(window.setInterval(() => {
+        if (pause || fini || document.hidden) return
+        const i = radios.findIndex((r) => r.checked)
+        radios[(i + 1) % radios.length].checked = true
+      }, 5000))
+    })
+    return () => { io.disconnect(); clearTimeout(filet); minuteries.forEach((m) => clearInterval(m)) }
   }, [])
   return null
 }
