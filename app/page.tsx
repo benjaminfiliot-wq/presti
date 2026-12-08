@@ -1,4 +1,4 @@
-import '@/app/globals.css'
+import '@/app/vitrine-socle.css'
 import '@/app/vitrine.css'
 import PublicPied from '@/app/PublicPied'
 import PublicNav from '@/app/PublicNav'

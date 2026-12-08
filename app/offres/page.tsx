@@ -1,4 +1,4 @@
-import '@/app/globals.css'
+import '@/app/vitrine-socle.css'
 import '@/app/vitrine.css'
 import type { Metadata } from 'next'
 import PublicNav from '@/app/PublicNav'
