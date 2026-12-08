@@ -1,32 +1,29 @@
 # Presti
 
-> Presti est un logiciel en ligne pour les artisans du bâtiment et les petites entreprises en France : chaque demande d’un client faite par le lien de l’artisan arrive dans Presti, la réponse est préparée dans son ton, le devis est chiffré par l’IA à partir des prix de l’artisan, les relances sont préparées (J+2, J+5, J+10) et le devis accepté devient une facture. Le client de l’artisan ne voit jamais le nom « Presti » : tout part au nom de l’artisan. Pour les entreprises de 5 à 50 personnes, Presti construit aussi un système sur mesure, par métier, sur devis.
+> Presti est une agence IA pour les PME de 5 à 50 personnes où le patron est le goulot : artisans et BTP, petits grossistes et fabricants. Nous construisons l’équipe digitale qui prend les appels, qualifie les demandes, prépare les devis ou les commandes et relance, branchée sur les outils de l’entreprise (téléphone, e-mail, WhatsApp, agenda, logiciel de facturation ou de gestion), avec un tableau de bord pour tout suivre. L’IA complète l’humain : une personne valide ce qui compte.
 
-Faits vérifiables (prestiapp.fr, relus le 07/12/2026). Presti n’affiche aucun prix public : la formule dépend de l’activité, et le tarif est présenté avant tout engagement.
+Faits vérifiables (prestiapp.fr, relus le 08/12/2026). Presti n’affiche aucun prix public : la solution dépend de l’activité, et elle est proposée après un échange.
 
-- Deux paliers. PrestiApp, l’outil : Essai, Studio, Signature. Presti pour l’entreprise : le système sur mesure, sur devis.
-- Studio : tout est préparé automatiquement (réponses, devis, relances), l’artisan valide d’un clic.
-- Signature : les réponses aux demandes et les relances partent seules, jour et nuit ; jamais un prix estimé ni un paiement sans l’artisan.
-- Essai gratuit sans carte : 7 jours en Studio, 21 jours en Signature, une fois par compte. Abonnements sans engagement.
-- Le devis n’est jamais envoyé seul : il est chiffré par l’IA sur les tarifs de l’artisan, qui le relit avant envoi. Presti refuse d’émettre un devis ou une facture à qui il manque une mention obligatoire (SIRET, assurance, adresse…).
-- 1 crédit = 1 réponse préparée, 1 devis généré par l’IA ou 1 dépôt de fichiers de comptabilité.
-- Presti pour l’entreprise : deux gammes, artisans et BTP, petits grossistes et fabricants ; on commence par un échange et un audit gratuit, puis le système monte du plus simple au plus complet. Au début, rien ne part sans l’accord de l’entreprise.
+- Deux métiers en priorité : les entreprises du bâtiment (de 5 à 20 personnes) et les petits grossistes et fabricants (de 5 à 30 personnes).
+- Cinq niveaux, du plus simple au plus complet : un audit de départ, une offre phare (réceptionniste vocale et réponse immédiate pour le bâtiment ; commandes saisies et validées par un humain pour les grossistes et fabricants), la gestion commerciale (devis, facturation, stock ou rapprochement commande, réception, facture), un assistant branché sur les documents de l’entreprise, et l’application sur mesure.
+- Chaque solution est construite pour le client, après un audit, sur devis. Une méthode en cinq temps : audit, prototype, tests, mise en service, suivi.
+- Les montants d’un devis sont calculés par des règles à partir des prix de l’entreprise, jamais devinés par l’IA ; au début, rien ne part sans l’accord d’une personne de l’équipe.
+- Une instance dédiée à chaque client, hébergée par Presti ; les données et les responsabilités sont précisées dans la proposition.
+- Les exemples montrés sur le site (appel, demandes, tableau de bord) sont fictifs et marqués comme tels.
 
 ## Découvrir Presti
 
-- [Accueil](https://prestiapp.fr/) : présentation, comment ça marche, les deux paliers d’offres.
-- [Nos offres](https://prestiapp.fr/offres) : ce qu’inclut chaque offre, ligne par ligne, sans prix.
-- [Presti pour l’entreprise](https://prestiapp.fr/entreprise) : le système sur mesure, la gamme par métier, le parcours, les garanties.
-- [Questions fréquentes](https://prestiapp.fr/faq) : fonctionnement, sécurité des données, essai, offres, validité des devis.
+- [Accueil](https://prestiapp.fr/) : la promesse, le tableau de bord montré en exemple, les solutions par métier et par niveau, la méthode.
+- [Artisans et BTP](https://prestiapp.fr/artisans) : réceptionniste vocale, devis validés par un humain, relances, stock.
+- [Petits grossistes et fabricants](https://prestiapp.fr/grossistes-fabricants) : commandes par téléphone, e-mail ou PDF préparées dans le logiciel de gestion, validées par un humain.
+- [Questions fréquentes](https://prestiapp.fr/faq) : à qui nous nous adressons, comment se passe un projet, qui valide, vos outils, vos données.
 
-## Contacter et utiliser le service
+## Contacter
 
-- [Parlons de votre activité](https://prestiapp.fr/contact?motif=entreprise) : écrire à l’équipe Presti à propos d’une entreprise ou d’un projet.
-- [Contact](https://prestiapp.fr/contact) : écrire à l’équipe Presti.
-- [Essai gratuit](https://prestiapp.fr/signup) : créer un compte, sans carte.
+- [Parlons de votre activité](https://prestiapp.fr/contact) : un rendez-vous de 30 minutes, ou un message à l’équipe Presti.
 
 ## Conditions et confidentialité
 
-- [Conditions générales d’utilisation](https://prestiapp.fr/cgu)
+- [Conditions générales](https://prestiapp.fr/cgu)
 - [Confidentialité](https://prestiapp.fr/confidentialite)
 - [Mentions légales](https://prestiapp.fr/mentions-legales)

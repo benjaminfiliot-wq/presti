@@ -3,7 +3,7 @@
 import { useEffect } from 'react'
 
 /**
- * Apparitions au défilement de la vitrine claire (refonte du 07/12, d'après le rythme de vocalchat.ai).
+ * Apparitions au défilement de la vitrine (refonte du 07/12, d'après le rythme de vocalchat.ai ; reprise par M5, 08/12).
  * Léger : un IntersectionObserver et une classe, sans GSAP ni WebGL (plans/011-cadrage-01-11/chantier-2-landing-plan.md, lot 7).
  * Filet de sécurité, comme app/Motion.tsx : rien n'est caché tant que le script n'a pas armé la page (`.vt-arme`) ; sans
  * JavaScript, tout est visible ; sous prefers-reduced-motion, rien ne bouge ; après 4 s, tout est montré quoi qu'il arrive.
@@ -65,7 +65,8 @@ export default function VitrineMotion() {
     const armer = () => {
       if (!racine.isConnected) return
       if (mouvement) {
-        const els = Array.from(racine.querySelectorAll<HTMLElement>('.vt-rv, .vt-rvk'))
+        // `.vt-live` (M5) : la scène de l'appel ; ses lignes (.vt-b) s'écrivent l'une après l'autre quand la scène entre à l'écran.
+        const els = Array.from(racine.querySelectorAll<HTMLElement>('.vt-rv, .vt-rvk, .vt-live'))
         racine.querySelectorAll<HTMLElement>('.vt-rvk').forEach((g) => {
           Array.from(g.children).forEach((c, i) => (c as HTMLElement).style.setProperty('--d', `${Math.min(i, 8) * 0.07}s`))
         })

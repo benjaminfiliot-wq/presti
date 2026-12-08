@@ -128,7 +128,10 @@ for (const cap of ['crm', 'assistant.pilote']) {
 // 5. Les pages de vente rendent TOUTE la liste et ne recopient aucun prix.
 // 07/12/2026 (site-presti, mission M1) : la grille complète quitte l'accueil (aucun prix public) pour /offres, sans montant ; /abonnement
 // (tunnel après inscription) la garde avec ses prix. L'accueil, lui, ne doit plus lire ni écrire un prix.
-const PAGES = ['app/offres/page.tsx', 'app/abonnement/page.tsx']
+// 08/12/2026 (site-presti, mission M5) : /offres ne présente plus aucune offre du SaaS (la vitrine ne parle que de l'agence IA, décision de
+// Benjamin du 08/12) et renvoie de façon permanente à /#solutions ; seul /abonnement (tunnel après inscription) rend le détail des offres.
+const PAGES = ['app/abonnement/page.tsx']
+ok(/permanentRedirect\('\/#solutions'\)/.test(fs.readFileSync(path.join(RACINE, 'app/offres/page.tsx'), 'utf8')) && !/<OffreDetail\b/.test(fs.readFileSync(path.join(RACINE, 'app/offres/page.tsx'), 'utf8')), 'app/offres/page.tsx doit seulement renvoyer vers /#solutions (aucune offre du SaaS sur la vitrine)')
 {
   const acc = fs.readFileSync(path.join(RACINE, 'app/page.tsx'), 'utf8').replace(/\/\/.*$/gm, '')
   ok(!/prixMois|\bo\.prix\b|PRIX_MIN|\d\s?€|€\s?\d/.test(acc), 'app/page.tsx affiche ou lit un prix (aucun prix public depuis le 07/12)')

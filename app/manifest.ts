@@ -15,7 +15,7 @@ export default function manifest(): MetadataRoute.Manifest {
     id: '/',
     name: 'Presti',
     short_name: 'Presti',
-    description: 'Réponse prête en moins d’une minute : Presti la prépare dans votre ton, vous l’envoyez.',
+    description: 'Presti, agence IA pour les PME : appels, demandes, devis et relances pris en charge, validés par un humain.',
     start_url: '/dashboard?source=pwa',
     scope: '/',
     display: 'standalone',

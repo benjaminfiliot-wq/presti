@@ -139,11 +139,16 @@ critere('PS-8', 'support : délais écrits, Signature marqué prioritaire', ['li
   ...(/peut\(a\?\.plan, ’support\.prioritaire’\)/.test(lire('app/api/support/demande/route.ts')) ? [] : ['support/demande : la demande n’est pas marquée selon l’offre']),
 ])
 
-critere('PS-9', 'crédits : forfait mensuel, recherche fournisseurs comptée', ['app/page.tsx', 'lib/faq.ts'], () => [
-  ...phrases(lire('app/page.tsx'), /payez à l’usage/i).map((p) => `app/page.tsx : « ${court(p)} »`),
-  ...(/recherche fournisseurs = 2 crédits/.test(lire('app/page.tsx')) ? [] : ['app/page.tsx : la recherche fournisseurs n’est pas comptée']),
-  ...(/recherche chez vos fournisseurs en coûte 2/.test(lire('lib/faq.ts')) ? [] : ['lib/faq.ts : la recherche fournisseurs n’est pas comptée']),
-])
+// 08/12/2026 (site-presti, mission M5) : le site public ne parle plus que de l'agence IA, sans prix ni crédit (décision de Benjamin du 08/12).
+// Le critère ne s'applique qu'aux textes qui parlent encore de crédits : s'ils en parlent, ils doivent compter la recherche fournisseurs.
+critere('PS-9', 'crédits : forfait mensuel, recherche fournisseurs comptée', ['app/page.tsx', 'lib/faq.ts'], () => {
+  const page = lire('app/page.tsx'), faq = lire('lib/faq.ts'), parle = (s) => /cr[ée]dits?/i.test(s)
+  return [
+    ...phrases(page, /payez à l’usage/i).map((p) => `app/page.tsx : « ${court(p)} »`),
+    ...(!parle(page) || /recherche fournisseurs = 2 crédits/.test(page) ? [] : ['app/page.tsx : la recherche fournisseurs n’est pas comptée']),
+    ...(!parle(faq) || /recherche chez vos fournisseurs en coûte 2/.test(faq) ? [] : ['lib/faq.ts : la recherche fournisseurs n’est pas comptée']),
+  ]
+})
 
 critere('PS-10', 'compta : rangée par l’IA, pas tenue', ['app/page.tsx', 'lib/aide.ts'], () => [
   ...phrases(lire('app/page.tsx'), /compta, faite par l’IA/i).filter((p) => !/^\s*(\/\/|\{\/\*)/.test(p)).map((p) => `app/page.tsx : « ${court(p)} »`),

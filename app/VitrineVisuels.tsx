@@ -1,8 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react'
-import Marque from '@/app/Marque'
 
-// Les illustrations de la vitrine sombre (mission M2 de site-presti, 07/12/2026) : les visuels de vocalchat.ai (carrousel d'agents,
-// scène d'appel, dessins en points, schéma isométrique, visuels des cartes du flux, icônes en points) refaits en SVG et en CSS, dans
+// Les illustrations de la vitrine sombre (mission M2 de site-presti, 07/12/2026 ; reprise par M5 le 08/12 pour l'agence IA seule) : les
+// visuels de vocalchat.ai (carrousel d'agents, dessins en points, icônes en points) refaits en SVG et en CSS, dans
 // les couleurs de la landing Presti (jetons .lp de app/globals.css : noir, corail, gris chaud). Correspondance section par section :
 // D:/BENJA/Agence-IA/crm-site/agents/site-presti/livrables/correspondance-vocalchat.md.
 // Interdits : aucune image générée, aucun visage, aucun logo tiers, aucun montant (décision de Benjamin du 07/12), jamais de violet
@@ -94,19 +93,6 @@ export function PointsDessin({ motif, ton = 'gris', pas = 26, graine = 1, classN
   )
 }
 
-/** L'icône en points d'une carte d'offre (vocalchat : 4 × 6 points de nuances de l'accent). `plein` = nombre de points allumés. */
-export function IconePoints({ graine, plein = 14 }: { graine: number; plein?: number }) {
-  const cellules = Array.from({ length: 24 }, (_, k) => ({ i: k % 4, j: Math.floor(k / 4), v: bruit(k % 4, Math.floor(k / 4), graine) }))
-  const seuil = [...cellules].sort((a, b) => b.v - a.v)[Math.max(0, plein - 1)].v
-  return (
-    <svg className="vt-ip" viewBox="0 0 64 96" aria-hidden="true">
-      {cellules.map(({ i, j, v }) => (
-        <circle key={`${i}-${j}`} cx={i * 16 + 8} cy={j * 16 + 8} r="5" fill={v >= seuil ? teinte('corail', v) : 'rgba(255,255,255,.07)'} />
-      ))}
-    </svg>
-  )
-}
-
 /** Une rangée de points en nuances (appel final, carte « sur mesure »). */
 export function RangeePoints({ n = 12, lignes = 1, ton = 'corail', graine = 3 }: { n?: number; lignes?: number; ton?: Ton; graine?: number }) {
   return (
@@ -128,6 +114,8 @@ export const ICONES = {
   cloche: ico(<><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z" /><path d="M10 20a2 2 0 0 0 4 0" /></>),
   envoi: ico(<><path d="M21 3 10 14" /><path d="m21 3-7 18-4-7-7-4z" /></>),
   check: ico(<path d="m5 12.5 4.5 4.5L19 7.5" />),
+  user: ico(<><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0" /></>),
+  tel: ico(<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" />),
   croix: ico(<path d="M6 6l12 12M18 6 6 18" />),
   gauche: ico(<path d="m15 5-7 7 7 7" />),
   droite: ico(<path d="m9 5 7 7-7 7" />),
@@ -135,17 +123,34 @@ export const ICONES = {
 
 /* ---------------------------------------------------------------- héros : les cartes d'agents */
 
-/** Les quatre agents du carrousel du héros (à la place des visages de vocalchat). Chaque carte est une petite interface d'exemple. */
+/**
+ * Les quatre agents du carrousel du héros (à la place des visages de vocalchat) : ce que l'agence construit (V6:4898 réceptionniste
+ * vocale ; V6:4968 devis avec règles de calcul et validation humaine ; V6:4966 relance des devis). Chaque carte est une petite interface
+ * d'EXEMPLE : demandes et noms inventés, aucun montant.
+ */
 export const AGENTS: { id: string; nom: string; corps: ReactNode }[] = [
   {
-    id: 'reception', nom: 'Réception des demandes',
+    id: 'appels', nom: 'Réceptionniste vocale',
+    corps: (
+      <>
+        <div className="vt-ag-t"><b>Appels</b><span className="vt-ag-tag">Exemple</span></div>
+        <ul className="vt-ag-liste">
+          <li className="on"><i>18 h</i><span><b>Fuite sur un chauffe-eau</b><small>Appel décroché · 18 h 40</small></span><em className="co">Qualifié</em></li>
+          <li><i>17 h</i><span><b>Demande de devis</b><small>Appel décroché · 17 h 02</small></span><em>Rappel prévu</em></li>
+          <li><i>11 h</i><span><b>Prise de rendez-vous</b><small>Appel décroché · 11 h 20</small></span><em className="ok">Validé</em></li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    id: 'demandes', nom: 'Demandes écrites',
     corps: (
       <>
         <div className="vt-ag-t"><b>Demandes</b><span className="vt-ag-tag">Exemple</span></div>
         <ul className="vt-ag-liste">
-          <li className="on"><i>MG</i><span><b>Mme Garnier</b><small>Page de contact · 22 h 14</small></span><em className="co">Réponse prête</em></li>
-          <li><i>TP</i><span><b>M. Petit</b><small>E-mail · 21 h 02</small></span><em>À relire</em></li>
-          <li><i>LT</i><span><b>Les Tilleuls</b><small>Telegram · 18 h 40</small></span><em className="ok">Validée</em></li>
+          <li className="on"><i>MAIL</i><span><b>Rénovation d’une salle de bain</b><small>E-mail · 17 h 12</small></span><em className="co">Réponse prête</em></li>
+          <li><i>WA</i><span><b>Volet roulant en panne</b><small>WhatsApp · 16 h 05</small></span><em>À relire</em></li>
+          <li><i>WEB</i><span><b>Devis pour une terrasse</b><small>Formulaire · 09 h 30</small></span><em className="ok">Validée</em></li>
         </ul>
       </>
     ),
@@ -156,12 +161,12 @@ export const AGENTS: { id: string; nom: string; corps: ReactNode }[] = [
       <>
         <div className="vt-ag-t"><b>Devis · chauffe-eau</b><span className="vt-ag-tag">Exemple</span></div>
         <ul className="vt-ag-lignes">
-          <li><span>Dépose de l’ancien appareil</span><i style={{ '--l': '38%' } as CSSProperties} /></li>
-          <li><span>Fourniture du chauffe-eau</span><i style={{ '--l': '62%' } as CSSProperties} /></li>
-          <li><span>Pose et raccordement</span><i style={{ '--l': '48%' } as CSSProperties} /></li>
-          <li><span>Mise en service</span><i style={{ '--l': '30%' } as CSSProperties} /></li>
+          <li><span>Dépose de l’ancien appareil</span><i style={{ '--l': 38 } as CSSProperties} /></li>
+          <li><span>Fourniture du chauffe-eau</span><i style={{ '--l': 62 } as CSSProperties} /></li>
+          <li><span>Pose et raccordement</span><i style={{ '--l': 48 } as CSSProperties} /></li>
+          <li><span>Mise en service</span><i style={{ '--l': 30 } as CSSProperties} /></li>
         </ul>
-        <div className="vt-ag-pied"><em className="co">Chiffré sur vos tarifs</em><span className="vt-ag-bt">Relire</span></div>
+        <div className="vt-ag-pied"><em className="co">Calculé sur vos prix</em><span className="vt-ag-bt">Valider</span></div>
       </>
     ),
   },
@@ -169,121 +174,14 @@ export const AGENTS: { id: string; nom: string; corps: ReactNode }[] = [
     id: 'relances', nom: 'Relances',
     corps: (
       <>
-        <div className="vt-ag-t"><b>Relances de la conversation</b><span className="vt-ag-tag">Exemple</span></div>
+        <div className="vt-ag-t"><b>Relances d’un devis</b><span className="vt-ag-tag">Exemple</span></div>
         <ol className="vt-ag-frise">
-          <li className="fait"><i>J+2</i><span>Envoyée</span></li>
-          <li className="co"><i>J+5</i><span>Prête</span></li>
-          <li><i>J+10</i><span>Prévue</span></li>
+          <li className="fait"><i>1re</i><span>Envoyée</span></li>
+          <li className="co"><i>2e</i><span>Prête</span></li>
+          <li><i>3e</i><span>Prévue</span></li>
         </ol>
-        <p className="vt-ag-msg">« Bonjour Madame Garnier, je reviens vers vous au sujet de votre chauffe-eau… »</p>
-      </>
-    ),
-  },
-  {
-    id: 'facture', nom: 'Facture',
-    corps: (
-      <>
-        <div className="vt-ag-t"><b>Facture</b><span className="vt-ag-tag">Exemple</span></div>
-        <ol className="vt-ag-etapes">
-          <li className="ok"><i>{ICONES.check}</i>Devis accepté</li>
-          <li className="co"><i>{ICONES.check}</i>Facture créée en un clic</li>
-          <li><i />Export Factur-X</li>
-        </ol>
-        <div className="vt-ag-pied"><em>Depuis le devis, rien à recopier</em></div>
+        <p className="vt-ag-msg">« Bonjour, je reviens vers vous au sujet de votre devis pour le chauffe-eau… »</p>
       </>
     ),
   },
 ]
-
-/* ---------------------------------------------------------------- bénéfices : le schéma isométrique */
-
-const TUILES: { x: number; y: number; l?: number; nom: string; motif: Motif; fort?: boolean }[] = [
-  { x: 30, y: 250, nom: 'Demande', motif: 'bulle' },
-  { x: 250, y: 40, nom: 'Devis', motif: 'doc', fort: true },
-  { x: 470, y: 40, nom: 'Relance', motif: 'cycle' },
-  { x: 250, y: 290, l: 330, nom: 'Facture', motif: 'facture' },
-  { x: 470, y: 520, nom: 'Encaissé', motif: 'coche' },
-]
-
-/** Le schéma isométrique de cartes reliées (vocalchat : « Perfect workflow »), très pâle, décoratif. */
-export function Isometrique() {
-  return (
-    <div className="vt-iso" aria-hidden="true">
-      <div className="vt-iso-plan">
-        <svg className="vt-iso-liens" viewBox="0 0 700 700">
-          <path d="M105 250 C105 150 180 115 250 115" />
-          <path d="M400 115 H470" />
-          <path d="M545 190 C545 240 500 260 470 290" />
-          <path d="M180 325 H250" />
-          <path d="M545 440 V520" />
-        </svg>
-        {TUILES.map((t) => (
-          <div key={t.nom} className={`vt-iso-tuile${t.fort ? ' fort' : ''}`} style={{ left: t.x, top: t.y, width: t.l ?? 150 }}>
-            <div className="vt-iso-in"><PointsDessin motif={t.motif} ton={t.fort ? 'corail' : 'gris'} pas={9} graine={t.x} /></div>
-            <span className="vt-iso-l">{t.nom}</span>
-          </div>
-        ))}
-      </div>
-    </div>
-  )
-}
-
-/* ---------------------------------------------------------------- flux : les visuels des quatre cartes */
-
-/** 1. La demande arrive : les entrées réellement ouvertes, reliées à Presti. */
-export function VisuelCanaux({ canaux }: { canaux: string[] }) {
-  return (
-    <div className="vt-vis vt-vis-canaux" aria-hidden="true">
-      <div className="vt-vis-rang">
-        <span className="vt-tuile">{ICONES.lien}</span>
-        <span className="vt-fil" />
-        <span className="vt-tuile vt-tuile--marque"><Marque size={34} /></span>
-        <span className="vt-fil vt-fil--d" />
-        <span className="vt-tuile">{ICONES.mail}</span>
-      </div>
-      <div className="vt-vis-puces">{canaux.map((c) => <span key={c}>{c}</span>)}</div>
-    </div>
-  )
-}
-
-/** 2. Presti prépare : un arbre qui part de « Réponse prête ». */
-export function VisuelPrepare() {
-  return (
-    <div className="vt-vis vt-vis-arbre" aria-hidden="true">
-      <span className="vt-vis-chip"><i className="vt-pouls" />Réponse prête</span>
-      <svg viewBox="0 0 300 60" preserveAspectRatio="none"><path d="M150 0 V28 M40 60 V28 H260 V60 M150 28 V60" /></svg>
-      <div className="vt-vis-trois">
-        <span><PointsDessin motif="bulle" pas={6} graine={2} />Réponse</span>
-        <span><PointsDessin motif="question" pas={4} graine={5} />Questions</span>
-        <span className="fort"><PointsDessin motif="doc" ton="corail" pas={6} graine={7} />Devis</span>
-      </div>
-    </div>
-  )
-}
-
-/** 3. Vous validez, ou ça part seul : les deux réglages, et l'état « validé » (le seul vert de la page). */
-export function VisuelValide({ studio, signature }: { studio: string; signature: string }) {
-  return (
-    <div className="vt-vis vt-vis-valide" aria-hidden="true">
-      <div className="vt-vis-ligne"><b>{studio}</b><span>Vous validez</span><em className="vt-vis-bt">Valider</em></div>
-      <div className="vt-vis-ligne"><b>{signature}</b><span>Part seul</span><em className="vt-inter"><i /></em></div>
-      <span className="vt-vis-ok"><i>{ICONES.check}</i>Validé</span>
-    </div>
-  )
-}
-
-/** 4. Suivi, relances, facture : la carte de relance à bord lumineux, sur une pile. */
-export function VisuelSuivi() {
-  return (
-    <div className="vt-vis vt-vis-suivi" aria-hidden="true">
-      <div className="vt-pile">
-        <div className="vt-pile-av">
-          <span className="vt-pile-i"><PointsDessin motif="cycle" ton="corail" pas={7} graine={4} /></span>
-          <span><small>Relance de la conversation</small><b>J+2 · prête</b></span>
-        </div>
-        <ol className="vt-pile-frise"><li className="on">J+2</li><li>J+5</li><li>J+10</li></ol>
-      </div>
-      <span className="vt-pile-d1" /><span className="vt-pile-d2" />
-    </div>
-  )
-}

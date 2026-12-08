@@ -9,8 +9,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date()
   const pages: { path: string; priority: number }[] = [
     { path: '', priority: 1 },
-    { path: '/offres', priority: 0.8 },
-    { path: '/entreprise', priority: 0.8 },
+    // 08/12/2026 (mission M5) : le site public ne parle que de l'agence IA. /offres et /entreprise redirigent vers l'accueil (retirés du
+    // plan) ; une page par métier les remplace. Les sites vitrine des artisans (/site/<slug>) plus bas sont ceux de leurs clients : on les garde.
+    { path: '/artisans', priority: 0.8 },
+    { path: '/grossistes-fabricants', priority: 0.8 },
     { path: '/faq', priority: 0.7 },
     { path: '/cgu', priority: 0.4 },
     { path: '/confidentialite', priority: 0.4 },

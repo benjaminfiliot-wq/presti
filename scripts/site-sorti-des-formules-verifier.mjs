@@ -30,7 +30,9 @@ console.log('── 2. Le bloc de vente, hors grille, derrière le drapeau')
 {
   const acc = lire(path.join(RACINE, 'app', 'page.tsx')), off = lire(path.join(RACINE, 'app', 'offres', 'page.tsx'))
   T("app/page.tsx n'affiche pas le prix du site (ni SITE_A_LA_DEMANDE, ni 300 €)", !/SITE_A_LA_DEMANDE|PRIX_SITE|300\s?€/.test(acc))
-  T("app/offres/page.tsx présente le site sans prix, sous actif('siteCommandeVente')", /actif\('siteCommandeVente'\)/.test(off) && !/SITE_A_LA_DEMANDE|PRIX_SITE|300\s?€/.test(off))
+  // 08/12/2026 (site-presti, mission M5) : /offres ne présente plus le site vitrine (la vitrine ne parle plus que de l'agence IA, décision de
+  // Benjamin du 08/12) : elle renvoie de façon permanente à /#solutions. Le contrôle devient : aucun prix, aucun bloc de vente, renvoi permanent.
+  T("app/offres/page.tsx ne présente plus le site (renvoi permanent vers /#solutions, ni prix ni bloc de vente)", /permanentRedirect\('\/#solutions'\)/.test(off) && !/SITE_A_LA_DEMANDE|PRIX_SITE|300\s?€/.test(off.replace(/^\s*\/\/.*$/gm, '')))
 }
 for (const f of ['app/abonnement/page.tsx']) {
   const src = lire(path.join(RACINE, f))

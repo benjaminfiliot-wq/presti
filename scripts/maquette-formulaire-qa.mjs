@@ -1,9 +1,14 @@
 #!/usr/bin/env node
 // scripts/maquette-formulaire-qa.mjs — juge du formulaire d'entrée de la vitrine (« Recevoir la maquette de mon site »,
-// app/MaquetteForm.tsx et sa section #maquette de app/page.tsx ; décision 1 de Benj, 06/10/2026 ; route 026-145).
+// app/MaquetteForm.tsx ; décision 1 de Benj, 06/10/2026 ; route 026-145).
+//
+// 08/12/2026 (site-presti, mission M5) : le site public ne parle plus que de l'agence IA (décision de Benjamin du 08/12) ; le site vitrine
+// à 300 € et son formulaire « Recevoir la maquette » quittent la vitrine. Le composant et la route restent (le code applicatif n'est pas
+// supprimé : décision de Benjamin) ; ils ne sont plus montés sur aucune page publique. MF-1 change donc de sens : il vérifie que le
+// formulaire n'est monté sur AUCUNE page de la vitrine ; MF-4 ne lit plus la page (qui ne passe plus METIERS à personne) mais le composant.
 //
 // La route est jugée par prospects-entrant-qa (PE-1 à PE-10). Ici, le CÂBLAGE de l'écran vers la route, lu dans les sources :
-//   MF-1  la section #maquette et le lien de l'appel final n'existent que sous actif('prospectsEntrant') ; le drapeau est levé ;
+//   MF-1  le formulaire n'est monté sur aucune page de la vitrine (accueil, métiers, faq, contact) ; le drapeau reste levé pour la route ;
 //   MF-2  le formulaire poste en JSON à /api/prospects/entrant exactement les champs que la route lit (entreprise, metier,
 //         commune, site_ou_instagram, email, accord, societe), et `accord` part en booléen (jamais la chaîne "on") ;
 //   MF-3  la case d'accord n'est jamais pré-cochée, elle est requise, son texte dit « assistant IA » et renvoie à
@@ -22,8 +27,8 @@ import { fileURLToPath } from 'node:url'
 const R = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const lire = (rel) => fs.readFileSync(path.join(R, rel), 'utf8').replace(/\r\n?/g, '\n')
 const SRC = {
-  // 07/12/2026 (refonte M1) : la section #maquette a quitté l'accueil (neuf blocs au plus) pour /offres, même drapeau, même formulaire.
-  page: lire('app/offres/page.tsx'),
+  // 08/12/2026 (M5) : toutes les pages publiques de l'agence, lues ensemble (le formulaire n'y est plus monté).
+  pages: ['app/page.tsx', 'app/artisans/page.tsx', 'app/grossistes-fabricants/page.tsx', 'app/faq/page.tsx', 'app/contact/page.tsx', 'app/offres/page.tsx', 'app/entreprise/page.tsx', 'app/PageMetier.tsx', 'app/SectionsAgence.tsx'].map(lire).join('\n'),
   form: lire('app/MaquetteForm.tsx'),
   flags: lire('lib/flags.ts'),
   css: lire('app/globals.css'),
@@ -39,13 +44,9 @@ function juger(s) {
 
   {
     const f = []
-    const iSection = s.page.indexOf('id="maquette"')
-    const avant = iSection < 0 ? '' : s.page.slice(Math.max(0, iSection - 200), iSection)
-    if (iSection < 0) f.push('section id="maquette" absente')
-    else if (!/actif\('prospectsEntrant'\)\s*\?\s*\(\s*<section/.test(avant)) f.push('la section #maquette n’est pas sous actif(\'prospectsEntrant\')')
-    if (/href="#maquette"/.test(s.page) && !/actif\('prospectsEntrant'\)\s*\?\s*<p className="lp-final-alt"><a href="#maquette">/.test(s.page)) f.push('le lien vers #maquette n’est pas sous le drapeau')
+    if (/MaquetteForm|id="maquette"|href="#maquette"|prospects\/entrant/.test(s.pages)) f.push('le formulaire « Recevoir la maquette » est monté dans une page publique de l’agence')
     if (!/prospectsEntrant:\s*true/.test(s.flags)) f.push('lib/flags.ts : prospectsEntrant n’est pas levé')
-    ok('MF-1', 'drapeau', f, 'section et lien sous actif(\'prospectsEntrant\'), drapeau levé')
+    ok('MF-1', 'hors de la vitrine', f, 'formulaire monté sur aucune page publique de l’agence, drapeau levé pour la route')
   }
   {
     const f = []
@@ -73,11 +74,9 @@ function juger(s) {
   }
   {
     const f = []
-    if (!/import \{ METIERS \} from '@\/lib\/agents\/acquisition\/contrat'/.test(s.page)) f.push('la page n’importe pas METIERS')
-    if (!/metiers=\{METIERS\.map\(\(m\) => \(\{ id: m\.id, libelle: m\.libelle \}\)\)\}/.test(s.page)) f.push('METIERS n’est pas passé au formulaire par id et libellé')
     if (/menuisier|plombier|couvreur|electricien|électricien/i.test(s.form)) f.push('le formulaire recopie une liste de métiers')
     if (!/<option key=\{m\.id\} value=\{m\.id\}>/.test(s.form)) f.push('la valeur envoyée n’est pas l’identifiant du métier')
-    ok('MF-4', 'métiers', f, 'METIERS de contrat.ts, valeur = identifiant')
+    ok('MF-4', 'métiers', f, 'aucune liste recopiée dans le composant, valeur = identifiant')
   }
   {
     const f = []
@@ -103,7 +102,8 @@ for (const r of juger(SRC)) { console.log(`${r.ok ? 'PASS' : 'FAIL'} ${r.id} —
 
 const remplacer = (s, a, b) => { if (!s.includes(a)) throw new Error(`sabotage sans prise : ${a.slice(0, 60)}`); return s.replace(a, b) }
 const SABOTAGES = [
-  ['section hors drapeau', () => ({ page: remplacer(SRC.page, "{actif('prospectsEntrant') ? (\n          <section className=\"vt-blk vt-blk--doux\" id=\"maquette\">", "{true ? (\n          <section className=\"vt-blk vt-blk--doux\" id=\"maquette\">") })],
+  ['formulaire remonté dans la vitrine', () => ({ pages: SRC.pages + '\n<MaquetteForm metiers={[]} />' })],
+  ['ancre #maquette remise', () => ({ pages: SRC.pages + '\n<a href="#maquette">Recevoir la maquette</a>' })],
   ['drapeau rebaissé', () => ({ flags: remplacer(SRC.flags, 'prospectsEntrant: true', 'prospectsEntrant: false') })],
   ['mauvaise adresse de route', () => ({ form: remplacer(SRC.form, "fetch('/api/prospects/entrant'", "fetch('/api/contact'") })],
   ['site ou Instagram non envoyé', () => ({ form: remplacer(SRC.form, "          site_ou_instagram: champ('site_ou_instagram'),\n", '') })],

@@ -42,9 +42,11 @@ const instrument = Instrument_Serif({ subsets: ['latin'], weight: ['400'], style
 const syne = Syne({ subsets: ['latin'], weight: ['500', '600', '700', '800'], variable: '--f-syne', display: 'swap', preload: false })
 const lora = Lora({ subsets: ['latin'], weight: ['400', '500', '600', '700'], style: ['normal', 'italic'], variable: '--f-lora', display: 'swap', preload: false })
 
-const TITLE = "Presti — Une réponse prête en moins d'une minute"
+// 08/12/2026 (mission M5 de site-presti) : le site public ne parle plus que de l'agence IA (décision de Benjamin du 08/12) ; le titre et la
+// description par défaut (hérités par toute page publique qui ne pose pas les siens) suivent. Aucun prix, aucun nom d'offre du SaaS.
+const TITLE = 'Presti : l’agence IA qui prend vos appels, vos devis et vos relances'
 const DESC =
-  "Chaque demande faite par votre lien a sa réponse prête en moins d'une minute : avec Studio, vous la validez d'un clic ; avec Signature, elle part seule."
+  'Presti est l’agence IA des PME de 5 à 50 personnes : appels, demandes, devis et relances pris en charge, branchés sur vos outils, validés par un humain.'
 
 // ICÔNES — elles n'apparaissent pas dans l'objet ci-dessous, et c'est la bonne façon de faire.
 // Next les découvre par convention de fichier : app/icon.svg (onglets modernes),
@@ -76,7 +78,7 @@ export const metadata: Metadata = {
   appleWebApp: { capable: true, title: 'Presti', statusBarStyle: 'black-translucent' },
   // Next rend `mobile-web-app-capable` ; les iOS antérieurs à 17.4 ne lisent que la variante `apple-`.
   other: { 'apple-mobile-web-app-capable': 'yes' },
-  keywords: ['devis artisan', 'logiciel devis bâtiment', 'réponse devis automatique', 'facture artisan', 'relance devis', 'IA artisan', 'plombier électricien devis'],
+  keywords: ['agence IA', 'agence IA PME', 'réceptionniste vocale IA', 'automatisation des devis', 'relance devis automatique', 'IA artisan BTP', 'automatisation commandes grossiste', 'tableau de bord PME'],
   authors: [{ name: 'Presti' }],
   // PIÈGE : cette canonique est celle de l'ACCUEIL, et elle descend sur toute page qui ne la
   // redéfinit pas — la page se déclare alors comme étant l'accueil (audit final, C/11 : c'était

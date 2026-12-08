@@ -540,7 +540,10 @@ console.log('\n— EG-4 : migration, lanceur, textes —')
   T('/abonnement : le choix « essai » ET le choix « payer » sont côte à côte (le paiement existe aussi sans essai)', /data-abo-essai=\{o\.id\}/.test(abo) && /data-abo-payer=\{o\.id\}/.test(abo) && /souscrire\(o\.id, 'payer'\)/.test(abo) && /souscrire\(o\.id, 'essai'\)/.test(abo))
   T('Paramètres : le choix « payer » existe à côté de l’essai', /souscrire\(id, 'payer'\)/.test(param) && /data-abo-payer=\{id\}/.test(param) && /mode\s*\}\)/.test(param))
   // 07/12/2026 (refonte M1) : les cartes d'offres détaillées, avec « s'abonner directement », sont sur /offres (l'accueil n'a plus de grille).
-  T('/offres : chaque offre propose « s’abonner directement » en plus de l’essai', /data-payer-direct=\{o\.id\}/.test(lire('app/offres/page.tsx')) && /abonnement=\$\{o\.id\}/.test(lire('app/offres/page.tsx')))
+  // 08/12/2026 (site-presti, M5) : /offres n'affiche plus d'offre (la vitrine ne parle plus que de l'agence IA, sans prix) et renvoie à /#solutions.
+  // Le choix « s'abonner directement » vit dans le tunnel /abonnement (contrôle ci-dessus : essai ET payer côte à côte) ; ici on vérifie que
+  // /offres ne montre plus de carte d'abonnement et qu'elle renvoie de façon permanente.
+  T('/offres : plus aucune carte d’abonnement (la vitrine est celle de l’agence), renvoi permanent vers /#solutions', !/data-payer-direct|abonnement=\$\{/.test(lire('app/offres/page.tsx')) && /permanentRedirect\('\/#solutions'\)/.test(lire('app/offres/page.tsx')))
   const inscription = lire('app/signup/page.tsx'), suite = lire('lib/suiteSure.ts')
   T('« s’abonner directement » (accueil) : l’inscription poursuit vers le paiement de CETTE offre, et seulement vers elle', /get\('abonnement'\)/.test(inscription) && /voulue === 'studio' \|\| voulue === 'signature'/.test(inscription) && !/voulue === 'essentiel'/.test(inscription) && /\/onboarding\?suite=/.test(inscription)
     && /\^\\\/abonnement\\\?offre=\(studio\|signature\)\$/.test(suite))

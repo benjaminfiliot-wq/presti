@@ -19,6 +19,8 @@ const QUESTIONS_ENTREPRISE = [
 ]
 const PREREMPLI_ENTREPRISE = QUESTIONS_ENTREPRISE.map((q) => `${q}\n`).join('\n')
 
+// 08/12/2026 (mission M5) : la page /contact est toujours « Parlons de votre activité » (formulaire qualifiant) ; le bouton prend les classes de la
+// vitrine (vt-btn), la page n'important plus globals.css. Le composant et l'API sont inchangés.
 // 07/12/2026 (refonte M1, « Parlons de votre activité ») : trois champs qualifiants en liste fermée — métier, taille de l'équipe,
 // besoin principal — pour qu'on s'adapte à l'interlocuteur. Ils n'ajoutent AUCUN champ au corps envoyé (la route /api/contact et
 // lib/demandesDemo.ts ne changent pas, aucune migration) : leurs réponses s'écrivent en tête du message, une ligne chacune. Les ranger
@@ -112,7 +114,7 @@ export default function Formulaire({ motif }: { motif?: 'entreprise' } = {}) {
         <label>Société<input tabIndex={-1} autoComplete="off" value={societe} onChange={(e) => setSociete(e.target.value)} /></label>
       </div>
 
-      <button type="submit" className="btn btn--primary" disabled={envoi}>
+      <button type="submit" className="vt-btn vt-btn--co" disabled={envoi}>
         {envoi ? 'Envoi…' : 'Envoyer le message'}
       </button>
 

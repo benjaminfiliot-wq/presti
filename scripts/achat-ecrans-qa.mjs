@@ -42,8 +42,8 @@
 //   EA-8  npm run typecheck (tsc --noEmit) vert sur la racine.
 //   EA-9  SLUGS_RESERVES contient acheter et commander, et le diff de lib/urls.ts (depuis la dernière version sans 'acheter')
 //         se limite à ces deux mots ; en --reel, aucun artisan n'a l'un de ces liens (PostgREST, service_role).
-//   EA-10 (NR) lib/flags.ts, lib/siteCommande.ts, lib/siteCommandeServeur.ts, app/api/site/commander/**, app/cgu/** et
-//         app/page.tsx n'ont pas changé depuis HEAD.
+//   EA-10 (NR) lib/flags.ts, lib/siteCommande.ts, lib/siteCommandeServeur.ts, app/api/site/commander/** et app/cgu/**
+//         n'ont pas changé depuis HEAD (app/page.tsx n'en fait plus partie depuis M5, 08/12/2026 : l'accueil est celui de l'agence).
 //   EA-PV un fichier de 0 octet dans .orchestre/preuves/026-035/ est un échec (règle commune, tous les modes).
 //
 // Sortie : une ligne par critère, puis « achat-ecrans-qa : PASS|FAIL ». Code 0 seulement si tout est vert ; 1 sinon ; 2 si
@@ -81,7 +81,10 @@ const PERIMETRE_035 = [PAGE_ACHETER, PAGE_MERCI, PAGE_COMMANDER, PAGE_ONBOARDING
 const PERIMETRE_AMONT = ['lib/siteCommandeServeur.ts', 'lib/siteAchatPublic.ts', 'lib/siteCommande.ts', 'lib/flags.ts', 'lib/siteLivraison.ts',
   'app/api/site/commander/route.ts', 'app/api/site/commander/public/route.ts', 'app/api/site/commander/public/renvoyer/route.ts',
   'app/api/site/commander/complement/route.ts', 'app/api/stripe/webhook/route.ts', 'app/api/auth/lien/route.ts', 'app/connexion/lien/page.tsx', 'app/connexion/lien/layout.tsx']
-const INCHANGES = [LIB_FLAGS, LIB_SITE, 'lib/siteCommandeServeur.ts', 'app/api/site/commander', 'app/cgu', 'app/page.tsx']
+// 08/12/2026 (site-presti, mission M5) : app/page.tsx sort de la liste. Cette règle gardait l'accueil du SaaS intact pendant la fiche 026-035 ;
+      // l'accueil est désormais celui de l'agence IA (décision de Benjamin du 08/12), refait entièrement. Le reste (drapeaux, commande de site,
+      // route, CGU) reste gardé : le code applicatif n'est pas supprimé.
+      const INCHANGES = [LIB_FLAGS, LIB_SITE, 'lib/siteCommandeServeur.ts', 'app/api/site/commander', 'app/cgu']
 const CHEMINS_ARCHIVE = ['app', 'lib', 'package.json', 'tsconfig.json', 'next.config.mjs', 'next.config.ts', 'middleware.ts', 'proxy.ts', 'next-env.d.ts', 'postcss.config.mjs', 'postcss.config.js', 'tailwind.config.ts', 'tailwind.config.js']
 const DOSSIER = path.join(TRAVAIL, JUGE)
 const CLES_RETIREES = ['ANTHROPIC_ADMIN_KEY', 'ANTHROPIC_API_KEY', 'STRIPE_SECRET_KEY', 'STRIPE_WEBHOOK_SECRET', 'SUPABASE_SERVICE_ROLE_KEY', 'NEXT_PUBLIC_SUPABASE_ANON_KEY', 'NEXT_PUBLIC_SUPABASE_URL', 'RESEND_API_KEY', 'CRON_SECRET', 'VERCEL_TOKEN', 'GITHUB_TOKEN', 'PUBLORA_API_KEY']
