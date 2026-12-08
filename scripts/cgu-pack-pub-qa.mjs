@@ -9,7 +9,7 @@
 // (mêmes renvois L221-3 et L221-28), adapté au contenu personnalisé à partir des photos de l'artisan. CG-6 ajouté pour
 // que cette régression précise (numéro dupliqué, ou rétractation absente) ne puisse plus repasser inaperçue.
 //
-// Lecture statique de app/cgu/page.tsx : le titre exact, sa place (après le bloc « 3 bis » id="site", avant « 4. Support »
+// Lecture statique de app/conditions-logiciel/page.tsx : le titre exact, sa place (après le bloc « 3 bis » id="site", avant « 4. Support »
 // id="support" ; le bloc « 3 ter. Droit de rétractation » id="retractation" peut se trouver entre les deux, inchangé),
 // le bloc 3 bis identique à HEAD (non-régression), les phrases exigées du contrat dans le bloc du pack (balises ôtées,
 // apostrophes repliées), « garanti » nulle part hors des deux phrases qui l'emploient légitimement, la rétractation du
@@ -30,7 +30,7 @@ import { CONTRAT } from './fixtures/026-pubs-contenu/commun.mjs'
 
 const NOM = 'cgu-pack-pub-qa'
 const FICHE = '026-131'
-const PAGE = 'app/cgu/page.tsx'
+const PAGE = 'app/conditions-logiciel/page.tsx'
 const CG = CONTRAT.cgu
 const IDS = ['CG-1', 'CG-2', 'CG-3', 'CG-4', 'CG-5', 'CG-6']
 

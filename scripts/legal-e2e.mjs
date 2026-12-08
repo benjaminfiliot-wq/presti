@@ -240,7 +240,7 @@ try {
     [/IP[^.]{0,60}pseudonymisées? avant tout enregistrement/i, 'l’anti-abus conserve l’adresse EN CLAIR : cette phrase est fausse'],
     [/jamais l’adresse en clair/i, 'le registre anti-abus garde l’adresse en clair, côté serveur'],
   ]
-  for (const f of ['app/faq/page.tsx', 'app/cgu/page.tsx', 'app/confidentialite/page.tsx', 'lib/legalArtisan.ts']) {
+  for (const f of ['app/faq/page.tsx', 'app/conditions-logiciel/page.tsx', 'app/confidentialite-logiciel/page.tsx', 'lib/legalArtisan.ts']) {
     const txt = await fsp.readFile(new URL(`../${f}`, import.meta.url), 'utf8').catch(() => '')
     for (const [re, pourquoi] of INTERDIT) {
       const m = re.exec(txt)

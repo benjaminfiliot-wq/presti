@@ -167,7 +167,7 @@ async function main() {
   T('jumeaux 0090, 0091 et 0092 présents (identique et nu)', ['0090', '0091', '0092'].every((n) => fs.existsSync(`supabase/migrations/_A_COLLER_sql_editor_${n}.sql`) && fs.existsSync(`supabase/migrations/_A_COLLER_sql_editor_${n}_NU.sql`)))
   const purges = src('lib/purgesRgpd.ts')
   T('la purge quotidienne appelle la clôture avec MOIS_AUDIENCE, hors drapeau', /rpc\('audience_cloturer', \{ p_mois: MOIS_AUDIENCE \}\)/.test(purges) && !/if \(actif\('audience'\)\)/.test(purges))
-  const conf = src('app/confidentialite/page.tsx')
+  const conf = src('app/confidentialite-logiciel/page.tsx')
   T('/confidentialite décrit la mesure, ses deux empreintes, la durée du détail, les totaux qui restent et le refus (derrière le même drapeau)',
     /actif\('audience'\)/.test(conf) && /MOIS_AUDIENCE/.test(conf) && /<NePasCompter \/>/.test(conf) && /IP n’est pas enregistrée/.test(conf) && /deux empreintes/.test(conf) && /seuls restent des totaux par jour/.test(conf) && /campagne de nos propres liens/.test(conf))
   T('/confidentialite ne dit plus que rien n’est mesuré sur les pages de conversation (plat_events les compte)', !/ni sur les sites et les pages de conversation des artisans/.test(conf) && /pages de conversation des artisans, seules les ouvertures de page/.test(conf))

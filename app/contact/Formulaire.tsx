@@ -19,11 +19,28 @@ const QUESTIONS_ENTREPRISE = [
 ]
 const PREREMPLI_ENTREPRISE = QUESTIONS_ENTREPRISE.map((q) => `${q}\n`).join('\n')
 
+// 08/12/2026 (mission M5) : la page /contact est toujours « Parlons de votre activité » (formulaire qualifiant) ; le bouton prend les classes de la
+// vitrine (vt-btn), la page n'important plus globals.css. Le composant et l'API sont inchangés.
+// 07/12/2026 (refonte M1, « Parlons de votre activité ») : trois champs qualifiants en liste fermée — métier, taille de l'équipe,
+// besoin principal — pour qu'on s'adapte à l'interlocuteur. Ils n'ajoutent AUCUN champ au corps envoyé (la route /api/contact et
+// lib/demandesDemo.ts ne changent pas, aucune migration) : leurs réponses s'écrivent en tête du message, une ligne chacune. Les ranger
+// en colonnes séparées (table demandes_demo) relève du lot L19 du chantier 4, au « go » de Benjamin.
+const QUALIFS: { cle: 'metier' | 'taille' | 'besoin'; libelle: string; choix: string[] }[] = [
+  { cle: 'metier', libelle: 'Votre métier', choix: ['Artisan ou entreprise du bâtiment', 'Petit grossiste ou négoce', 'Fabricant ou atelier', 'Autre activité'] },
+  { cle: 'taille', libelle: 'Taille de l’équipe', choix: ['Seul', '2 à 5 personnes', '6 à 20 personnes', '21 à 50 personnes', 'Plus de 50 personnes'] },
+  { cle: 'besoin', libelle: 'Votre besoin principal', choix: ['Répondre aux demandes et aux appels', 'Devis et facturation', 'Commandes et stock', 'Relances et impayés', 'Autre besoin'] },
+]
+type Qualif = Record<(typeof QUALIFS)[number]['cle'], string>
+const QUALIF_VIDE: Qualif = { metier: '', taille: '', besoin: '' }
+/** Les réponses qualifiantes en tête du message, une ligne chacune (rien si aucune n'est choisie). */
+const enTete = (q: Qualif): string => QUALIFS.filter((c) => q[c.cle]).map((c) => `${c.libelle} : ${q[c.cle]}`).join('\n')
+
 export default function Formulaire({ motif }: { motif?: 'entreprise' } = {}) {
   const prerempli = motif === 'entreprise' ? PREREMPLI_ENTREPRISE : ''
   const [nom, setNom] = useState('')
   const [email, setEmail] = useState('')
-  const [message, setMessage] = useState(prerempli)
+  const [texte, setTexte] = useState(prerempli)
+  const [qualif, setQualif] = useState<Qualif>(QUALIF_VIDE)
   const [societe, setSociete] = useState('') // champ piège, invisible : seuls les robots le remplissent
   const [envoi, setEnvoi] = useState(false)
   const [etat, setEtat] = useState<{ type: 'ok' | 'err'; texte: string } | null>(null)
@@ -31,10 +48,12 @@ export default function Formulaire({ motif }: { motif?: 'entreprise' } = {}) {
   async function envoyer(e: React.FormEvent) {
     e.preventDefault()
     if (envoi) return
-    if (prerempli && message.trim() === prerempli.trim()) {
-      setEtat({ type: 'err', texte: 'Répondez à au moins une des questions avant d’envoyer.' })
+    const tete = motif === 'entreprise' ? enTete(qualif) : ''
+    if (prerempli && texte.trim() === prerempli.trim() && !tete) {
+      setEtat({ type: 'err', texte: 'Choisissez votre métier, ou répondez à au moins une des questions avant d’envoyer.' })
       return
     }
+    const message = tete ? `${tete}\n\n${texte}` : texte
     setEnvoi(true)
     setEtat(null)
     try {
@@ -46,7 +65,7 @@ export default function Formulaire({ motif }: { motif?: 'entreprise' } = {}) {
       const d = await r.json().catch(() => ({}))
       if (r.ok) {
         setEtat({ type: 'ok', texte: 'Message reçu. Vous aurez une réponse à cette adresse, en général sous 24 h.' })
-        setNom(''); setEmail(''); setMessage(prerempli)
+        setNom(''); setEmail(''); setTexte(prerempli); setQualif(QUALIF_VIDE)
       } else {
         setEtat({ type: 'err', texte: d.error ?? 'Votre message n’a pas pu partir. Réessayez dans un moment.' })
       }
@@ -70,9 +89,24 @@ export default function Formulaire({ motif }: { motif?: 'entreprise' } = {}) {
         <em>C’est là que la réponse arrivera.</em>
       </label>
 
+      {motif === 'entreprise' ? (
+        <div className="ct-qualif">
+          {QUALIFS.map((c) => (
+            <label key={c.cle} className="ct-champ">
+              <span>{c.libelle}</span>
+              <select value={qualif[c.cle]} onChange={(e) => setQualif((q) => ({ ...q, [c.cle]: e.target.value }))} data-qualif={c.cle}>
+                <option value="">Choisir…</option>
+                {c.choix.map((x) => <option key={x} value={x}>{x}</option>)}
+              </select>
+            </label>
+          ))}
+        </div>
+      ) : null}
+
       <label className="ct-champ">
         <span>{motif === 'entreprise' ? 'Votre entreprise, en quatre réponses' : 'Votre message'}</span>
-        <textarea rows={motif === 'entreprise' ? 10 : 7} value={message} onChange={(e) => setMessage(e.target.value)} required maxLength={4000} />
+        {/* En mode entreprise, l'en-tête qualifiant (au plus ~150 caractères) s'ajoute : la limite de l'API (4 000) tient. */}
+        <textarea rows={motif === 'entreprise' ? 10 : 7} value={texte} onChange={(e) => setTexte(e.target.value)} required maxLength={motif === 'entreprise' ? 3700 : 4000} />
       </label>
 
       {/* Piège à robots : caché à l'œil ET aux lecteurs d'écran, jamais rempli par un humain. */}
@@ -80,7 +114,7 @@ export default function Formulaire({ motif }: { motif?: 'entreprise' } = {}) {
         <label>Société<input tabIndex={-1} autoComplete="off" value={societe} onChange={(e) => setSociete(e.target.value)} /></label>
       </div>
 
-      <button type="submit" className="btn btn--primary" disabled={envoi}>
+      <button type="submit" className="vt-btn vt-btn--co" disabled={envoi}>
         {envoi ? 'Envoi…' : 'Envoyer le message'}
       </button>
 

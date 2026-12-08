@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 
-export const alt = "Presti — le premier qui répond décroche le chantier"
+export const alt = "Presti — l’agence IA qui prend vos appels, vos devis et vos relances"
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 

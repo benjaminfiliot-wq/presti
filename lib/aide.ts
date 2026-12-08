@@ -781,7 +781,7 @@ export const TOUS_ARTICLES: Article[] = [
   // source: lib/plans.ts:15-18 (sur mesure, sur devis, sans prix public, même autonomie que Signature), :119-120 (entreprise : surDevis, crédits de Signature
   // tant que le contrat n'en fixe pas d'autres) ; app/OffreEntreprise.tsx:57-63 (carte de /abonnement : « Sur devis », « Parler à l’équipe », « Tout savoir sur
   // l’offre Entreprise ») ; app/entreprise/page.tsx:112 (« le prix se fixe après le rendez-vous de découverte, dans la proposition »), :136 ;
-  // app/contact/page.tsx:24-34 (?motif=entreprise : « Parlons de votre entreprise »)
+  // app/contact/page.tsx:24-34 (?motif=entreprise : « Parlons de votre activité », titre renommé le 07/12 par la refonte de la vitrine)
   {
     id: 'entreprise',
     page: '/abonnement',
@@ -793,7 +793,7 @@ export const TOUS_ARTICLES: Article[] = [
     commentOnSenSert: [
       `Dans Abonnement, repérez la carte « ${PLANS.entreprise.label} ».`,
       'Cliquez « Tout savoir sur l’offre Entreprise » : la page explique ce qui est construit pour l’entreprise, comment ça se passe et ce qui est garanti.',
-      'Cliquez « Parler à l’équipe » : la page « Parlons de votre entreprise » s’ouvre, avec son formulaire de contact.',
+      'Cliquez « Parler à l’équipe » : la page « Parlons de votre activité » s’ouvre, avec son formulaire de contact.',
       'Le prix se fixe après le rendez-vous, dans une proposition, sur devis.',
     ],
     pourVosClients: 'Aucun effet direct : vos clients vous écrivent toujours à vous, à votre nom.',

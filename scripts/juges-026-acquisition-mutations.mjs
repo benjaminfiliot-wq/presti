@@ -187,7 +187,7 @@ m('routes-echanges', 'RB-16', USTD('classement'), 'const classement = validerCla
 
 // confidentialite-prospection-qa (CP)
 const CPM = 'lib/confidentialite/prospection.ts'
-m('confidentialite', 'CP-1', 'app/confidentialite/page.tsx', '<h2 id="prospection">{SECTION_PROSPECTION.titre}</h2>', '<h2 id="prospect">{SECTION_PROSPECTION.titre}</h2>', 'l\'id du h2 devient prospect')
+m('confidentialite', 'CP-1', 'app/confidentialite-logiciel/page.tsx', '<h2 id="prospection">{SECTION_PROSPECTION.titre}</h2>', '<h2 id="prospect">{SECTION_PROSPECTION.titre}</h2>', 'l\'id du h2 devient prospect')
 m('confidentialite', 'CP-2', CPM, ligne(CPM, "'Pour refuser, écrivez STOP"), (l) => l.replaceAll('STOP', 'refus'), 'STOP retiré de la section')
 m('confidentialite', 'CP-2', CPM, bloc(CPM, "'OpenAI (Codex) classe", 5), (b) => b.replaceAll('OpenAI', 'Un fournisseur'), 'OpenAI retiré de la liste des sous-traitants')
 

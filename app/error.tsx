@@ -1,5 +1,5 @@
 'use client'
-import '@/app/globals.css'
+import '@/app/vitrine-socle.css'
 
 import { useEffect } from 'react'
 

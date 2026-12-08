@@ -25,7 +25,16 @@ T("plus de ligne « Site vitrine » dans la grille", !/label: 'Site vitrine'/.te
 T("le domaine s'appelle « Votre nom de domaine sur la page de conversation »", /'Votre nom de domaine sur la page de conversation'/.test(plans))
 
 console.log('── 2. Le bloc de vente, hors grille, derrière le drapeau')
-for (const f of ['app/page.tsx', 'app/abonnement/page.tsx']) {
+// 07/12/2026 (site-presti, mission M1) : AUCUN prix public (décision de Benjamin). L'accueil ne rend plus le bloc de vente (il porte le
+// prix) ; /offres présente le site comme un service, sans prix, sous le même drapeau ; /abonnement (tunnel après inscription) garde le bloc.
+{
+  const acc = lire(path.join(RACINE, 'app', 'page.tsx')), off = lire(path.join(RACINE, 'app', 'offres', 'page.tsx'))
+  T("app/page.tsx n'affiche pas le prix du site (ni SITE_A_LA_DEMANDE, ni 300 €)", !/SITE_A_LA_DEMANDE|PRIX_SITE|300\s?€/.test(acc))
+  // 08/12/2026 (site-presti, mission M5) : /offres ne présente plus le site vitrine (la vitrine ne parle plus que de l'agence IA, décision de
+  // Benjamin du 08/12) : elle renvoie de façon permanente à /#solutions. Le contrôle devient : aucun prix, aucun bloc de vente, renvoi permanent.
+  T("app/offres/page.tsx ne présente plus le site (renvoi permanent vers /#solutions, ni prix ni bloc de vente)", /permanentRedirect\('\/#solutions'\)/.test(off) && !/SITE_A_LA_DEMANDE|PRIX_SITE|300\s?€/.test(off.replace(/^\s*\/\/.*$/gm, '')))
+}
+for (const f of ['app/abonnement/page.tsx']) {
   const src = lire(path.join(RACINE, f))
   T(`${f} rend SITE_A_LA_DEMANDE (lib/siteCommande)`, /SITE_A_LA_DEMANDE/.test(src) && /from '@\/lib\/siteCommande'/.test(src))
   T(`${f} le conditionne à actif('siteCommandeVente')`, /actif\('siteCommandeVente'\)/.test(src))

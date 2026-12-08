@@ -31,7 +31,7 @@ export default async function CommanderStudio({ params, searchParams }: { params
 
       <h2>Le prix</h2>
       <p><strong>{PRIX_PACK_STUDIO_TEXTE}</strong>, en une seule fois. TVA non applicable, art. 293 B du CGI.</p>
-      <p>Conditions : <a href="/cgu#studio">article « Le pack vidéos du Studio » des conditions générales</a>.</p>
+      <p>Conditions : <a href="/conditions-logiciel#studio">article « Le pack vidéos du Studio » des conditions générales</a>.</p>
 
       <form method="post" action="/api/studio/commander">
         <input type="hidden" name="jeton" value={decodeURIComponent(jeton)} />

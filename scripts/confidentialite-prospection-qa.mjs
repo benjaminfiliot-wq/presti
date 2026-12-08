@@ -33,7 +33,7 @@ const TEMOIN = path.join(R, 'scripts', 'fixtures', '026-acquisition', 'cli', 'te
 const TRAV = exigerSousTravail(path.join(TRAVAIL, NOM))
 fs.mkdirSync(TRAV, { recursive: true })
 const HOTE_PRESTI = 'prestiapp.fr'
-const PAGE = 'app/confidentialite/page.tsx', MODULE = 'lib/confidentialite/prospection.ts', SCRIPT = 'scripts/notice-prospection.mjs'
+const PAGE = 'app/confidentialite-logiciel/page.tsx', MODULE = 'lib/confidentialite/prospection.ts', SCRIPT = 'scripts/notice-prospection.mjs'
 const NOTICE = 'notice-prospection/index.html', MENTIONS = 'notice-prospection/mentions-legales/index.html'
 const CONDITIONS = 'docs/agents/meta-ads-archive-conditions.md'
 // 026-039, CP-2 (réécrit par la voie gratuite, écrit en 026-037).

@@ -1107,7 +1107,12 @@ function jugerPR9(racine, corpus) {
   }
   const sondes = [defautsCoutCredit('1 crédit = 1 réponse ou 1 devis généré par l’IA.', n).length === 1, !defautsCoutCredit(`1 crédit = 1 réponse ou 1 devis (${n} crédits avec le modèle Expert).`, n).length, defautsCoutExpert(`Expert = ${n + 1} crédits`, n).length === 1]
   if (sondes.some((x) => !x)) echecs.push(`détecteur : sonde(s) mal jugée(s) (${sondes.map((x, i) => (x ? '' : i + 1)).filter(Boolean).join(', ')})`)
-  if (!unitesCredit) echecs.push(`la FAQ (${[...montree].join(' + ')}) ne dit plus ce que vaut un crédit (« 1 crédit = … »)`)
+  // 08/12/2026 (site-presti, mission M5) : le site public ne parle plus que de l'agence IA, sans aucun prix ni crédit (décision de Benjamin du
+  // 08/12) ; la FAQ ne parle donc plus de crédits. Le critère ne s'applique que si un texte de la FAQ en parle encore (alors il doit dire ce
+  // que vaut un crédit) : sans mention de crédit, il n'y a rien à promettre, rien à juger.
+  const parleDeCredits = textesFaq.some((f) => /cr[ée]dits?/i.test(f.source))
+  if (!unitesCredit && parleDeCredits) echecs.push(`la FAQ (${[...montree].join(' + ')}) ne dit plus ce que vaut un crédit (« 1 crédit = … »)`)
+  if (!unitesCredit && !parleDeCredits && !echecs.length) { faits.push('la FAQ ne parle plus de crédits (site de l’agence, M5) : rien à juger ; détecteur éprouvé sur 3 sondes'); return { echecs: [], faits } }
   if (!echecs.length) faits.push(`${unitesCredit} unité(s) de la FAQ (${[...montree].join(' + ')}) disent « 1 crédit = … » avec le coût Expert (${n} crédits, lib/plans.ts) ; aucun autre coût Expert (${textesFaq.map((f) => f.chemin).join(', ')}, app/page.tsx) ; détecteur éprouvé sur 3 sondes`)
   return { echecs: [...new Set(echecs)], faits }
 }
