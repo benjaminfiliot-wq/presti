@@ -25,6 +25,25 @@
 .vt-c{max-width:1248px;margin:0 auto;padding:0 24px}
 .vt-c--etroit{max-width:1248px}
 .vt-blk{padding:clamp(3.5rem,6vw,5.5rem) 0;position:relative}
+/* M3 (08/12) — performance mobile. Tout ce qui est sous le pli (les sections .vt-blk) n'est ni mis en page, ni peint, ni ne
+   déclenche le chargement d'une police tant qu'il est loin de l'écran : moins de style/mise en page avant le premier rendu
+   (LCP et TBT mobiles), et la police mono des boutons d'offre ne passe plus devant le titre. Le contenu reste dans le DOM
+   (lecteurs d'écran, recherche dans la page, ancres, SEO). `auto <hauteur>` : la hauteur réelle est mémorisée dès le premier
+   rendu ; les hauteurs ci-dessous sont celles mesurées à 1440 et 390 px, pour que la barre de défilement et les ancres
+   (#tarifs…) ne sautent pas. La contention de peinture rognerait un débordement : on le vérifie par différence de
+   pixels (livrables/preuves/m3). */
+.vt-blk{content-visibility:auto;contain-intrinsic-size:auto var(--vt-h,800px)}
+/* VitrineMotion dépose la réserve, bloc après bloc, une fois le premier rendu passé (captures pleine page, impression). */
+.vt-blk.vt-rendu{content-visibility:visible}
+#exemple{--vt-h:760px}#douleurs{--vt-h:830px}#fonctionnalites{--vt-h:950px}#comment{--vt-h:1320px}#comparatif{--vt-h:860px}
+#tarifs{--vt-h:1590px}#questions{--vt-h:860px}#outil{--vt-h:1030px}#entreprise.vt-blk{--vt-h:1560px}#maquette{--vt-h:790px}
+#gamme{--vt-h:1340px}#contenu{--vt-h:3140px}#comparer{--vt-h:1280px}#parcours{--vt-h:900px}#garanties{--vt-h:830px}
+@media (max-width:760px){
+  .vt-blk{--vt-h:700px}
+  #exemple{--vt-h:650px}#douleurs{--vt-h:1450px}#fonctionnalites{--vt-h:880px}#comment{--vt-h:2000px}#comparatif{--vt-h:1110px}
+  #tarifs{--vt-h:3390px}#questions{--vt-h:790px}#outil{--vt-h:2160px}#entreprise.vt-blk{--vt-h:2790px}#maquette{--vt-h:1350px}
+  #gamme{--vt-h:2690px}#contenu{--vt-h:5570px}#comparer{--vt-h:1470px}#parcours{--vt-h:1680px}#garanties{--vt-h:1500px}
+}
 
 /* ---------- typographie (vocalchat : titres 58 px poids 400-500, texte 20 px) ---------- */
 .vt h1,.vt h2,.vt h3{font-family:var(--font-display);color:var(--ink);margin:0;font-weight:500}

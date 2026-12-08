@@ -230,8 +230,8 @@ T('(mutation) un témoignage « … » — Marc, plombier, est vu', fauteVente(t
 T('(mutation) un prix Entreprise (« 199 € ») est vu', fauteVente(tEnt + ' À partir de 199 €.').includes('montant'))
 T('sous « Qui a quoi » : l’offre Entreprise, sur devis, vers /entreprise (lue dans PLANS.entreprise)', A.ENTREPRISE_AIDE.surDevis === true && A.ENTREPRISE_AIDE.nom === P.PLANS.entreprise.label &&
   /ENTREPRISE_AIDE\.surDevis/.test(SOURCES_AIDE.tableau) && /href=\{ENTREPRISE_AIDE\.page\}/.test(SOURCES_AIDE.tableau) && fs.existsSync(path.join(RACINE, 'app/entreprise/page.tsx')))
-T('les gestes de l’article Entreprise existent sur la carte et la page (« Parler à l’équipe », « Tout savoir sur l’offre Entreprise », « Parlons de votre entreprise »)',
-  /Parler à l’équipe/.test(lire('app/OffreEntreprise.tsx')) && /Tout savoir sur l’offre Entreprise/.test(lire('app/OffreEntreprise.tsx')) && /Parlons de votre <span>entreprise/.test(lire('app/contact/page.tsx')))
+T('les gestes de l’article Entreprise existent sur la carte et la page (« Parler à l’équipe », « Tout savoir sur l’offre Entreprise », « Parlons de votre activité » : le titre de la page de contact depuis la refonte du 07/12)',
+  /Parler à l’équipe/.test(lire('app/OffreEntreprise.tsx')) && /Tout savoir sur l’offre Entreprise/.test(lire('app/OffreEntreprise.tsx')) && /Parlons de votre <span>activité/.test(lire('app/contact/page.tsx')))
 
 // 9c. L'outil de gestion : les deux portes et chaque écran nommé dans l'article existent dans app/crm/Gestion.tsx ; devis et factures sont sortis du menu.
 const GESTION = lire('app/crm/Gestion.tsx'), SHELL = lire('app/AppShell.tsx')
