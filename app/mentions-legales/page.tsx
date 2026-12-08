@@ -19,11 +19,11 @@ export default function MentionsLegales() {
     <main className="legal-wrap">
       <Back />
       <h1>Mentions légales</h1>
-      <div className="legal-updated">Dernière mise à jour : 5 septembre 2026</div>
+      <div className="legal-updated">Dernière mise à jour : 8 décembre 2026</div>
 
       <h2>Éditeur du site</h2>
       <div className="legal-card">
-        <div><span className="k">Service</span> Presti (prestiapp.fr)</div>
+        <div><span className="k">Service</span> Presti, agence IA (prestiapp.fr)</div>
         <div><span className="k">Éditeur</span> Benjamin Filiot — entrepreneur individuel (micro-entreprise)</div>
         <div><span className="k">Adresse</span> 1 rue du Brouage, 17230 Marans, France</div>
         <div><span className="k">SIREN</span> 109 411 348 (RNE — immatriculée le 1er septembre 2026)</div>
@@ -51,20 +51,20 @@ export default function MentionsLegales() {
           les deux surfaces désignaient deux sièges différents, l'un des deux étant périmé — et
           l'hébergeur est justement la mention que l'on va chercher pour signaler un contenu. */}
       <p>Le site est hébergé par <strong>Vercel Inc.</strong>, 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis — <a href="https://vercel.com" target="_blank" rel="noopener">vercel.com</a>.</p>
-      <p>Les données applicatives (comptes, demandes, devis) sont hébergées via <strong>Supabase</strong>. Les paiements sont traités par <strong>Stripe</strong>.</p>
+      <p>Les demandes envoyées par le formulaire de contact sont conservées via <strong>Supabase</strong> (Union européenne) et nous parviennent par e-mail via <strong>Resend</strong>.</p>
 
       <h2>Propriété intellectuelle</h2>
       <p>L’ensemble des éléments du site (marque « Presti », textes, interfaces, code, éléments graphiques) est protégé par le droit de la propriété intellectuelle et reste la propriété exclusive de l’éditeur, sauf mention contraire. Toute reproduction ou représentation, totale ou partielle, sans autorisation écrite préalable, est interdite.</p>
 
       <h2>Responsabilité</h2>
-      <p>Presti est un outil d’assistance. L’éditeur s’efforce d’assurer l’exactitude des informations et le bon fonctionnement du service, sans garantie d’absence d’erreur ou d’interruption. L’utilisateur reste seul responsable de l’usage qu’il fait des contenus générés (devis, factures, réponses) et de leur vérification avant tout envoi à un tiers.</p>
+      <p>Les informations du site sont fournies à titre indicatif. L’éditeur s’efforce de les tenir exactes et à jour, sans garantie d’absence d’erreur ou d’interruption. Les exemples de tableaux de bord et de demandes montrés sur le site utilisent des données fictives. Les engagements de Presti envers un client sont ceux de sa proposition écrite acceptée.</p>
 
       <h2>Données personnelles</h2>
       <p>Le traitement des données personnelles est détaillé dans notre <a href="/confidentialite">Politique de confidentialité</a>. Conformément au RGPD, vous disposez de droits d’accès, de rectification et de suppression que vous pouvez exercer à l’adresse email ci-dessus ou par <a href="/contact">le formulaire</a>.</p>
 
       <h2>Contact, support et litiges</h2>
       <p>Pour toute question : <a href="mailto:benjaminfiliot+presti@gmail.com">benjaminfiliot+presti@gmail.com</a> ou <a href="/contact">la page « Nous écrire »</a>. Les deux arrivent à la même boîte, relevée les jours ouvrés.</p>
-      <p>Les délais de première réponse, offre par offre, figurent à l’article <a href="/cgu#support">« Support et assistance »</a> des conditions générales ; la marche à suivre en cas de réclamation ou de litige, à l’article <a href="/cgu#litiges">« Droit applicable et règlement des litiges »</a>.</p>
+      <p>La marche à suivre en cas de réclamation ou de litige figure à l’article <a href="/cgu#litiges">« Droit applicable et litiges »</a> des conditions générales.</p>
 
       <p style={{ marginTop: '2.4rem' }}><a href="/cgu">Conditions générales</a> · <a href="/confidentialite">Politique de confidentialité</a></p>
     </main>

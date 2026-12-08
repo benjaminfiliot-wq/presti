@@ -9,14 +9,14 @@ const manques = []
 const lire = (p) => (existsSync(p) ? readFileSync(p, 'utf8') : '')
 const page = lire('app/site/commander/page.tsx')
 const route = lire('app/api/site/commander/route.ts')
-const cgu = lire('app/cgu/page.tsx')
+const cgu = lire('app/conditions-logiciel/page.tsx')
 
 // RT-1 la page : une case NON cochée par défaut, au texte exact, qui conditionne le paiement.
 if (!/renonciationRetractation/.test(page)) manques.push('RT-1 : la page ne gère pas d\'état « renonciationRetractation »')
 if (/useState\(\s*true\s*\)[^\n]*renonciation|renonciation[^\n]*useState\(\s*true\s*\)/i.test(page)) manques.push('RT-1 : la case ne doit PAS être cochée par défaut')
 if (!/avant la fin du délai de rétractation/i.test(page) || !/perdr\w* mon droit de rétractation/i.test(page)) manques.push('RT-1 : texte de la case attendu : « …commence avant la fin du délai de rétractation… je reconnais perdre mon droit de rétractation une fois le site entièrement livré »')
 if (!/L221-28/.test(page)) manques.push('RT-1 : la case doit citer l\'article L221-28 du Code de la consommation')
-if (!/\/cgu#retractation/.test(page)) manques.push('RT-1 : lien vers /cgu#retractation absent')
+if (!/\/conditions-logiciel#retractation/.test(page)) manques.push('RT-1 : lien vers /conditions-logiciel#retractation absent')
 if (!/disabled=\{[^}]*renonciationRetractation|!renonciationRetractation/.test(page)) manques.push('RT-1 : le paiement doit être impossible tant que la case n\'est pas cochée')
 if (!/renonciationRetractation\s*:?\s*renonciationRetractation|renonciationRetractation:/.test(page)) manques.push('RT-1 : la page doit envoyer « renonciationRetractation » à /api/site/commander')
 

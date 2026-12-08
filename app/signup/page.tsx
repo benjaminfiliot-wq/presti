@@ -7,7 +7,7 @@ import { supabase } from '@/lib/supabaseClient'
 import { evaluerMotDePasse, messageAuth, messageFuite, verifierFuite, type Fuite } from '@/lib/motDePasse'
 import Marque from '@/app/Marque'
 
-// Version des CGU acceptées : la date de « Dernière mise à jour » de app/cgu/page.tsx. Elle est
+// Version des CGU acceptées : la date de « Dernière mise à jour » de app/conditions-logiciel/page.tsx (le contrat du logiciel, déplacé de /cgu le 08/12/2026, texte inchangé). Elle est
 // gravée avec l'heure d'acceptation dans les métadonnées du compte (art. 1119 c. civ. : des
 // conditions générales n'ont d'effet que si elles ont été portées à la connaissance et acceptées).
 const CGU_VERSION = '2026-10-26'
@@ -117,7 +117,7 @@ export default function SignupPage() {
           ) : null}
           <label className="cgu-accord" htmlFor="cgu-inscription">
             <input id="cgu-inscription" type="checkbox" name="cgu" checked={cgu} onChange={(e) => setCgu(e.target.checked)} required />
-            <span>J’ai lu et j’accepte les <a href="/cgu" target="_blank" rel="noopener">conditions générales</a> et la <a href="/confidentialite" target="_blank" rel="noopener">politique de confidentialité</a>.</span>
+            <span>J’ai lu et j’accepte les <a href="/conditions-logiciel" target="_blank" rel="noopener">conditions générales</a> et la <a href="/confidentialite-logiciel" target="_blank" rel="noopener">politique de confidentialité</a>.</span>
           </label>
           <button disabled={loading || !force.ok || compromis || !cgu}>{loading ? '…' : 'Créer mon compte'}</button>
         </form>

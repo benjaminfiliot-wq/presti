@@ -575,7 +575,7 @@ function CommanderSite() {
               </div>
 
               <div>
-                <p>Les entreprises de 5 salariés ou moins peuvent bénéficier d’un droit de rétractation de 14 jours selon les conditions prévues par la loi. <a href="/cgu#retractation">Voir les conditions de rétractation</a>.</p>
+                <p>Les entreprises de 5 salariés ou moins peuvent bénéficier d’un droit de rétractation de 14 jours selon les conditions prévues par la loi. <a href="/conditions-logiciel#retractation">Voir les conditions de rétractation</a>.</p>
                 <label>
                   <input type="checkbox" checked={renonciationRetractation} onChange={e => setRenonciationRetractation(e.target.checked)} />{' '}
                   Je demande que Presti commence la réalisation de mon site avant la fin du délai de rétractation de 14 jours, et je reconnais perdre mon droit de rétractation une fois le site entièrement livré (article L221-28 du Code de la consommation).

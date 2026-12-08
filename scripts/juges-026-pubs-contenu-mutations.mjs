@@ -82,7 +82,7 @@ const ECARTS=[
   "SG-4 : la faute est la permutation réelle des étapes 9 (Benj regarde) et 11 (envoi) de docs/studio/seance.md.",
   "SP-2 et SP-4 : video-qa.mjs et visages-qa.mjs sont mutés eux-mêmes, dans la copie ; une seule entrée par faute (les deux entrées « explicites » du premier jet étaient des doublons exacts).",
 ]
-const SQL='supabase/migrations/0102_packs_pubs.sql',CGU='app/cgu/page.tsx',PACK='lib/packPub.ts',P='app/api/controle/packs/[id]/route.ts'
+const SQL='supabase/migrations/0102_packs_pubs.sql',CGU='app/conditions-logiciel/page.tsx',PACK='lib/packPub.ts',P='app/api/controle/packs/[id]/route.ts'
 add('pack-pub-base','PB-3',SQL,/revoke all on public\.packs_pubs from public, anon, authenticated;/,a=>a+'\ncreate policy "mutation ecriture" on public.packs_pubs for insert with check (true);','politique écriture ajoutée')
 add('pack-pub-base','PB-4',SQL,/values \('packs-pubs', 'packs-pubs', false, 20971520\)/,a=>a.replace('false','true'),'bucket public')
 replace('pack-pub-base','PB-3',SQL,/revoke all on public\.packs_pubs from public, anon, authenticated;/,'','revoke retiré')

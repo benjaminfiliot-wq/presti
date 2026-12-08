@@ -549,7 +549,7 @@ console.log('\n— EG-4 : migration, lanceur, textes —')
     && /\^\\\/abonnement\\\?offre=\(studio\|signature\)\$/.test(suite))
   T('/api/subscribe : mode « payer » = Checkout sans essai (carte tout de suite), le droit à l’essai n’est pas consommé', /b\?\.mode === 'payer'/.test(route) && /champsCheckoutEssai\(offre\.id, decision\.essai && !payerTout\)/.test(route))
   const carte = toutes.filter(({ l }) => /sans carte/i.test(l))
-  const PERMIS = new Set(['app/page.tsx', 'app/offres/page.tsx', 'app/abonnement/page.tsx', 'app/cgu/page.tsx', 'app/parametres/SectionAbonnement.tsx', 'lib/aide.ts', 'lib/faq.ts', 'lib/plans.ts', 'lib/comparatifConcurrents.ts', 'lib/crieur/faits.ts', 'lib/essaiGratuitServeur.ts', 'app/api/stripe/webhook/route.ts',
+  const PERMIS = new Set(['app/page.tsx', 'app/offres/page.tsx', 'app/abonnement/page.tsx', 'app/conditions-logiciel/page.tsx', 'app/parametres/SectionAbonnement.tsx', 'lib/aide.ts', 'lib/faq.ts', 'lib/plans.ts', 'lib/comparatifConcurrents.ts', 'lib/crieur/faits.ts', 'lib/essaiGratuitServeur.ts', 'app/api/stripe/webhook/route.ts',
     // 21/10 : le centre d'aide dit l'essai des abonnements (durées et crédits LUS dans le code, contrôlés par scripts/aide-automatique-qa.mjs, section 7)
     'app/aide/TableauOffres.tsx',
     // 02/11 : les pages SEO du 27/10 (encore hors git) disent l'essai des abonnements, durées LUES dans ESSAI_JOURS ; relues ligne à ligne.
@@ -559,7 +559,7 @@ console.log('\n— EG-4 : migration, lanceur, textes —')
   const gratuitSeul = carte.filter(({ f, l }) => ['app/page.tsx', 'app/offres/page.tsx', 'lib/plans.ts', 'lib/crieur/faits.ts'].includes(f) && !/ESSAI_JOURS/.test(l))
   const sansPreuve = gratuitSeul.filter(({ l }) => !(/3 crédits|Essai offert|Essai gratuit|vraies demandes|crédits offerts|3 réponses ou devis|3 devis offerts|juger les devis chiffrés|maquette/i.test(l) || /Sans carte<\/b>/.test(l)))
   T('« sans carte » hors ESSAI_JOURS : seulement l’offre d’Essai (3 crédits) ou la maquette — jamais une offre payante', sansPreuve.length === 0, sansPreuve.map((x) => `${x.f}:${x.n} ${x.l.trim().slice(0, 90)}`).join(' | '))
-  T('les CGU disent l’essai, une fois par compte, sans prélèvement sans carte', /Essai gratuit sans carte/.test(lire('app/cgu/page.tsx')) && /une seule fois par compte/.test(lire('app/cgu/page.tsx')))
+  T('les CGU disent l’essai, une fois par compte, sans prélèvement sans carte', /Essai gratuit sans carte/.test(lire('app/conditions-logiciel/page.tsx')) && /une seule fois par compte/.test(lire('app/conditions-logiciel/page.tsx')))
 }
 
 // ── EG-6 (15/10) : ce que l'essai ouvre — « Ma plateforme » et « Mes chiffres » commencent avec Studio ──

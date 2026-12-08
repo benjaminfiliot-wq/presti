@@ -223,7 +223,7 @@ const Em = await imp('lib/crm/empreinte.ts')
   T('C4 le code lit statut ET signature ET factures — plus de « tout devis rattaché »', /select\('id, lead_id, statut, accepte_le'\)/.test(src) && /from\('factures'\)\.select\('devis_id'\)/.test(src))
   const conv = L.TRAITEMENTS.find((t) => t.cle === 'conversation')
   T('C5 le texte de durée (legalArtisan) dit « sauf devis signé ou facture » après les 3 ans', conv.duree.startsWith(L.libelleDuree(L.DUREES_MOIS.conversation)) && /devis signé ou à une facture/.test(conv.duree), conv.duree)
-  const cgu = lire('app/cgu/page.tsx'), conf = lire('app/confidentialite/page.tsx')
+  const cgu = lire('app/conditions-logiciel/page.tsx'), conf = lire('app/confidentialite-logiciel/page.tsx')
   T('C6 CGU et confidentialité disent la même chose', /sauf si elle est liée à un devis signé ou à une facture/.test(cgu) && /sauf si elle est liée à un devis signé ou à une facture/.test(conf))
 }
 
@@ -275,7 +275,7 @@ const Em = await imp('lib/crm/empreinte.ts')
   const BAN = L.DESTINATAIRES_PUBLICS.find((d) => /api-adresse\.data\.gouv\.fr/.test(d.nom))
   T('F1 la Base Adresse Nationale est déclarée comme destinataire PUBLIC (service de l’État), adresse seule — jamais le nom du client', !!BAN && /adresse, le code postal et la ville/.test(BAN.role) && /jamais le nom du client/.test(BAN.role) && /État/.test(BAN.lieu), JSON.stringify(BAN))
   T('F2 …et n’est pas rangée parmi les sous-traitants « encadrés par un contrat »', !L.SOUS_TRAITANTS.some((s) => /Adresse Nationale|api-adresse/.test(s.nom)))
-  const cgu = lire('app/cgu/page.tsx'), conf = lire('app/confidentialite/page.tsx'), infos = lire('app/site/[slug]/infos-legales/page.tsx')
+  const cgu = lire('app/conditions-logiciel/page.tsx'), conf = lire('app/confidentialite-logiciel/page.tsx'), infos = lire('app/site/[slug]/infos-legales/page.tsx')
   T('F3 la liste est RENDUE : annexe des CGU, politique de confidentialité, page « Informations légales » de chaque artisan', [cgu, conf, infos].every((p) => /DESTINATAIRES_PUBLICS\.map/.test(p)))
   const sujets = ['chantier', 'photos', 'suivi', 'après les travaux', 'agenda', 'assistant']
   const textes = L.TRAITEMENTS.map((t) => `${t.finalite} ${t.donnees}`.toLowerCase())

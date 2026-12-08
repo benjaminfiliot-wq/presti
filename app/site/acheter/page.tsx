@@ -50,8 +50,8 @@ export default function AcheterSite() {
         <div style={{ position: 'absolute', left: '-10000px', width: 1, height: 1, overflow: 'hidden' }} aria-hidden="true">
           <label>Site web<input name="website" tabIndex={-1} aria-hidden="true" autoComplete="off" value={website} onChange={e => setWebsite(e.target.value)} /></label>
         </div>
-        <label style={{ display: 'flex', alignItems: 'flex-start', gap: '.65rem' }}><input type="checkbox" required checked={cgu} onChange={e => setCgu(e.target.checked)} style={{ width: 'auto', marginTop: '.2rem' }} /><span>J’accepte les <a href="/cgu#site">CGU, article 3 bis</a>.</span></label>
-        <label style={{ display: 'flex', alignItems: 'flex-start', gap: '.65rem' }}><input type="checkbox" required checked={renonciationRetractation} onChange={e => setRenonciationRetractation(e.target.checked)} style={{ width: 'auto', marginTop: '.2rem' }} /><span>Je demande le début de la réalisation avant la fin du délai de rétractation et reconnais perdre ce droit une fois le site entièrement livré. <a href="/cgu#retractation">Voir les conditions</a>.</span></label>
+        <label style={{ display: 'flex', alignItems: 'flex-start', gap: '.65rem' }}><input type="checkbox" required checked={cgu} onChange={e => setCgu(e.target.checked)} style={{ width: 'auto', marginTop: '.2rem' }} /><span>J’accepte les <a href="/conditions-logiciel#site">CGU, article 3 bis</a>.</span></label>
+        <label style={{ display: 'flex', alignItems: 'flex-start', gap: '.65rem' }}><input type="checkbox" required checked={renonciationRetractation} onChange={e => setRenonciationRetractation(e.target.checked)} style={{ width: 'auto', marginTop: '.2rem' }} /><span>Je demande le début de la réalisation avant la fin du délai de rétractation et reconnais perdre ce droit une fois le site entièrement livré. <a href="/conditions-logiciel#retractation">Voir les conditions</a>.</span></label>
         {erreur && <p className="msg err" role="alert">{erreur}</p>}
         <button className="btn btn--primary" disabled={attente}>{attente ? 'Ouverture du paiement…' : `Continuer — ${PRIX_SITE_TEXTE}`}</button>
       </form>

@@ -32,7 +32,7 @@ const SRC = {
   form: lire('app/MaquetteForm.tsx'),
   flags: lire('lib/flags.ts'),
   css: lire('app/globals.css'),
-  conf: lire('app/confidentialite/page.tsx'),
+  conf: lire('app/confidentialite-logiciel/page.tsx'),
   prospection: lire('lib/confidentialite/prospection.ts'),
   route: lire('app/api/prospects/entrant/route.ts'),
 }
