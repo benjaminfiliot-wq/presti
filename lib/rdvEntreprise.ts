@@ -20,8 +20,13 @@ export function lienCal(brut: string | undefined | null): string | null {
   }
 }
 
+// 08/12/2026, Benjamin : « quand je clique sur Parlons de votre activité, ça mène vers une page de contact et pas Cal.com ».
+// La variable n'était pas posée sur Vercel ; le lien qu'il a fourni le 07/12 devient donc la valeur par défaut, ici seulement.
+// NEXT_PUBLIC_CAL_URL, si elle est posée, la remplace ; le repli sur le contact reste pour une adresse illisible.
+export const CAL_PAR_DEFAUT = 'https://cal.com/benjamin-filiot-mivte7/parlons-de-votre-activite'
+
 /** Le lien de tous les boutons « Parlons de votre activité ». */
-export const LIEN_RDV: string = lienCal(process.env.NEXT_PUBLIC_CAL_URL) ?? CONTACT_ENTREPRISE
+export const LIEN_RDV: string = lienCal(process.env.NEXT_PUBLIC_CAL_URL) ?? lienCal(CAL_PAR_DEFAUT) ?? CONTACT_ENTREPRISE
 
 /** Vrai quand le bouton ouvre la page de réservation externe (Cal.com) plutôt que notre formulaire. */
 export const RDV_EXTERNE = LIEN_RDV !== CONTACT_ENTREPRISE

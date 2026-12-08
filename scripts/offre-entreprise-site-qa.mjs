@@ -112,9 +112,12 @@ function juger({ composant, plans, agence, pagesTxt, textes, redirEnt, redirOff,
   // — M5 : le rendez-vous, un seul emplacement — Cal.com par la variable publique, repli sur le contact qualifiant, rien en dur —
   const rv = sansCommentaires(rdv)
   if (!/export const CONTACT_ENTREPRISE = '\/contact\?motif=entreprise'/.test(rv)) e.push("lib/rdvEntreprise.ts : le repli n'est pas /contact?motif=entreprise")
-  if (!/lienCal\(process\.env\.NEXT_PUBLIC_CAL_URL\) \?\? CONTACT_ENTREPRISE/.test(rv)) e.push('lib/rdvEntreprise.ts : le lien ne vient pas de NEXT_PUBLIC_CAL_URL avec repli')
+  if (!/lienCal\(process\.env\.NEXT_PUBLIC_CAL_URL\) \?\? lienCal\(CAL_PAR_DEFAUT\) \?\? CONTACT_ENTREPRISE/.test(rv)) e.push('lib/rdvEntreprise.ts : le lien ne vient pas de NEXT_PUBLIC_CAL_URL avec repli')
   const tousTextes = Object.values(textes).join('\n')
-  if (/cal\.com\//i.test(rv + c + tousTextes)) e.push('une adresse Cal.com est écrite en dur (elle vit dans NEXT_PUBLIC_CAL_URL)')
+  // 08/12 : une seule adresse Cal.com admise, la valeur par défaut fournie par Benjamin, dans CAL_PAR_DEFAUT ; nulle part ailleurs.
+  const rvSansDefaut = rv.replace(/export const CAL_PAR_DEFAUT = 'https:\/\/cal\.com\/[^']+'/, '')
+  if (!/export const CAL_PAR_DEFAUT = 'https:\/\/cal\.com\//.test(rv)) e.push('lib/rdvEntreprise.ts : pas de CAL_PAR_DEFAUT vers cal.com')
+  if (/cal\.com\//i.test(rvSansDefaut + c + tousTextes)) e.push('une adresse Cal.com est écrite en dur ailleurs que dans CAL_PAR_DEFAUT (NEXT_PUBLIC_CAL_URL)')
   if (!/protocol === 'https:'/.test(rv)) e.push('lib/rdvEntreprise.ts : une adresse non https serait acceptée')
   const nav = sansCommentaires(textes['app/PublicNav.tsx'] ?? ''), sec = sansCommentaires(textes['app/SectionsAgence.tsx'] ?? '')
   if (!/href=\{LIEN_RDV\}/.test(nav) || !/Parlons de votre activité/.test(nav)) e.push('la barre ne mène pas au rendez-vous « Parlons de votre activité » (LIEN_RDV)')
@@ -209,6 +212,7 @@ mutant('llms.txt vers le SaaS', 'llms', (s) => s.replace('https://prestiapp.fr/a
 // Le rendez-vous
 mutant('repli du rendez-vous cassé', 'rdv', (s) => s.replace("CONTACT_ENTREPRISE = '/contact?motif=entreprise'", "CONTACT_ENTREPRISE = '/contact'"), /repli/)
 mutant('adresse Cal.com en dur', 'rdv', (s) => s.replace('lienCal(process.env.NEXT_PUBLIC_CAL_URL)', "lienCal('https://cal.com/quelquun/rdv')"), /NEXT_PUBLIC_CAL_URL/)
+mutant('sans valeur par défaut', 'rdv', (s) => s.replace(' ?? lienCal(CAL_PAR_DEFAUT)', ''), /NEXT_PUBLIC_CAL_URL avec repli/)
 mutant('adresse http acceptée', 'rdv', (s) => s.replace("u.protocol === 'https:'", "u.protocol.startsWith('http')"), /non https/)
 mutant('barre sans rendez-vous', 'textes::app/PublicNav.tsx', (s) => s.replaceAll('href={LIEN_RDV}', 'href="/contact"'), /barre ne mène pas au rendez-vous/)
 mutant('blocs sans rendez-vous', 'textes::app/SectionsAgence.tsx', (s) => s.replaceAll('href={LIEN_RDV}', 'href="/contact"'), /blocs de l’agence ne mènent pas/)
