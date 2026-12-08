@@ -1,0 +1,705 @@
+/* GÉNÉRÉ — ne pas modifier à la main. Source : app/globals.css, réduit aux règles que les pages publiques peuvent employer.
+   Régénérer : node scripts/vitrine-socle-css.mjs   ·   Vérifier : node scripts/vitrine-socle-css.mjs --verifier
+   Pourquoi et comment : en tête de scripts/vitrine-socle-css.mjs. 31 fichiers publics examinés. */
+/* ============ shared app styles (auth, onboarding, dashboard, lead) ============ */
+.wrap{max-width:27rem;margin:min(9vh,4.5rem) auto;padding:0 1.2rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:2rem;box-shadow:var(--shadow-sm)}
+.wrap h1{margin:.5rem 0 1.1rem;font-size:1.55rem}
+label{display:block;font-size:.82rem;font-weight:600;margin:1rem 0 .35rem;color:var(--ink)}
+input,select,textarea{width:100%;padding:.72rem .85rem;border:1px solid var(--line);border-radius:10px;font-size:1rem;font-family:inherit;background:var(--surface);color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px var(--green-050)}
+textarea{resize:vertical}
+button{width:100%;margin-top:1.4rem;padding:.85rem;background:var(--green);color:#1a0f0a;border:none;border-radius:10px;font-size:1rem;font-weight:650;cursor:pointer;transition:background .15s,transform .05s}
+@media (hover:hover) and (pointer:fine){button:hover{background:var(--green-700)}}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.55;cursor:default}
+/* pages auth (login / signup / onboarding) — look v4 cinématique */
+.wrap::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(46vw 40vw at 26% -6%,rgba(217,119,87,.16),transparent 62%),radial-gradient(42vw 42vw at 84% 110%,rgba(232,148,111,.12),transparent 60%)}
+.wrap .card{background:linear-gradient(180deg,var(--surface),#0d0f14);box-shadow:0 40px 100px -30px rgba(0,0,0,.82)}
+.wrap .card::before{content:"";position:absolute;left:2rem;right:2rem;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);border-radius:2px}
+.wrap .card{position:relative}
+.card form label{display:block;font-size:.78rem;font-weight:600;color:var(--muted);margin:1rem 0 .38rem}
+.muted{color:var(--muted);font-size:.92rem}
+/* ── Cadre des pages d'accès (app/AuthCadre.tsx, refonte du 11/10) : panneau de marque à gauche dès 960 px,
+   formulaire centré à droite. Sur téléphone, seul le formulaire, en haut (le clavier ne doit rien recouvrir). ── */
+.auth{min-height:100dvh;display:grid;grid-template-columns:1fr;background:radial-gradient(90vw 60vw at 15% -10%,rgba(217,119,87,.14),transparent 65%)}
+.auth .card input[type=checkbox]{width:1.05rem;height:1.05rem;accent-color:var(--accent);vertical-align:-2px}
+@media (min-width:960px){
+  .auth{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)}
+  .auth{background:none}
+}
+.row{display:flex;gap:.7rem;margin-top:1.6rem}
+.row a{flex:1;text-align:center;padding:.8rem;border-radius:10px;font-weight:650}
+
+/* ============ landing ============ */
+.nav{max-width:1120px;margin:0 auto;padding:.8rem 1.4rem;display:flex;align-items:center;gap:1.1rem}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.72rem 1.15rem;border-radius:10px;font-weight:650;font-size:.95rem;cursor:pointer;transition:background .15s,transform .05s,border-color .15s}
+.btn:active{transform:translateY(1px)}
+.btn--primary{background:var(--green);color:#1a0f0a;box-shadow:var(--shadow-sm)}
+@media (hover:hover) and (pointer:fine){.btn--primary:hover{background:var(--green-700)}}
+.nav .btn{padding:.58rem 1.05rem;font-size:.9rem}
+
+.hero{padding:clamp(2.6rem,7vw,5.5rem) 0 clamp(2.6rem,6vw,4.5rem)}
+.hero h1{font-size:clamp(2.25rem,5.2vw,3.9rem);margin:1rem 0 0}
+.hero .lede{font-size:clamp(1.05rem,1.6vw,1.22rem);color:var(--muted);margin:1.3rem 0 0;max-width:36ch}
+
+/* signature: live reply card */
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* sections */
+.section{padding:clamp(3.2rem,7vw,5.5rem) 0}
+.section h2{font-size:clamp(1.7rem,3.4vw,2.5rem);margin:.7rem 0 0}
+
+/* stats */
+
+/* steps */
+
+/* features */
+
+/* pricing */
+.plan{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:1.8rem}
+.plan .btn{width:100%}
+
+/* cta band */
+
+/* footer */
+.footer{border-top:1px solid var(--line);padding:2.4rem 0}
+
+/* responsive */
+
+/* ============ landing #2 · réassurance / solutions / démos / tarifs ============ */
+
+/* bandeau de réassurance (✓ verts qui se dessinent) */
+
+/* solutions : texte + démo, en alternance */
+
+/* mini-chat (démo réponse) */
+
+/* mini-devis (démo chiffrage) */
+
+/* timeline relances (dots qui s'allument en cascade au reveal) */
+
+/* section IA — puces d'adaptabilité */
+
+/* tarifs — essai + note crédits + descriptions */
+
+/* ============ app shell (espace connecté) ============ */
+
+/* ============ devis ============ */
+.ligne{display:grid;grid-template-columns:minmax(0,1fr) 3.4rem 4rem 5.6rem 4.6rem 5.4rem 2.2rem;gap:.5rem;align-items:center}
+.ligne{margin-top:.5rem}
+.ligne input,.ligne select{width:100%;padding:.5rem .5rem;font-size:.9rem;border-radius:8px}
+/* page abonnement */
+@media(max-width:640px){
+  .ligne{grid-template-columns:1fr 1fr;gap:.4rem;border:1px solid var(--line);border-radius:10px;padding:.6rem;margin-top:.7rem}
+}
+
+/* ============ éditeur devis premium (2 volets + aperçu live) ============ */
+
+/* le document (aperçu live = base du futur PDF) */
+.doc{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:2.1rem 2.1rem 2.3rem;color:#26241d}
+/* Upload logo (espace connecté) */
+@media(max-width:980px){.doc{padding:1.5rem 1.3rem}}
+
+/* sélecteur de modèles IA (style Claude) */
+
+/* =======================================================================
+   PRESTI · Design system "Chantier" — shell sidebar + composants app
+   ======================================================================= */
+
+/* ---- App shell (espace connecté) ---- */
+/* La barre latérale : marque fixe en haut, navigation défilante au milieu, compte fixe en bas.
+   Avant, tout défilait ensemble et le `margin-top:auto` du pied ne tenait plus dès que le contenu
+   dépassait : sur un écran de 720 px, la carte du compte — et donc la déconnexion — sortait de
+   l'écran. Signalé par Benj le 07/09 : « sur mon PC qui est petit, on ne voit pas tout ». */
+.psh-side{position:sticky;top:0;align-self:start;height:100vh;height:100dvh;background:var(--surface);border-right:1px solid var(--line);display:flex;flex-direction:column;gap:4px;padding:18px 14px;overflow:hidden}
+/* `min-height:0` est indispensable : sans lui, un enfant flex refuse de rétrécir sous sa taille
+   de contenu, et le conteneur déborde au lieu de défiler. */
+
+.psh-main{min-width:0;display:flex;flex-direction:column}
+
+@media(max-width:900px){
+  .psh-side{position:fixed;left:0;top:0;z-index:60;width:min(280px,86vw);height:100vh;height:100dvh;transform:translateX(-100%);transition:transform .22s ease;box-shadow:var(--shadow-lg);padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+  /* actions passent sous le titre (fini le chevauchement sur mobile) */
+}
+
+/* ---- boutons compacts dans le shell ---- */
+/* boutons destructifs (supprimer / annuler / recommencer) */
+
+/* ---- KPI ---- */
+/* KPI vivants : légère élévation + filet d'accent au survol, valeur mise en avant */
+
+/* ---- panneau + listes ---- */
+
+/* ---- pills sémantiques ---- */
+/* .info (la bulle d’aide, plus bas) porte le même nom : sans ces valeurs, toute pastille « info » devenait un rond de 18 px — « Arrivée » (Visiteurs), « canal » (Clients, Apports, Fiche), « Répondu », « Envoyé » (capture du 14/09) */
+
+/* ---- liste de documents en cartes (devis + factures) — responsive, pas de débordement ---- */
+/* entrée en cascade (cohérence avec la landing niveau Apple) — plan 001 */
+/* ---- badge non-lus (navigation) ---- */
+
+/* ---- Boîte de réception (Messages) : liste ↔ fil ---- */
+/* L'en-tête d'une conversation passe à la ligne quand ses actions ne tiennent plus. Le `flex-wrap`
+   est ici et pas dans une media query, parce que ce qui manque est la place dans le CONTENEUR, pas
+   sur l'écran : à 1280 px de large, la colonne du fil ne fait que 640 px, et « Je prends la main »,
+   « Créer un devis » et « Escalader » n'y tiennent pas côte à côte (constaté le 07/09). */
+/* Sélecteur de modèle IA (segmented) — l'artisan choisit la puissance de la réponse */
+
+/* ---- zone dangereuse (suppression de compte) ---- */
+
+/* ---- portfolio (réalisations) dans l'éditeur ---- */
+
+/* ---- sélecteur de niveau de site (constructeur) ---- */
+/* Édition libre des textes du site (l'IA propose, l'artisan personnalise tout) */
+
+/* Composeur de page — agencer/afficher les sections du site vitrine */
+
+/* Publication : partage du lien + aperçu live du site en ligne */
+
+/* Domaine personnalisé (Signature) */
+
+/* Avant / après (upload des paires, Signature) */
+
+/* ---- table devis ---- */
+
+/* ---- sélecteur de modèles (cartes) ---- */
+
+/* ---- aperçu live : fond blueprint + compose ---- */
+
+/* ---- utilitaires ---- */
+
+/* =======================================================================
+   Landing — mise au standard "Chantier"
+   ======================================================================= */
+
+.hero{position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;
+  background:linear-gradient(var(--grid) 1px,transparent 1px) 0 0/26px 26px,
+             linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/26px 26px;
+  -webkit-mask-image:radial-gradient(130% 90% at 72% 0%,#000,transparent 68%);
+  mask-image:radial-gradient(130% 90% at 72% 0%,#000,transparent 68%);
+  pointer-events:none;z-index:0}
+.hero h1{animation:rise .6s both}
+.hero .lede{animation:rise .6s .06s both}
+.plan{transition:transform .16s,border-color .16s,box-shadow .16s}
+@media(prefers-reduced-motion:reduce){.hero h1,.hero .lede{animation:none}}
+
+/* =======================================================================
+   Dark · corrections ciblées + démo animée
+   ======================================================================= */
+.btn--primary{box-shadow:var(--glow)}
+@media (hover:hover) and (pointer:fine){.btn--primary:hover{filter:brightness(1.07)}}
+h1 .g,.hero h1 .g{background:linear-gradient(120deg,var(--accent),var(--accent-2) 60%,var(--hi));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero::before{background:
+  radial-gradient(55% 45% at 78% 4%, rgba(108,140,255,.15), transparent 60%),
+  radial-gradient(45% 42% at 10% 96%, rgba(138,107,255,.11), transparent 60%),
+  linear-gradient(var(--grid) 1px,transparent 1px) 0 0/28px 28px,
+  linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/28px 28px;
+  -webkit-mask-image:none;mask-image:none}
+.plan{background:linear-gradient(180deg,var(--surface),#0f121a)}
+
+/* --- phone demo (landing) --- */
+
+/* =======================================================================
+   Cinématique : glow néon, bordure lumineuse, orbe de verre, 3D, reveals
+   ======================================================================= */
+@property --sweep{syntax:"<angle>";inherits:false;initial-value:0deg}
+
+.hero h1{font-size:clamp(2.6rem,6vw,4.6rem);line-height:1.03}
+.section h2{font-size:clamp(1.95rem,4vw,2.9rem)}
+
+/* orbe de verre (façon Glass Health) */
+
+/* téléphone : flottement 3D */
+
+/* verre + glow au survol */
+.plan{border-top:1px solid rgba(255,255,255,.08)}
+@media (hover:hover) and (pointer:fine){.plan:hover{box-shadow:0 14px 44px -12px rgba(108,140,255,.4)}}
+
+/* reveals au scroll (fail-safe : visible si JS off) */
+
+/* =======================================================================
+   POSTE DE CONTRÔLE — HUD façon Jarvis (fondateurs)
+   ======================================================================= */
+
+/* --- console interactif : rail de modules --- */
+
+/* lignes cliquables */
+
+/* barres animées */
+
+/* radar */
+
+/* ticker bas */
+
+/* HUD circulaire façon Jarvis : anneaux qui tournent + segments cliquables + panneau animé */
+
+/* cadre terminal : coins + explosion réseau en fond */
+
+/* formulaire de config (saisie PayPal, etc.) */
+
+/* graphe interactif SVG : gros cercle, nœuds/filaments cliquables */
+
+/* =======================================================================
+   LANDING v3 · dark cinématique + corail Claude (aucun violet) · GSAP
+   Namespace .lp-* — autonome, ne touche pas au reste de l'app.
+   ======================================================================= */
+.lp{
+  --co:#D97757; --co2:#E8946F; --co-deep:#B85C3C; --co-glow:rgba(217,119,87,.5);
+  --bg:#09090C; --bg2:#0D0C11; --surf:#141319; --surf2:#1B1A22; --elev:#232029;
+  --ink:#ECEAE6; --ink2:#C7C2BA; --muted:#8B867D; --faint:#827D74;
+  --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.05);
+  --ok:#46C89A;
+  background:var(--bg); color:var(--ink); position:relative; overflow-x:clip;
+}
+.lp *{box-sizing:border-box}
+.lp ::selection{background:rgba(217,119,87,.28)}
+
+/* aurore corail (calques parallax) */
+.lp>main,.lp>footer{position:relative;z-index:2}
+
+/* header */
+/* 760 et non 640 : entre les deux, les 5 liens + 2 boutons coupaient le CTA hors écran à 200 % de zoom (audit final, G-1.2). */
+/* v8 A1.1 — sous 760 px : « Se connecter » et « Essayer » RESTENT visibles (libellés courts), les liens
+   passent dans un tiroir ouvert par un bouton de menu. Avant, cette règle cachait aussi le bouton de
+   connexion : un artisan sur téléphone n'avait aucun chemin vers son espace. */
+
+/* typo */
+.lp h1,.lp h2,.lp h3{font-family:var(--font-display);font-weight:700;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+
+/* hero */
+
+/* scène produit : posée à plat, sans flottement ni projecteur flouté (refonte du 11/10) */
+
+/* fenêtre app (démo) */
+/* La scene du hero est VISIBLE par defaut : elle est rendue par le serveur, elle doit se voir
+   avant que le moindre script tourne. Elle etait a `opacity:0` en attendant que HeroApp pose
+   `.show` — le premier ecran restait donc vide jusqu'a l'hydratation, ce qui retardait le plus
+   grand rendu et gonflait le Speed Index (7,1 s mesures le 08/09 pour un premier rendu a 1,3 s).
+   C'est `.lp-anime`, pose par le script au moment ou la boucle demarre, qui reprend la main. */
+
+/* réassurance */
+
+/* sections */
+.lp h2{font-size:clamp(2rem,4.3vw,3.15rem);margin:.7rem 0 0;font-weight:800}
+
+/* proof — grand chiffre */
+/* CONFIANCE — quatre mécanismes, pas quatre adjectifs. Les cartes reprennent la grille et la
+   respiration de `.lp-reassure` : c'est la même famille de promesse, en plus détaillé. La phrase de
+   fin est isolée et centrée — c'est celle qu'on retient. */
+
+/* « Pour qui » (vague 2, 06/10) : quatre métiers, une demande type chacun (citée, en mono, comme un message reçu) et ce que
+   Presti en fait. Même famille de cartes que .lp-cc ; une liste, lue comme telle par les lecteurs d'écran. */
+/* Maquette offerte : le formulaire d'entrée sans compte (app/MaquetteForm.tsx, décision 1 de Benj, 06/10) */
+
+/* Promesse du haut de page : la version courte sous 640 px (deux lignes en 390 px), la longue au-delà. */
+
+/* fonctionnalités (une démo par feature) */
+
+/* timeline relances (dots corail qui s'allument en cascade) */
+
+/* dashboard démo */
+
+/* sélecteur modèles */
+
+/* abonnements */
+/* crédits */
+
+/* vitrine « Vos chiffres » : le vrai Tableau (/chiffres) dans un écran, sur des données fictives.
+   Les jetons console du tableau (--surface, --line-2) sont ramenés à la palette chaude de la landing. */
+/* comparatif replié : la grille reste lisible, le détail s'ouvre à la demande */
+/* questions fréquentes, sur la landing (le balisage FAQPage décrit ces mêmes questions, visibles) */
+
+/* CTA final + footer */
+
+/* ===== scènes épinglées (scroll-scrub) ===== */
+
+/* document (devis / facture) flottant */
+
+/* ligne de scan (le doc "se génère") */
+
+/* reflet lumineux qui balaie */
+
+/* tampon conforme */
+
+/* halo derrière le doc qui s'intensifie au scroll */
+
+/* specs flottantes */
+
+/* scène relances : fil + messages */
+
+/* scène dashboard : lignes de leads */
+
+/* rangée compacte scroll-scrub (lien / paiement) */
+
+/* La vitrine à onglets animés (.fs-*) a été RETIRÉE : aucun composant ne s'en servait — le
+   FeatureShowcase n'existe ni dans le dépôt ni en production (audit final G). C'étaient ~175
+   lignes de CSS mort servies à chaque visiteur de la landing. À reprendre dans l'historique
+   git le jour où la vitrine sera réellement construite. */
+
+/* =======================================================================
+   REFONTE DE LA VITRINE — 11/10/2026
+   Même palette (corail, fond chaud), plus de relief : un sol en grille et deux orbes derrière le héros,
+   une scène produit qui se redresse au défilement, des cartes « projecteur », des rangées qui défilent
+   au doigt sur téléphone (la page raccourcit), un pied de page complet.
+   Règle de coût : rien n'anime autre chose que transform ou opacity ; aucun filtre flou ajouté ;
+   toute boucle infinie est réservée au bureau et coupée par prefers-reduced-motion.
+   ======================================================================= */
+
+/* — Héros : l'objet vivant (app/ObjetVivant.tsx) — */
+
+/* — Héros : titre et scène — */
+@supports (animation-timeline:scroll()){
+  @media (prefers-reduced-motion:no-preference){
+    /* la scène arrive inclinée et se pose à plat sur les 480 premiers pixels de défilement */
+  }
+}
+
+/* — Réassurance : une bande, pas quatre boîtes — */
+
+/* — Preuve : le chiffre à gauche, la phrase à droite — */
+
+/* — Têtes de section : le fil numéroté, des titres qui brillent un peu — */
+
+/* — Cartes « projecteur » : halo et liseré qui suivent le pointeur (Motion.tsx pose --mx / --my) — */
+
+/* — Téléphone : les rangées de cartes défilent au doigt au lieu de s'empiler (≈ 2 500 px de moins) — */
+
+/* — Comptabilité : le vrai tableur, dans un écran — */
+/* la note « EXEMPLE… validez vos fichiers » s'adresse à l'artisan connecté : la landing a la sienne sous l'écran */
+
+/* — Tarifs — */
+
+/* — Appel final — */
+
+/* — Pied de page — */
+
+/* reveal — visible par défaut. Le JS "arme" (.reveal-armed) pour cacher puis révéler
+   au scroll ; un filet désarme après 4 s. Résultat : jamais de contenu bloqué caché,
+   même sans JS, sans GSAP, ou si le compositeur est en pause. */
+/* bloc entier : rise + léger scale, courbe de décélération Apple */
+/* cascade : les enfants directs entrent en décalé (--d posé par Motion) */
+
+/* ===== Éditeur de profil / plateforme (espace connecté) ===== */
+/* Sélecteur de thème (DNA visuelle) : 3 cartes avec mini-aperçu fond/encre/accent */
+
+/* ===== Poste de contrôle — panneau sécurité + agents ===== */
+
+/* ===== Craft polish (apple-design + Emil Kowalski) ===== */
+
+/* Entrée du hero au chargement : cascade rise + net-depuis-flou (signature Apple).
+   Chaque élément arrive légèrement après le précédent → la page "s'assemble". */
+/* Mesuré le 06/10 en production (Lighthouse mobile) : le plus grand élément peint est le texte d'introduction, et il
+   attendait la fin de son entrée (opacité 0 + flou de 7 px) — près de 2 s de « délai de rendu ». Le flou (filter) n'est pas
+   composé : il repeignait chaque élément à chaque image. L'entrée garde la montée et le fondu, sans flou ; le titre et
+   l'introduction, eux, sont peints dès la première image et ne font que monter. */
+
+/* feedback à la pression : instantané (rend l'UI "vivante") */
+.btn:active,.wrap .card button:active{transform:scale(.97)}
+/* survol réservé aux vrais pointeurs — lift spring (courbe Apple) */
+@media(prefers-reduced-motion:reduce){
+  .btn:active,.wrap .card button:active{transform:none}
+}
+
+/* ===== Pages légales (CGU, confidentialité, mentions) ===== */
+/* Pages publiques hors vitrine (FAQ, contact, pages légales) — refonte du 11/10 : un en-tête dans la langue de la vitrine
+   (grand titre display, surtitre mono corail), des questions qui s'ouvrent sur un fond chaud. */
+
+/* ===== FAQ (accordéon) ===== */
+
+/* scène centrale : graphe animé plein cadre + panneaux dans les coins */
+
+/* séquence de démarrage */
+
+/* ── Ma plateforme → Intelligence (v4 §A4) ── */
+
+/* Données & suppressions granulaires (v4 §C3) */
+
+/* Paramètres à onglets (v4 §C2) */
+
+/* Menu de profil dans la sidebar (v4 §C1) */
+
+/* ── Canaux (Messages → Canaux, v4 §B2) ───────────────────────────────── */
+.canal {
+  display: flex; align-items: center; gap: .8rem; flex-wrap: wrap;
+  padding: .8rem .9rem; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2, #fff);
+}
+
+/* ── Réglages fins du site (Ma page → v4 §7/E1) ───────────────────────────── */
+
+/* ── Contrôle qualité des photos (Ma page → v4 §7/E3) ─────────────────────── */
+
+/* ── Mes tarifs (v4 §8/F2) ─────────────────────────────────────────────────── */
+
+/* ── Inventaire (v4 §9) ────────────────────────────────────────────────────── */
+
+/* Scan de code-barres */
+
+/* ── Mention de franchise paramétrable (Paramètres → v4 §10.2) ─────────────── */
+
+/* ── Mentions obligatoires manquantes (Paramètres → correctif d'audit) ─────── */
+
+/* ── Force du mot de passe à l'inscription (v4 §11) ────────────────────────── */
+/* Rouge tant que c'est refusé, puis on monte : la couleur dit l'état, le texte dit quoi faire. */
+
+/* ── Comparatif des offres (app/Comparatif.tsx) — rendu depuis lib/plans.ts, v5 §3 ── */
+
+/* ── Adresse modifiable (app/AdresseEditor.tsx), v5 ── */
+
+/* ── Poste de pilotage de la plateforme (app/plateforme/*), v5 §9 ── */
+
+/* ── Règles d'automatisation (app/plateforme/Automatisations.tsx) ── */
+
+/* ============ aide (sprint J-1 §4) : bouton « ? », panneau « C'est quoi ? », info-bulles ⓘ, visite guidée, centre /aide ============ */
+
+/* ---- bouton « ? » en haut à droite de chaque écran ---- */
+
+/* ---- panneau latéral ---- */
+
+/* ---- corps d'un article (panneau + centre d'aide) ---- */
+
+/* ---- info-bulle ⓘ ---- */
+.info{display:inline-grid;place-items:center;width:18px;height:18px;margin:0 0 0 4px;padding:0;border:none;background:transparent;color:var(--faint);cursor:help;vertical-align:-3px;border-radius:50%;transition:color .14s;flex:none}
+.info svg{width:14px;height:14px}
+@media (hover:hover) and (pointer:fine){.info:hover,.info.on{color:var(--accent-ink);background:transparent}}
+.info:active{transform:none}
+.info:focus-visible{outline:2px solid var(--accent);outline-offset:1px;color:var(--accent-ink)}
+
+/* ---- visite guidée ---- */
+/* .visite porte lui-même le contexte d'empilement (z 80, au-dessus de l'en-tête sticky z 6 et du menu mobile z 60) :
+   sinon, pendant son fondu d'entrée, opacity<1 le placerait à z 0 et l'en-tête recouvrirait la carte. */
+
+/* ---- centre d'aide /aide ---- */
+/* Vidéos pas à pas du centre d'aide (lib/aideVideos.ts, app/aide/VideoAide.tsx) */
+
+/* ── Inventaire v2 (§8 F1/F2) : panneau latéral, fiche, prix vus, fournisseurs ────── */
+
+/* ── Éditeur des slides 3D (Ma page, Signature), v5 §10 ── */
+
+/* ── Démo de la landing « Une demande arrive » (app/DemoSequence.tsx), v5 §5 ── */ /* l'encoche recouvrait l'en-tête des captures (audit v5) */
+/* Panneau de l'onglet actif (role=tabpanel) : ajouté pour que les points role=tab aient enfin
+   quelque chose à désigner. Même colonne, même gouttière que .dm-txt → aucun changement visuel. */
+/* La barre de progression grandit par transform (composité), plus par width : mesuré le 06/10 (Lighthouse mobile, production),
+   l'animation de width était « non composée » et relançait la mise en page de la page à chaque image, scène après scène. */
+
+/* ── Paramètres — navigation gauche (sprint J-1 §6) ────────────────────────── */
+/* Avatar */
+/* Abonnement & usage */
+/* Sessions */
+/* Zone dangereuse — confirmation inline */
+/* Mode support — deux tons pour deux faits distincts : une demande (on attend votre réponse,
+   rien n'est visible) et un accès ouvert (quelqu'un peut regarder en ce moment). Le second est
+   plus vif : c'est celui qu'on doit pouvoir refermer d'un geste. */
+
+/* Acces du support (Parametres) — la mise en page tient la promesse : ouvrir et refuser font la
+   MEME largeur, et le verrou est un bloc a part, pas une case a cocher perdue en bas. */
+
+/* Le selecteur de commission d un apport (0077) : dans la cellule qui affiche deja le taux,
+   pas dans un ecran a part -- deux endroits qui parlent du meme nombre, c est le bug qu on repare. */
+
+/* Le bloc Support du Poste de contrôle. L'état de la porte se lit d'un coup d'œil : gris = rien en
+   cours, ambre = on attend SA réponse, rouge = ouvert, quelqu'un peut regarder maintenant. */
+/* Éditeur de devis — rappel : les informations de l entreprise vivent dans Paramètres (sprint J-1 §6) */
+/* Le style global button{width:100%} ne vaut pas dans les sections de Paramètres : un bouton y a la largeur de son texte. */
+
+/* ── Assistant de recherche chez les fournisseurs (app/inventaire/recherche, §8 F3) ── */
+
+/* ── Persona (volet Réglages, §9 G2) ── */
+
+/* ── Volet « Apparence » du poste de pilotage (§9 G2) : formulaire à gauche, la page du client à droite ── */
+
+/* ── Double authentification (sprint J-1 §6 — Paramètres → Sécurité, et /login étape 2) ── */
+
+/* ── Vidéo de démonstration (v5 §5) — public/demo/hero.mp4, cinq captures montées ── */
+/* La bascule video / scene par scene est un BOUTON, pas un lien : il lui faut une vraie cible pour
+   le pouce. Il mesurait 24 px de haut -- la hauteur de sa ligne de texte -- soit la moitie du
+   minimum de 44 px (WCAG 2.5.5, et les regles d'Apple). Le padding agrandit la zone touchable, la
+   marge negative la reprend dans le flux : rien ne bouge a l'oeil, tout se rattrape au doigt. */
+/* Les deux choix d'une offre payante (16/10) : les semaines gratuites, ou payer tout de suite. */
+
+/* ── Formulaire de contact public (/contact) ── */
+.ct-form{display:flex;flex-direction:column;gap:1.05rem;max-width:34rem}
+.ct-champ{display:flex;flex-direction:column;gap:.35rem}
+.ct-champ > span{font-weight:600;font-size:.92rem;color:var(--ink)}
+.ct-champ > em{font-style:normal;font-size:.8rem;color:var(--muted)}
+.ct-form textarea{resize:vertical;min-height:9rem;font-family:inherit}
+.ct-form .btn{align-self:flex-start}
+.ct-ok{margin:0;padding:.7rem .85rem;border-radius:10px;background:rgba(47,130,86,.12);color:var(--ink);font-size:.92rem}
+.ct-err{margin:0;padding:.7rem .85rem;border-radius:10px;border-left:2px solid var(--co,#e08a5a);background:rgba(224,138,90,.1);color:var(--ink);font-size:.92rem}
+/* v7 bloc 2 — connexion : la case « Se souvenir de cet appareil » */
+
+/* ===== Marque « le sceau » (app/Marque.tsx) : la tuile porte sa couleur, le conteneur s'efface ===== */
+
+/* ===== v8 A1 — cibles tactiles ≥ 44 px jusqu'à 1024 px, tablette comprise (mesuré par scripts/mobile-e2e.mjs) ===== */
+@media (max-width:1024px){
+  .btn{min-height:44px}
+  .onglet{min-height:44px}
+  .info{width:44px;height:44px;margin:-10px -6px}
+  table a,table button{min-height:44px}
+}
+
+/* ===== v8 A1.5 — éditeur de devis sur téléphone : une ligne = deux rangées, jamais de débordement ===== */
+
+/* ===== v8 A1.7 — boîte de réception sur téléphone : le fil prend la fenêtre visible, le composeur reste en bas ===== */
+@media (max-width:760px){
+
+  /* L'en-tête du fil ouvert est une BARRE, jamais un panneau.
+     Mesuré le 07/09 sur iPhone 14, clavier ouvert : il prenait 273 px des 344 visibles, les messages
+     tombaient à 35 px et le composeur sortait de l'écran de 45 px. En cause : quatre boutons pleine
+     largeur qui s'empilaient, hérités de la correction de cadrage faite le matin même pour les petits
+     écrans de PC. Ici, la place manque en HAUTEUR, pas en largeur : on empile donc le moins possible. */
+  /* L'avatar coûtait une colonne pour redire une initiale que le nom donne juste à côté. */
+  /* Les étiquettes (urgent, type de chantier, photos) sont déjà lisibles dans la liste des fils :
+     les répéter ici coûtait une ligne entière sur un écran où chaque ligne compte. */
+  /* Les quatre actions tiennent sur UNE ligne qui défile au doigt. Aucune n'est retirée : les cacher
+     derrière un menu ferait un geste de plus pour « Je prends la main », qui est le geste urgent. */
+  /* Le composeur ne prend jamais plus du quart de la fenêtre visible : au-delà, il pousse le fil
+     hors de l'écran et on répond à un message qu'on ne voit plus. */
+  /* Le composeur ne prend jamais plus de la moitié de la fenêtre visible, et défile au-delà.
+     C'est la borne qui garantit que rien ne sort de l'écran : un message d'erreur qui s'affiche
+     sous les boutons, un champ agrandi au doigt, une police système plus grande — aucun de ces
+     cas ne peut plus pousser le bouton « Envoyer » sous le clavier. */
+  /* PAS de plancher ici : `min-height` sur l'element elastique d'une pile contrainte ne « garde pas
+     de la place », il fait deborder le voisin. Mesure le 07/09 : un plancher de 72 px sur les
+     messages poussait le composeur 75 px hors de l'ecran. La zone se comprime, et c'est tres bien. */
+}
+
+/* ===== v8 A1.8 — téléphone : les calques décoratifs coûteux disparaissent (flous, grain, halos) ===== */
+
+/* ===== v8 A1 — reste du passage mobile (mesuré sur le build local) ===== */
+@media (max-width:760px){
+  .doc{overflow-x:auto}
+}
+
+/* ===== v8 A1 — derniers écarts du build local ===== */
+
+/* ===== v8 A1 — tablette et téléphone : ce que le passage à 768 px a montré ===== */
+@media (max-width:1024px){
+  /* boîte de réception : le fil tient dans la fenêtre visible, le composeur reste atteignable */
+}
+
+/* ===== v8 A1 — la barre publique hors landing (FAQ, contact, pages légales) porte ses propres jetons :
+   sans eux, `var(--co)` n'existe pas et le bouton « Essayer » était transparent (contraste 1,05). ===== */
+/* aperçu du devis (document blanc) : totaux et titres de section lisibles (≥ 4,5:1) */
+
+/* ===== v9 J1 — l'app installable : carte d'invitation (console) et bandeau de mise à jour =====
+   Le style global `button{width:100%;margin-top:1.4rem;background:var(--green)}` (ligne 10) s'applique à tout
+   bouton nu : la croix et le bouton de la carte le neutralisent explicitement. */
+
+/* ===== v9 J2 — Paramètres → Notifications ===== */
+
+/* ===== v9 J3 — coque native : bandeau « hors ligne » (app/NatifPont.tsx) ===== */
+
+/* ===== v9 J4 — verrou biométrique de l'app (app/VerrouNatif.tsx) : couvre tout, rien ne se lit derrière ===== */
+.psh-verrou{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:2rem;padding-top:calc(2rem + env(safe-area-inset-top));padding-bottom:calc(2rem + env(safe-area-inset-bottom));background:#0A0C11;color:var(--ink)}
+.psh-verrou-in{max-width:360px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:.6rem}
+.psh-verrou h1{font-size:1.4rem;margin:.8rem 0 0}
+.psh-verrou p{color:var(--muted);margin:0 0 1rem;line-height:1.5}
+.psh-verrou .btn{min-height:48px;padding:0 1.6rem}
+
+/* ===== v9 — Paramètres → Application ===== */
+
+/* ===== v10 — Centre de direction (app/direction) — réutilise .param-*, .psh-*, .pill ===== */
+
+/* ---- v10 · Centre de direction : compléments de la revue du 07/09 ---- */
+
+/* ── Poste de contrôle : la barre d'état permanente (v11 §1) ────────────────────────────────────────
+   Densité d'un outil de travail : une ligne, des chiffres alignés, aucune carte décorative. Elle est
+   montée sur toutes les vues — elle doit se lire d'un coup d'œil et ne jamais attirer l'attention
+   pour rien. Le seul moment où elle change de couleur, c'est quand le service ne va pas. */
+/* Une valeur absente est un tiret discret, jamais un zéro : un « 0 € » se lirait comme une mauvaise
+   nouvelle au lieu d'une information manquante. Son titre en dit la raison. */
+@media(max-width:760px){
+  /* Sur téléphone, la barre garde l'essentiel : l'état du service et l'accès à la recherche. Les
+     chiffres se lisent dans « Aujourd'hui », qui est à un doigt. */
+}
+
+/* Le compteur d'un onglet : il n'apparaît que s'il y a quelque chose à faire. Un « 0 » permanent
+   devient un décor, et un décor ne se remarque plus le jour où il compte. */
+
+/* ── La recherche globale (Ctrl+K) ──────────────────────────────────────────────────────────────── */
+
+/* La jauge du seuil de TVA : une barre, pas un graphique. Ce qu'on veut savoir tient en un coup d'œil
+   — combien de chemin parcouru avant que la facturation change. */
+
+/* ── Boîte de réception : les badges tiennent leur ligne ────────────────────────────────────────────
+   Le badge d'état (.pil-etat) et celui de statut (.pill) venaient de deux familles de styles avec des
+   hauteurs de ligne et des rembourrages différents. Côte à côte, ils se décalaient verticalement au
+   point de se chevaucher — signalé par Benj le 07/09 sur son téléphone. On les normalise ici plutôt
+   que de retoucher deux familles utilisées partout ailleurs. */
+/* Le nom du prospect a besoin de toute la largeur qui reste : sans `min-width:0`, un nom long pousse
+   l'heure hors de la carte au lieu de se couper proprement. */
+
+/* ── Petits écrans en HAUTEUR (ordinateurs portables, fenêtres réduites) ────────────────────────────
+   Sous 760 px de haut, on resserre la barre latérale pour que la navigation entière et la carte du
+   compte tiennent sans défiler. C'est la hauteur réelle d'un portable 13 pouces à 125 % de zoom. */
+@media(max-height:760px) and (min-width:961px){
+  .psh-side{padding:12px 12px;gap:2px}
+}
+
+/* ── L'en-tête d'une conversation, sur petit écran ──────────────────────────────────────────────────
+   Les actions (« Je prends la main », « Créer un devis ») étaient en `flex:none` à côté d'un nom qui,
+   lui, pouvait rétrécir. Sous 560 px, le résultat était net et mauvais : les boutons passaient
+   PAR-DESSUS le nom du client et le dernier sortait de l'écran. Signalé par Benj le 07/09 : « sur
+   mobile, on voit que la moitié de l'interface de messages ».
+
+   Les actions passent donc à la ligne et prennent toute la largeur. Un bouton qu'on ne peut pas
+   atteindre ne sert à rien, et un nom de client illisible non plus. */
+/* Entre 561 et 900 px, les actions tiennent encore sur la ligne mais le nom doit pouvoir se couper
+   plutôt que de les pousser dehors. */
+
+/* ===== v11 J3 — les piles de la messagerie de l'entreprise (natures) ===== */
+/* Rangées par urgence, jamais par volume : la question du matin est « qu'est-ce qui me demande
+   d'agir ? ». Un groupe ne se coupe pas en deux — « Non remis » détaché de « Ce qui attend une
+   réponse » ne veut plus rien dire. */
+/* Le compteur est DANS le bouton : une pastille séparée se décale d'une ligne dès que ça s'enroule,
+   et on finit par lire le compte d'une autre pile. */
+
+/* La raison du rangement, sous le titre du fil : une erreur de classement doit se VOIR. */
+
+/* Les pastilles de nature. La couleur ne porte jamais l'information seule : le libellé est écrit. */
+
+@media (max-width:560px){
+  /* Sur téléphone, la rangée défile au doigt plutôt que d'empiler cinq lignes de boutons. */
+}
+
+/* v16 §3.4 — « Et le site qui va avec » (app/DemoSite.tsx) : la capture animée de la démo, le lien, une ligne de prix. */
+
+/* ── Poste de contrôle · Visiteurs (0090) ─────────────────────────────────────────────────── */
+
+/* ── Console artisan : couche de finition (refonte du 11/10/2026). Uniquement de la peinture sur les classes du shell
+   (app/AppShell.tsx) et des écrans communs : aucune structure ne change. Mouvement limité à transform/opacity, coupé par
+   prefers-reduced-motion. ── */
+.psh-side{background:linear-gradient(180deg,#161922 0%,#12141B 55%,#0F1117 100%)}
+.psh-side::before{content:"";position:absolute;left:-40%;right:-40%;top:-18%;height:42%;pointer-events:none;background:radial-gradient(closest-side,rgba(217,119,87,.17),transparent)}
+.psh-side > *{position:relative}
+.psh-main{background:radial-gradient(60% 34rem at 62% -6rem,rgba(217,119,87,.075),transparent 70%)}
+
+/* ===== Refonte 11/10/2026 — pages publiques hors accueil (FAQ, contact, pages légales) =====
+   Le cadre `.pub` porte la palette chaude de la landing (mêmes jetons que `.lp`) : avant, ces pages
+   restaient sur le gris froid de la console, et s'arrêtaient sans pied de page. Halo corail en tête,
+   grille effacée, deux colonnes sur grand écran (intro collante à gauche, contenu à droite). */
+
+/* FAQ : numéro, question, pastille « + » qui pivote ; ouverture animée là où le navigateur sait animer <details> */
+/* Téléphone : les questions d'abord, la carte « Une autre question ? » après elles (et non avant). */
+
+/* ===== Refonte 11/10/2026 — intérieur de l'espace artisan : devis, factures, demandes ===== */
+/* La pastille « info » perdait son centrage vertical (place-items:normal) : le point flottait en haut. */
+/* Résumé en tête des listes de documents : trois tuiles calculées sur la liste affichée. */
+/* Filtres : des puces, la puce active en corail. */
+/* Lignes de documents : initiales du client, et sur grand écran des colonnes alignées (montants les uns sous les autres). */
+/* Demandes du tableau de bord : date à côté du nom (elle ne danse plus avec la largeur du statut),
+   aperçu du message sur une ligne, statut et bouton « Détail » en colonne fixe à droite. */
+
+/* Refonte (11/10) : formule en cours repérable d'un coup d'œil, boîte de réception vide illustrée. */
+
+/* Détail complet d'une offre (app/OffreDetail.tsx) : groupes + lignes qui s'ajoutent à l'offre d'en dessous. */
+
+/* Comparatif avec les autres logiciels (app/ComparatifConcurrents.tsx) */
+
+/* 15/10 — comparatif : niveau d'automatisation selon l'offre */
+
+/* 15/10 — écran réservé à une offre (app/EcranVerrouille.tsx) : « Ma plateforme » et « Mes chiffres » commencent avec Studio. */
+
+/* Centre d'aide : pastilles d'offre, « Ce qui est automatique », « Qui a quoi » (app/aide/). */
